@@ -3,19 +3,31 @@ import { site, welcome } from "@/data/content";
 
 export function Welcome() {
   return (
-    <section className="section welcome" aria-labelledby="welcome-heading">
-      <p className="eyebrow">{welcome.greeting}</p>
-      <h1 id="welcome-heading">{welcome.headline}</h1>
-      <p className="lede">{welcome.subhead}</p>
-      <p className="welcome-role">{site.role}</p>
-      <div className="cta-row">
-        <Link className="cta cta-primary" href={welcome.primaryCta.href}>
-          {welcome.primaryCta.label}
-        </Link>
-        <Link className="cta cta-secondary" href={welcome.secondaryCta.href}>
-          {welcome.secondaryCta.label}
-        </Link>
-      </div>
+    <section className="welcome-hero" aria-labelledby="welcome-heading">
+      <p className="welcome-name">{site.name}</p>
+
+      <h1 id="welcome-heading" className="welcome-title">
+        {welcome.heading}
+      </h1>
+
+      <nav className="welcome-stars" aria-label="Primary">
+        {welcome.stars.map((star) => (
+          <Link
+            key={star.href}
+            href={star.href}
+            className={`welcome-star welcome-star--${star.corner}`}
+          >
+            <svg
+              className="welcome-star-shape"
+              viewBox="0 0 100 100"
+              aria-hidden="true"
+            >
+              <polygon points="50,2 61,36 97,36 68,57 79,93 50,71 21,93 32,57 3,36 39,36" />
+            </svg>
+            <span className="welcome-star-label">{star.label}</span>
+          </Link>
+        ))}
+      </nav>
     </section>
   );
 }

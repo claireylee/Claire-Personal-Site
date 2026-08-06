@@ -22,13 +22,14 @@ export const nav = [
 ] as const;
 
 export const welcome = {
-  greeting: "Welcome",
-  headline: "Hi, I'm Claire.",
-  subhead:
-    "Placeholder: a short welcome — who you are and what this site is for. Explore the pages above to learn more.",
-  primaryCta: { label: "About me", href: "/about" },
-  secondaryCta: { label: "See my work", href: "/work" },
-};
+  heading: "Welcome!",
+  stars: [
+    { label: "About Me", href: "/about", corner: "top-left" },
+    { label: "Projects", href: "/work", corner: "top-right" },
+    { label: "Hobbies", href: "/hobbies", corner: "bottom-left" },
+    { label: "Contact", href: "/contact", corner: "bottom-right" },
+  ],
+} as const;
 
 export const projects = [
   {
