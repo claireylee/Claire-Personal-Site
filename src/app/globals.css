@@ -32,12 +32,20 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
+body,
+.site-body {
   margin: 0;
+  min-height: 100%;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
   line-height: 1.5;
+}
+
+.site-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
 }
 
 a {
@@ -48,9 +56,13 @@ a {
 
 .site-header,
 .site-footer,
-main {
+.site-main {
   width: min(100% - 2 * var(--page-pad), var(--max-width));
   margin-inline: auto;
+}
+
+.site-main {
+  flex: 1;
 }
 
 .site-header {
@@ -79,8 +91,13 @@ main {
   color: var(--muted);
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.site-nav a.is-active {
   color: var(--foreground);
+}
+
+.site-nav a.is-active {
+  font-weight: 600;
 }
 
 .site-footer {
@@ -90,15 +107,18 @@ main {
   font-size: 0.875rem;
 }
 
-/* —— Sections —— */
+/* —— Pages —— */
 
 .section {
   padding-block: var(--section-gap);
-  border-bottom: 1px solid var(--border);
 }
 
-.section:last-of-type {
-  border-bottom: none;
+.page-section h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 .eyebrow {
@@ -109,13 +129,6 @@ main {
   text-transform: uppercase;
 }
 
-.section h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
 .section-intro,
 .lede {
   margin: 0 0 1.5rem;
@@ -123,12 +136,18 @@ main {
   max-width: 36rem;
 }
 
-.hero h1 {
+.welcome h1 {
   margin: 0 0 1rem;
   font-size: clamp(2rem, 5vw, 2.75rem);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.15;
+}
+
+.welcome-role {
+  margin: -0.75rem 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
 
 .cta-row {
@@ -157,7 +176,8 @@ main {
 
 /* —— Work —— */
 
-.project-list {
+.project-list,
+.hobby-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -166,23 +186,26 @@ main {
   gap: 0;
 }
 
-.project-item {
+.project-item,
+.hobby-item {
   border-top: 1px solid var(--border);
+  padding-block: 1.25rem;
 }
 
 .project-link {
   display: block;
-  padding-block: 1.25rem;
   text-decoration: none;
 }
 
-.project-link h3 {
+.project-link h2,
+.hobby-item h2 {
   margin: 0 0 0.35rem;
   font-size: 1.125rem;
   font-weight: 600;
 }
 
-.project-link p {
+.project-link p,
+.hobby-item p {
   margin: 0;
   color: var(--muted);
 }

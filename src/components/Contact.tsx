@@ -2,12 +2,8 @@ import { contact, site } from "@/data/content";
 
 export function Contact() {
   return (
-    <section
-      id="contact"
-      className="section"
-      aria-labelledby="contact-heading"
-    >
-      <h2 id="contact-heading">{contact.heading}</h2>
+    <section className="section page-section" aria-labelledby="contact-heading">
+      <h1 id="contact-heading">{contact.heading}</h1>
       <p className="section-intro">{contact.body}</p>
       <p>
         <a href={`mailto:${site.email}`}>{site.email}</a>

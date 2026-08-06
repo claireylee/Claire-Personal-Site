@@ -14,23 +14,30 @@ export const site = {
   },
 };
 
-export const hero = {
-  headline: "I build products end to end.",
+export const nav = [
+  { label: "About", href: "/about" },
+  { label: "Work", href: "/work" },
+  { label: "Hobbies", href: "/hobbies" },
+  { label: "Contact", href: "/contact" },
+] as const;
+
+export const welcome = {
+  greeting: "Welcome",
+  headline: "Hi, I'm Claire.",
   subhead:
-    "Placeholder: one sentence on what you care about — craft, systems, users, shipping.",
-  primaryCta: { label: "See work", href: "#work" },
-  secondaryCta: { label: "Get in touch", href: "#contact" },
+    "Placeholder: a short welcome — who you are and what this site is for. Explore the pages above to learn more.",
+  primaryCta: { label: "About me", href: "/about" },
+  secondaryCta: { label: "See my work", href: "/work" },
 };
 
 export const projects = [
   {
     slug: "project-one",
     title: "Project One",
-    summary:
-      "One-line outcome. What changed for users or the business?",
+    summary: "One-line outcome. What changed for users or the business?",
     role: "Product Engineer",
     stack: ["TypeScript", "React", "Node"],
-    href: "#", // case study page or external link later
+    href: "#",
   },
   {
     slug: "project-two",
@@ -53,6 +60,7 @@ export const projects = [
 ];
 
 export const about = {
+  heading: "About me",
   paragraphs: [
     "Placeholder bio paragraph one. Who you are as a product engineer — how you think about problems, users, and shipping.",
     "Placeholder bio paragraph two. Background, what you're aiming for next year, and the kinds of teams you want to join.",
@@ -63,6 +71,26 @@ export const about = {
     "System design",
     "User research → ship",
     "Collaboration",
+  ],
+};
+
+export const hobbies = {
+  heading: "Hobbies",
+  intro:
+    "Things I enjoy outside of work. Replace these with real interests — they help people see you as a whole person.",
+  items: [
+    {
+      title: "Hobby one",
+      description: "Placeholder. What you do and why it matters to you.",
+    },
+    {
+      title: "Hobby two",
+      description: "Placeholder. A creative outlet, sport, or side curiosity.",
+    },
+    {
+      title: "Hobby three",
+      description: "Placeholder. Something unexpected that shows personality.",
+    },
   ],
 };
 
