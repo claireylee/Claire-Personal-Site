@@ -1,33 +1,71 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { site, welcome } from "@/data/content";
+import { welcome } from "@/data/content";
+
+const HEADING_DELAY_MS = 350;
+const SHAKE_CTA_DELAY_MS = HEADING_DELAY_MS + 1300;
+const SHAKE_ANIMATION_MS = 550;
 
 export function Welcome() {
-  return (
-    <section className="welcome-hero" aria-labelledby="welcome-heading">
-      <p className="welcome-name">{site.name}</p>
+  const [showHeading, setShowHeading] = useState(false);
+  const [showShakeCta, setShowShakeCta] = useState(false);
+  const [isShaking, setIsShaking] = useState(false);
+  const [applesDropped, setApplesDropped] = useState(false);
+  const [hasShaken, setHasShaken] = useState(false);
 
-      <h1 id="welcome-heading" className="welcome-title">
+  useEffect(() => {
+    const headingTimer = setTimeout(() => setShowHeading(true), HEADING_DELAY_MS);
+    const shakeCtaTimer = setTimeout(() => setShowShakeCta(true), SHAKE_CTA_DELAY_MS);
+
+    return () => {
+      clearTimeout(headingTimer);
+      clearTimeout(shakeCtaTimer);
+    };
+  }, []);
+
+  function handleShake() {
+    setIsShaking(true);
+    setApplesDropped(true);
+    setHasShaken(true);
+    setTimeout(() => setIsShaking(false), SHAKE_ANIMATION_MS);
+  }
+
+  return (
+    <section
+      className={`welcome-hero${isShaking ? " is-shaking" : ""}`}
+      aria-labelledby="welcome-heading"
+    >
+      <h1
+        id="welcome-heading"
+        className={`welcome-heading${showHeading ? " is-visible" : ""}`}
+      >
         {welcome.heading}
       </h1>
 
-      <nav className="welcome-stars" aria-label="Primary">
-        {welcome.stars.map((star) => (
+      <button
+        type="button"
+        className={`welcome-shake-cta${showShakeCta ? " is-visible" : ""}${hasShaken ? " has-shaken" : ""}`}
+        onClick={handleShake}
+      >
+        {welcome.shakeCta}
+      </button>
+
+      <div className="welcome-apples">
+        {welcome.apples.map((apple) => (
           <Link
-            key={star.href}
-            href={star.href}
-            className={`welcome-star welcome-star--${star.corner}`}
+            key={apple.href}
+            href={apple.href}
+            className={`welcome-apple${applesDropped ? " is-dropped" : ""}`}
+            tabIndex={applesDropped ? 0 : -1}
+            aria-hidden={!applesDropped}
           >
-            <svg
-              className="welcome-star-shape"
-              viewBox="0 0 100 100"
-              aria-hidden="true"
-            >
-              <polygon points="50,2 61,36 97,36 68,57 79,93 50,71 21,93 32,57 3,36 39,36" />
-            </svg>
-            <span className="welcome-star-label">{star.label}</span>
+            <span className="welcome-apple-dot" aria-hidden="true" />
+            <span className="welcome-apple-label">{apple.label}</span>
           </Link>
         ))}
-      </nav>
+      </div>
     </section>
   );
 }

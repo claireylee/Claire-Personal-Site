@@ -22,12 +22,13 @@ export const nav = [
 ] as const;
 
 export const welcome = {
-  heading: "Welcome!",
-  stars: [
-    { label: "About Me", href: "/about", corner: "top-left" },
-    { label: "Projects", href: "/work", corner: "top-right" },
-    { label: "Hobbies", href: "/hobbies", corner: "bottom-left" },
-    { label: "Contact", href: "/contact", corner: "bottom-right" },
+  heading: "Hi, I'm Claire",
+  shakeCta: "Shake Me",
+  apples: [
+    { label: "About Me", href: "/about" },
+    { label: "Projects", href: "/work" },
+    { label: "Hobbies", href: "/hobbies" },
+    { label: "Contact", href: "/contact" },
   ],
 } as const;
 
