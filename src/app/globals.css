@@ -339,11 +339,35 @@ a {
 }
 
 .welcome-apple-dot {
-  width: clamp(1.1rem, 2vw, 1.5rem);
-  height: clamp(1.1rem, 2vw, 1.5rem);
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #c3df80, #7a9a3a 70%, #5c7a2a);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  display: block;
+  width: clamp(2rem, 3.4vw, 2.75rem);
+  aspect-ratio: 155 / 192;
+  background: url("/apple.webp") center / contain no-repeat;
+  /* grounds the apple on the grass */
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.35));
+  transition: transform 0.2s ease;
+}
+
+/* tilt each apple a little so they don't look stamped */
+.welcome-apple:nth-child(1) .welcome-apple-dot {
+  rotate: -14deg;
+}
+
+.welcome-apple:nth-child(2) .welcome-apple-dot {
+  rotate: 8deg;
+}
+
+.welcome-apple:nth-child(3) .welcome-apple-dot {
+  rotate: -5deg;
+}
+
+.welcome-apple:nth-child(4) .welcome-apple-dot {
+  rotate: 16deg;
+}
+
+.welcome-apple:hover .welcome-apple-dot,
+.welcome-apple:focus-visible .welcome-apple-dot {
+  transform: scale(1.12);
 }
 
 .welcome-apple-label {
