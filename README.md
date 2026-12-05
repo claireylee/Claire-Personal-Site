@@ -1,6 +1,6 @@
 # Claire personal site
 
-Portfolio blueprint for product engineering roles. Structure and placeholder copy only — design is yours to evolve.
+<!-- Portfolio blueprint for product engineering roles. Structure and placeholder copy only — design is yours to evolve.
 
 ## Quick start
 
