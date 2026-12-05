@@ -151,17 +151,43 @@ a {
   padding: clamp(1.5rem, 5vw, 4rem);
 }
 
-.welcome-hero::before {
-  content: "";
+.welcome-scene {
   position: absolute;
   inset: 0;
-  background: #bcd8ef url("/welcome-tree.png") center/cover no-repeat;
-  filter: saturate(1.1) contrast(1.08) brightness(1.02);
-  image-rendering: -webkit-optimize-contrast;
   z-index: 0;
+  overflow: hidden;
+  background: #bcd8ef;
+  filter: saturate(1.1) contrast(1.08) brightness(1.02);
+  /* lets the tree layer find its trunk in cq units */
+  container-type: size;
 }
 
-.welcome-hero.is-shaking {
+/* Both layers use the same square source image with center/cover,
+   so they always line up pixel for pixel. */
+.welcome-scene-bg,
+.welcome-scene-tree {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.welcome-scene-bg {
+  background-image: url("/welcome-tree-bg.webp");
+}
+
+.welcome-scene-tree {
+  --img: max(100cqw, 100cqh); /* rendered size of the square image */
+  background-image: url("/welcome-tree-canopy.webp");
+  /* pivot at the base of the trunk (50.1%, 73.4% of the source image) */
+  transform-origin: calc(50cqw + 0.001 * var(--img))
+    calc(50cqh + 0.234 * var(--img));
+  will-change: transform;
+}
+
+.welcome-hero.is-shaking .welcome-scene-tree {
   animation: welcome-tree-shake 0.55s ease;
 }
 
@@ -174,25 +200,25 @@ a {
 @keyframes welcome-tree-shake {
   0%,
   100% {
-    transform: translateX(0) rotate(0deg);
+    transform: rotate(0deg);
   }
   15% {
-    transform: translateX(-6px) rotate(-0.4deg);
+    transform: rotate(-1deg);
   }
   30% {
-    transform: translateX(5px) rotate(0.4deg);
+    transform: rotate(0.9deg);
   }
   45% {
-    transform: translateX(-4px) rotate(-0.3deg);
+    transform: rotate(-0.65deg);
   }
   60% {
-    transform: translateX(4px) rotate(0.3deg);
+    transform: rotate(0.5deg);
   }
   75% {
-    transform: translateX(-2px) rotate(-0.15deg);
+    transform: rotate(-0.25deg);
   }
   90% {
-    transform: translateX(2px) rotate(0.15deg);
+    transform: rotate(0.12deg);
   }
 }
 
@@ -338,7 +364,7 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .welcome-hero.is-shaking {
+  .welcome-hero.is-shaking .welcome-scene-tree {
     animation: none;
   }
 

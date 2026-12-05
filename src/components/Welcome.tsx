@@ -37,6 +37,12 @@ export function Welcome() {
       className={`welcome-hero${isShaking ? " is-shaking" : ""}`}
       aria-labelledby="welcome-heading"
     >
+      {/* Background plate and tree are separate layers so only the tree moves. */}
+      <div className="welcome-scene" aria-hidden="true">
+        <div className="welcome-scene-bg" />
+        <div className="welcome-scene-tree" />
+      </div>
+
       <h1
         id="welcome-heading"
         className={`welcome-heading${showHeading ? " is-visible" : ""}`}
