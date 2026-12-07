@@ -422,7 +422,7 @@ a {
   animation-delay: calc(0.2s + var(--i) * 0.35s);
 }
 
-/* the label fades in once the leaf has landed */
+/* the label only shows while you hover (or tab to) a leaf */
 .welcome-leaf-label {
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
@@ -433,23 +433,9 @@ a {
   color: #fff;
   white-space: nowrap;
   opacity: 0;
-  transition: background-color 0.2s ease;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
   /* stays level even though the leaf above it is tilted */
   rotate: calc(-1 * var(--r));
-}
-
-.welcome-leaf-link.is-fallen .welcome-leaf-label {
-  animation: welcome-leaf-label-in 0.5s ease both;
-  animation-delay: calc(2.5s + var(--i) * 0.35s);
-}
-
-@keyframes welcome-leaf-label-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 .welcome-leaf-link:hover .welcome-leaf,
@@ -460,6 +446,7 @@ a {
 
 .welcome-leaf-link:hover .welcome-leaf-label,
 .welcome-leaf-link:focus-visible .welcome-leaf-label {
+  opacity: 1;
   background: rgba(18, 28, 16, 0.78);
 }
 
@@ -1073,8 +1060,7 @@ a {
     display: none;
   }
 
-  .welcome-leaf-link.is-fallen,
-  .welcome-leaf-link.is-fallen .welcome-leaf-label {
+  .welcome-leaf-link.is-fallen {
     animation: none;
     opacity: 1;
   }
