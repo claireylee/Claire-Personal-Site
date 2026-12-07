@@ -968,8 +968,8 @@ a {
 
 .welcome-critter--fish {
   --u: 0.76;
-  --v: 0.83;
-  width: clamp(12rem, 22vw, 18rem);
+  --v: 0.84;
+  width: clamp(14rem, 26vw, 22rem);
   aspect-ratio: 3 / 1;
 }
 
@@ -977,8 +977,8 @@ a {
 .welcome-bubbles {
   position: relative;
   display: block;
-  width: 2.2rem;
-  height: 2rem;
+  width: 3.4rem;
+  height: 2.6rem;
 }
 
 .welcome-bubbles span {
@@ -991,25 +991,15 @@ a {
   animation: welcome-bubble-rise 2.4s ease-in infinite;
 }
 
-.welcome-bubbles span:nth-child(1) {
-  left: 0.2rem;
-  width: 0.5rem;
-  height: 0.5rem;
-}
-
-.welcome-bubbles span:nth-child(2) {
-  left: 0.95rem;
-  width: 0.75rem;
-  height: 0.75rem;
-  animation-delay: 0.8s;
-}
-
-.welcome-bubbles span:nth-child(3) {
-  left: 1.6rem;
-  width: 0.4rem;
-  height: 0.4rem;
-  animation-delay: 1.5s;
-}
+/* left, size, delay for each bubble */
+.welcome-bubbles span:nth-child(1) { left: 0.1rem; width: 0.5rem; height: 0.5rem; }
+.welcome-bubbles span:nth-child(2) { left: 0.7rem; width: 0.75rem; height: 0.75rem; animation-delay: 0.8s; }
+.welcome-bubbles span:nth-child(3) { left: 1.5rem; width: 0.4rem; height: 0.4rem; animation-delay: 1.5s; }
+.welcome-bubbles span:nth-child(4) { left: 2rem; width: 0.6rem; height: 0.6rem; animation-delay: 0.35s; animation-duration: 2.8s; }
+.welcome-bubbles span:nth-child(5) { left: 2.7rem; width: 0.35rem; height: 0.35rem; animation-delay: 1.15s; }
+.welcome-bubbles span:nth-child(6) { left: 1.1rem; width: 0.3rem; height: 0.3rem; animation-delay: 1.9s; animation-duration: 2s; }
+.welcome-bubbles span:nth-child(7) { left: 2.4rem; width: 0.85rem; height: 0.85rem; animation-delay: 2.2s; animation-duration: 3s; }
+.welcome-bubbles span:nth-child(8) { left: 0.4rem; width: 0.4rem; height: 0.4rem; animation-delay: 1.4s; animation-duration: 2.6s; }
 
 @keyframes welcome-bubble-rise {
   0% {
@@ -1063,19 +1053,19 @@ a {
 
 @keyframes welcome-fish-swim {
   0% {
-    transform: translateX(-5.5rem) scaleX(1);
+    transform: translateX(-7rem) scaleX(1);
   }
   44% {
-    transform: translateX(5.5rem) translateY(-0.3rem) scaleX(1);
+    transform: translateX(7rem) translateY(-0.3rem) scaleX(1);
   }
   50% {
-    transform: translateX(5.8rem) translateY(-0.1rem) scaleX(-1);
+    transform: translateX(7.3rem) translateY(-0.1rem) scaleX(-1);
   }
   94% {
-    transform: translateX(-5.5rem) translateY(0.3rem) scaleX(-1);
+    transform: translateX(-7rem) translateY(0.3rem) scaleX(-1);
   }
   100% {
-    transform: translateX(-5.8rem) scaleX(1);
+    transform: translateX(-7.3rem) scaleX(1);
   }
 }
 

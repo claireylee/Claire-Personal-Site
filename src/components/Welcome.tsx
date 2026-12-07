@@ -13,9 +13,13 @@ const ENABLED_CRITTERS: readonly string[] = ["fish"];
 
 // The school of fish: each one's depth offset and timing.
 const FISH = [
-  { y: "-0.9rem", delay: "0s", size: 1 },
-  { y: "0.7rem", delay: "-1.6s", size: 0.85 },
-  { y: "-0.1rem", delay: "-3.4s", size: 0.7 },
+  { y: "-1.6rem", delay: "0s", size: 1 },
+  { y: "0.9rem", delay: "-1.6s", size: 0.85 },
+  { y: "-0.3rem", delay: "-3.4s", size: 0.7 },
+  { y: "2.1rem", delay: "-5.1s", size: 0.95 },
+  { y: "-2.6rem", delay: "-6.6s", size: 0.65 },
+  { y: "1.5rem", delay: "-7.9s", size: 0.75 },
+  { y: "0.2rem", delay: "-2.5s", size: 0.6 },
 ] as const;
 // Extra leaves that flutter down on every shake (just for show).
 // u = where across the photo it falls (0-1), v0/v = start and landing
@@ -77,9 +81,9 @@ function CritterHintIcon({ id }: { id: CritterId }) {
     case "fish":
       return (
         <span className="welcome-bubbles">
-          <span />
-          <span />
-          <span />
+          {Array.from({ length: 8 }, (_, b) => (
+            <span key={b} />
+          ))}
         </span>
       );
     default:
