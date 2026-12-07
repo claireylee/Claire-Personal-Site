@@ -320,7 +320,6 @@ a {
 
 /* Anything you can click glows: a warm halo that breathes, and a band
    of light that sweeps across the letters now and then. */
-.welcome-heading,
 .welcome-shake-cta,
 .welcome-leaf-label {
   color: transparent;
@@ -1392,7 +1391,6 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .welcome-heading,
   .welcome-shake-cta,
   .welcome-shake-cta.is-visible:not(.has-shaken),
   .welcome-leaf-label,
