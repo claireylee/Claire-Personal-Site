@@ -523,7 +523,9 @@ a {
 }
 
 /* same type as the Shake Me button */
+/* the animals' hints are just their symbols (bubbles, notes, z's) */
 .welcome-critter-label {
+  display: none;
   font-style: italic;
   font-size: clamp(1rem, 1.4vw, 1.2rem);
   white-space: nowrap;
