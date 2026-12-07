@@ -49,9 +49,9 @@ export const welcome = {
     },
     {
       id: "fawn",
-      hint: "someone's resting in the shade…",
-      label: "Something is resting on the far lawn. Take a peek.",
-      revealedLabel: "A family of deer, resting. Click to give them a nudge.",
+      hint: "someone's wandering in the shade…",
+      label: "Something is moving on the far lawn. Take a peek.",
+      revealedLabel: "Two fawns, wandering the lawn. Click to make them hop.",
     },
     {
       id: "leafbug",

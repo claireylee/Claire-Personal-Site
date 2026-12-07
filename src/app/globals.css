@@ -802,7 +802,7 @@ a {
   opacity: 0;
 }
 
-/* — a family of deer resting on the far lawn, behind the willows — */
+/* — two fawns wandering the far lawn behind the willows — */
 
 .welcome-critter--fawn {
   --u: 0.2;
@@ -811,51 +811,93 @@ a {
   aspect-ratio: 2 / 1;
 }
 
-.welcome-part--stag {
+.welcome-part--fawn-a {
   --pu: 0.13;
-  --pv: 0.48;
-  width: clamp(5.4rem, 8vw, 7.4rem);
-  aspect-ratio: 360 / 323;
+  --pv: 0.5;
+  width: clamp(3rem, 4.4vw, 4.1rem);
+  aspect-ratio: 220 / 314;
 }
 
-.welcome-part--doe {
-  --pu: 0.25;
-  --pv: 0.475;
-  width: clamp(7rem, 10.2vw, 9.6rem);
-  aspect-ratio: 380 / 163;
+.welcome-part--fawn-b {
+  --pu: 0.23;
+  --pv: 0.49;
+  width: clamp(2.6rem, 3.8vw, 3.5rem);
+  aspect-ratio: 190 / 393;
 }
 
-.welcome-part--stag .welcome-part-img {
-  background-image: url("/stag.webp");
+.welcome-part--fawn-a .welcome-part-img {
+  background-image: url("/fawn-a.webp");
 }
 
-.welcome-part--doe .welcome-part-img {
-  background-image: url("/fawn.webp");
+.welcome-part--fawn-b .welcome-part-img {
+  background-image: url("/fawn-b.webp");
 }
 
-/* far away in the shade: a little softer and cooler than up close */
-.welcome-part--stag .welcome-part-img,
-.welcome-part--doe .welcome-part-img {
-  filter: saturate(1.1) brightness(0.9) blur(0.2px)
-    drop-shadow(0 3px 3px rgba(0, 0, 0, 0.3));
+/* far away in the shade: a touch softer than up close */
+.welcome-part--fawn-a .welcome-part-img,
+.welcome-part--fawn-b .welcome-part-img {
+  filter: saturate(1.05) brightness(0.92) blur(0.2px)
+    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.35));
+  transform-origin: 50% 100%;
 }
 
-/* they rise into view from behind the grass */
+/* they wander back and forth across the lawn, turning at each end,
+   with a little step-bob as they walk */
 .welcome-critter--fawn.is-revealed .welcome-part {
-  animation: welcome-pop-in 1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: welcome-fawn-wander 16s ease-in-out infinite;
 }
 
-.welcome-critter--fawn.is-revealed .welcome-part--doe {
-  animation-delay: 0.25s;
+.welcome-critter--fawn.is-revealed .welcome-part--fawn-b {
+  animation-duration: 19s;
+  animation-delay: -6s;
 }
 
-/* poked: they flick around, then settle */
-.welcome-critter--fawn .is-poked .welcome-part {
-  animation: welcome-wiggle 0.7s ease both;
+.welcome-critter--fawn.is-revealed .welcome-part-img {
+  animation: welcome-fawn-step 0.55s ease-in-out infinite alternate;
 }
 
-.welcome-critter--fawn .is-poked .welcome-part--doe {
-  animation-delay: 0.15s;
+@keyframes welcome-fawn-wander {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scaleX(1);
+  }
+  4% {
+    opacity: 1;
+  }
+  /* walk left */
+  40% {
+    transform: translateX(-5vw) scaleX(1);
+  }
+  /* pause, turn around */
+  46% {
+    transform: translateX(-5vw) scaleX(-1);
+  }
+  /* walk right, past the start */
+  86% {
+    transform: translateX(4vw) scaleX(-1);
+  }
+  /* pause, turn back */
+  92%,
+  100% {
+    opacity: 1;
+    transform: translateX(4vw) scaleX(1);
+  }
+}
+
+@keyframes welcome-fawn-step {
+  from {
+    transform: translateY(0) rotate(-0.8deg);
+  }
+  to {
+    transform: translateY(-3%) rotate(0.8deg);
+  }
+}
+
+/* poked: they spring into a little hop (a new key restarts the walk) */
+.welcome-critter--fawn .is-poked .welcome-part-img {
+  animation:
+    welcome-bird-hop 0.6s ease both,
+    welcome-fawn-step 0.55s ease-in-out 0.6s infinite alternate;
 }
 
 .welcome-critter--fawn.is-revealed .welcome-critter-hint {
@@ -1268,14 +1310,14 @@ a {
     --v: 0.44;
   }
 
-  .welcome-part--stag {
-    --pu: 0.33;
-    --pv: 0.475;
+  .welcome-part--fawn-a {
+    --pu: 0.34;
+    --pv: 0.5;
   }
 
-  .welcome-part--doe {
-    --pu: 0.415;
-    --pv: 0.47;
+  .welcome-part--fawn-b {
+    --pu: 0.42;
+    --pv: 0.49;
   }
 
   .welcome-critter--fish {
@@ -1356,6 +1398,7 @@ a {
   .welcome-sparkle,
   .welcome-critter.is-revealed .welcome-critter-img,
   .welcome-critter.is-revealed .welcome-part,
+  .welcome-critter--fawn.is-revealed .welcome-part-img,
   .welcome-critter--bird.is-revealed .welcome-part--beeeater .welcome-part-img,
   .welcome-critter .is-poked .welcome-part,
   .welcome-critter .welcome-critter-img.is-poked {
