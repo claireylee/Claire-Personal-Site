@@ -7,9 +7,16 @@ import { welcome } from "@/data/content";
 const HEADING_DELAY_MS = 350;
 const SHAKE_CTA_DELAY_MS = HEADING_DELAY_MS + 1300;
 const SHAKE_ANIMATION_MS = 550;
-// The critters are hidden while the new willow scene is being set up;
-// flip this back on once they've been placed in it.
-const SHOW_CRITTERS = false;
+// Critters that have been placed in the willow scene so far. The rest
+// stay hidden until they get a spot here.
+const ENABLED_CRITTERS: readonly string[] = ["fish"];
+
+// The school of fish: each one's depth offset and timing.
+const FISH = [
+  { y: "-0.9rem", delay: "0s", size: 1 },
+  { y: "0.7rem", delay: "-1.6s", size: 0.85 },
+  { y: "-0.1rem", delay: "-3.4s", size: 0.7 },
+] as const;
 // Extra leaves that flutter down on every shake (just for show).
 // u = where across the photo it falls (0-1), v0/v = start and landing
 // height in the photo, r = how it's tilted when it lands.
@@ -67,6 +74,14 @@ function CritterHintIcon({ id }: { id: CritterId }) {
       return <span className="welcome-trail" />;
     case "ladybug":
       return <span className="welcome-sparkle">✦</span>;
+    case "fish":
+      return (
+        <span className="welcome-bubbles">
+          <span />
+          <span />
+          <span />
+        </span>
+      );
     default:
       return null;
   }
@@ -133,8 +148,9 @@ export function Welcome() {
       </button>
 
       {/* Hidden critters: each hint reveals one, and clicking it again pokes it. */}
-      {SHOW_CRITTERS &&
-        critters.map((critter) => {
+      {critters
+        .filter((critter) => ENABLED_CRITTERS.includes(critter.id))
+        .map((critter) => {
         const clicks = critterClicks[critter.id] ?? 0;
         const revealed = clicks > 0;
         return (
@@ -152,7 +168,25 @@ export function Welcome() {
               key={clicks}
               className={`welcome-critter-img${clicks > 1 ? " is-poked" : ""}`}
               aria-hidden="true"
-            />
+            >
+              {critter.id === "fish" &&
+                FISH.map((fish, f) => (
+                  <span
+                    key={f}
+                    className="welcome-fish"
+                    style={
+                      {
+                        "--fy": fish.y,
+                        "--fd": fish.delay,
+                        "--fs": fish.size,
+                        "--f": f,
+                      } as CSSProperties
+                    }
+                  >
+                    <span className="welcome-fish-body" />
+                  </span>
+                ))}
+            </span>
             <span className="welcome-critter-hint" aria-hidden="true">
               <CritterHintIcon id={critter.id} />
               <span className="welcome-critter-label">{critter.hint}</span>

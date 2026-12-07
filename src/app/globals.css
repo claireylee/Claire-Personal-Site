@@ -964,6 +964,177 @@ a {
   }
 }
 
+/* — the fish, a little school under the river — */
+
+.welcome-critter--fish {
+  --u: 0.76;
+  --v: 0.83;
+  width: clamp(12rem, 22vw, 18rem);
+  aspect-ratio: 3 / 1;
+}
+
+/* bubbles rising to the surface */
+.welcome-bubbles {
+  position: relative;
+  display: block;
+  width: 2.2rem;
+  height: 2rem;
+}
+
+.welcome-bubbles span {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.8) 0 18%, rgba(255, 255, 255, 0.08) 40%);
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.4);
+  animation: welcome-bubble-rise 2.4s ease-in infinite;
+}
+
+.welcome-bubbles span:nth-child(1) {
+  left: 0.2rem;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+.welcome-bubbles span:nth-child(2) {
+  left: 0.95rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  animation-delay: 0.8s;
+}
+
+.welcome-bubbles span:nth-child(3) {
+  left: 1.6rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  animation-delay: 1.5s;
+}
+
+@keyframes welcome-bubble-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0.25rem, -1.6rem) scale(1.1);
+  }
+}
+
+/* the school lives inside the critter box */
+.welcome-critter--fish .welcome-critter-img {
+  position: relative;
+  overflow: visible;
+}
+
+/* each fish swims along the river and turns around at the ends */
+.welcome-fish {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(clamp(3.5rem, 5.5vw, 4.75rem) * var(--fs));
+  aspect-ratio: 360 / 181;
+  margin-top: var(--fy);
+  translate: -50% -50%;
+  animation: welcome-fish-swim 9s ease-in-out infinite;
+  animation-delay: var(--fd);
+}
+
+.welcome-fish-body {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("/fish.webp") center / contain no-repeat;
+  /* seen through the water: a touch soft, tinted, and see-through */
+  opacity: 0.82;
+  filter: blur(0.3px) saturate(0.95) brightness(1.08)
+    drop-shadow(0 6px 6px rgba(10, 30, 20, 0.35));
+  transform-origin: 70% 50%;
+  animation: welcome-fish-wiggle 0.9s ease-in-out infinite;
+  animation-delay: calc(var(--f) * -0.3s);
+}
+
+@keyframes welcome-fish-swim {
+  0% {
+    transform: translateX(-5.5rem) scaleX(1);
+  }
+  44% {
+    transform: translateX(5.5rem) translateY(-0.3rem) scaleX(1);
+  }
+  50% {
+    transform: translateX(5.8rem) translateY(-0.1rem) scaleX(-1);
+  }
+  94% {
+    transform: translateX(-5.5rem) translateY(0.3rem) scaleX(-1);
+  }
+  100% {
+    transform: translateX(-5.8rem) scaleX(1);
+  }
+}
+
+/* a little tail-wag as they swim */
+@keyframes welcome-fish-wiggle {
+  0%,
+  100% {
+    rotate: -2deg;
+  }
+  50% {
+    rotate: 2deg;
+  }
+}
+
+/* rise up from the murky depths when found */
+.welcome-critter--fish.is-revealed .welcome-critter-img {
+  animation: welcome-fish-surface 1.6s ease-out both;
+}
+
+@keyframes welcome-fish-surface {
+  from {
+    opacity: 0;
+    filter: blur(5px) brightness(0.6);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0) brightness(1);
+  }
+}
+
+/* startled: the school scatters, then gathers again */
+.welcome-critter--fish .welcome-critter-img.is-poked {
+  animation: welcome-fish-scatter 1.4s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.welcome-critter--fish .welcome-critter-img.is-poked .welcome-fish:nth-child(1) {
+  margin-top: calc(var(--fy) - 1.2rem);
+  transition: margin-top 1.4s ease;
+}
+
+@keyframes welcome-fish-scatter {
+  0% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.5, 1.9);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* the hint steps aside once the fish are found */
+.welcome-critter--fish.is-revealed .welcome-critter-hint {
+  opacity: 0;
+}
+
 /* — shared reveal/poke animations — */
 
 @keyframes welcome-pop-in {
@@ -998,6 +1169,12 @@ a {
 @media (max-aspect-ratio: 3 / 4) {
   .welcome-hero {
     --ax: 0.4;
+  }
+
+  .welcome-critter--fish {
+    --u: 0.47;
+    --v: 0.87;
+    width: 13rem;
   }
 
   .welcome-leaf-link:nth-child(1) {
@@ -1076,6 +1253,9 @@ a {
   .welcome-notes span,
   .welcome-zzz span,
   .welcome-eyes span,
+  .welcome-bubbles span,
+  .welcome-fish,
+  .welcome-fish-body,
   .welcome-trail,
   .welcome-sparkle,
   .welcome-critter.is-revealed .welcome-critter-img,

@@ -36,6 +36,12 @@ export const welcome = {
   // clicking the hint reveals the critter, clicking again pokes it.
   critters: [
     {
+      id: "fish",
+      hint: "something's swimming…",
+      label: "Something is moving under the water. Take a look.",
+      revealedLabel: "A little school of fish. Click to startle them.",
+    },
+    {
       id: "bird",
       hint: "who's singing?",
       label: "Something is singing in the tree. Find out who.",
