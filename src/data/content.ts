@@ -44,14 +44,14 @@ export const welcome = {
     {
       id: "bird",
       hint: "who's singing?",
-      label: "Something is singing in the tree. Find out who.",
-      revealedLabel: "A little songbird. Click to make it hop.",
+      label: "Something is singing in the willows. Find out who.",
+      revealedLabel: "Two robins. Click to make them hop.",
     },
     {
       id: "fawn",
-      hint: "shh… someone's napping",
-      label: "Something is napping in the grass. Take a peek.",
-      revealedLabel: "A doe and her fawn, napping. Click to give them a nudge.",
+      hint: "someone's resting in the shade…",
+      label: "Something is resting on the far lawn. Take a peek.",
+      revealedLabel: "A family of deer, resting. Click to give them a nudge.",
     },
     {
       id: "leafbug",

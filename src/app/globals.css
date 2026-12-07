@@ -674,36 +674,113 @@ a {
   }
 }
 
-/* — the bird, perched out on the tree's long right branch — */
+/* — critters made of several animals: each part pinned in the photo,
+   anchored at its feet (--pu/--pv), measured from the critter's spot — */
+
+.welcome-pin {
+  position: absolute;
+  left: calc(50% + (var(--pu) - var(--u)) * var(--img-w));
+  top: calc(50% + (var(--pv) - var(--v)) * var(--img-h));
+  translate: -50% -100%;
+}
+
+.welcome-part-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-position: center bottom;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* parts stay hidden until the critter is found */
+.welcome-critter .welcome-part {
+  opacity: 0;
+}
+
+.welcome-critter.is-revealed .welcome-part {
+  opacity: 1;
+}
+
+/* the critter's own box just holds the parts and the hint */
+.welcome-critter--bird .welcome-critter-img,
+.welcome-critter--fawn .welcome-critter-img {
+  position: relative;
+  overflow: visible;
+}
+
+/* — two robins: one on the riverbank, one on the curved willow's knot — */
 
 .welcome-critter--bird {
-  --u: 0.2;
-  --v: 0.425;
-  width: clamp(3.25rem, 4.6vw, 4.5rem);
-  aspect-ratio: 300 / 314;
+  --u: 0.64;
+  --v: 0.42;
+  width: 6rem;
+  aspect-ratio: 1;
 }
 
-.welcome-critter--bird .welcome-critter-img {
-  background-image: url("/bird.webp");
-  filter: drop-shadow(0 4px 4px rgba(20, 40, 20, 0.3));
-  transform-origin: 50% 90%;
+.welcome-part--robin-a,
+.welcome-part--robin-b {
+  width: clamp(1.9rem, 2.6vw, 2.5rem);
+  transform-origin: 50% 100%;
 }
 
-/* hops down onto the branch, then fidgets now and then */
-.welcome-critter--bird.is-revealed .welcome-critter-img {
-  animation: welcome-bird-land 1s cubic-bezier(0.34, 1.4, 0.64, 1) both,
+.welcome-part--robin-a {
+  --pu: 0.618;
+  --pv: 0.63;
+  aspect-ratio: 184 / 209;
+}
+
+.welcome-part--robin-b {
+  --pu: 0.651;
+  --pv: 0.297;
+  width: clamp(1.6rem, 2.2vw, 2.1rem);
+  aspect-ratio: 137 / 244;
+}
+
+.welcome-part--robin-a .welcome-part-img {
+  background-image: url("/robin-right.webp");
+}
+
+.welcome-part--robin-b .welcome-part-img {
+  background-image: url("/robin-left.webp");
+}
+
+.welcome-part--robin-a .welcome-part-img,
+.welcome-part--robin-b .welcome-part-img {
+  filter: drop-shadow(0 3px 3px rgba(20, 30, 10, 0.4));
+}
+
+/* they flutter down to their perches, then fidget now and then */
+.welcome-critter--bird.is-revealed .welcome-part {
+  animation:
+    welcome-bird-land 1s cubic-bezier(0.34, 1.4, 0.64, 1) both,
     welcome-bird-fidget 4.5s ease-in-out 1s infinite;
 }
 
-.welcome-critter--bird .welcome-critter-img.is-poked {
-  animation: welcome-bird-hop 0.6s ease both,
+.welcome-critter--bird.is-revealed .welcome-part--robin-b {
+  animation-delay: 0.35s, 2.6s;
+}
+
+/* poked: both hop */
+.welcome-critter--bird .is-poked .welcome-part {
+  animation:
+    welcome-bird-hop 0.6s ease both,
     welcome-bird-fidget 4.5s ease-in-out 0.6s infinite;
+}
+
+.welcome-critter--bird .is-poked .welcome-part--robin-b {
+  animation-delay: 0.15s, 2s;
+}
+
+/* the singing notes hide once the robins are found */
+.welcome-critter--bird.is-revealed .welcome-critter-hint {
+  opacity: 0;
 }
 
 @keyframes welcome-bird-land {
   0% {
     opacity: 0;
-    transform: translate(-40%, -160%) rotate(-18deg) scale(0.7);
+    transform: translate(-60%, -220%) rotate(-18deg) scale(0.7);
   }
   50% {
     opacity: 1;
@@ -723,7 +800,7 @@ a {
     transform: translateY(4%) scaleY(0.9);
   }
   50% {
-    transform: translateY(-35%) scaleY(1.04);
+    transform: translateY(-45%) scaleY(1.04);
   }
   80% {
     transform: translateY(2%) scaleY(0.95);
@@ -742,48 +819,70 @@ a {
   84% {
     transform: rotate(4deg);
   }
-  90% {
-    transform: rotate(0deg) scaleX(-1);
-  }
+  90%,
   96% {
     transform: rotate(0deg) scaleX(-1);
   }
 }
 
-/* — the doe and fawn, napping on the grass right of the trunk — */
+/* — a family of deer resting on the far lawn, behind the willows — */
 
 .welcome-critter--fawn {
-  --u: 0.76;
-  --v: 0.9;
-  width: clamp(7rem, 12vw, 10.5rem);
+  --u: 0.15;
+  --v: 0.43;
+  width: 9rem;
+  aspect-ratio: 2 / 1;
+}
+
+.welcome-part--stag {
+  --pu: 0.1;
+  --pv: 0.47;
+  width: clamp(3.4rem, 5vw, 4.6rem);
+  aspect-ratio: 360 / 323;
+}
+
+.welcome-part--doe {
+  --pu: 0.205;
+  --pv: 0.465;
+  width: clamp(4.4rem, 6.4vw, 6rem);
   aspect-ratio: 380 / 163;
 }
 
-.welcome-critter--fawn .welcome-critter-img {
+.welcome-part--stag .welcome-part-img {
+  background-image: url("/stag.webp");
+}
+
+.welcome-part--doe .welcome-part-img {
   background-image: url("/fawn.webp");
-  /* warm the deer up to match the sunny meadow */
-  filter: saturate(1.3) contrast(1.06) brightness(0.96)
-    drop-shadow(0 5px 4px rgba(0, 0, 0, 0.3));
 }
 
-.welcome-critter--fawn.is-revealed .welcome-critter-img {
-  animation: welcome-pop-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+/* far away in the shade: a little softer and cooler than up close */
+.welcome-part--stag .welcome-part-img,
+.welcome-part--doe .welcome-part-img {
+  filter: saturate(1.1) brightness(0.9) blur(0.2px)
+    drop-shadow(0 3px 3px rgba(0, 0, 0, 0.3));
 }
 
-.welcome-critter--fawn .welcome-critter-img.is-poked {
+/* they rise into view from behind the grass */
+.welcome-critter--fawn.is-revealed .welcome-part {
+  animation: welcome-pop-in 1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.welcome-critter--fawn.is-revealed .welcome-part--doe {
+  animation-delay: 0.25s;
+}
+
+/* poked: they flick around, then settle */
+.welcome-critter--fawn .is-poked .welcome-part {
   animation: welcome-wiggle 0.7s ease both;
 }
 
-/* the z's stay, floating over the fawn's head */
-.welcome-critter--fawn.is-revealed .welcome-critter-hint {
-  opacity: 1;
-  align-self: start;
-  justify-self: start;
-  margin: -1.4rem 0 0 32%;
+.welcome-critter--fawn .is-poked .welcome-part--doe {
+  animation-delay: 0.15s;
 }
 
-.welcome-critter--fawn.is-revealed .welcome-critter-label {
-  display: none;
+.welcome-critter--fawn.is-revealed .welcome-critter-hint {
+  opacity: 0;
 }
 
 /* — the leaf insect, hiding in the big bush on the left — */
@@ -1177,6 +1276,36 @@ a {
     --ax: 0.4;
   }
 
+  .welcome-critter--bird {
+    --u: 0.49;
+    --v: 0.42;
+  }
+
+  .welcome-part--robin-a {
+    --pu: 0.56;
+    --pv: 0.64;
+  }
+
+  .welcome-part--robin-b {
+    --pu: 0.475;
+    --pv: 0.26;
+  }
+
+  .welcome-critter--fawn {
+    --u: 0.38;
+    --v: 0.44;
+  }
+
+  .welcome-part--stag {
+    --pu: 0.33;
+    --pv: 0.475;
+  }
+
+  .welcome-part--doe {
+    --pu: 0.415;
+    --pv: 0.47;
+  }
+
   .welcome-critter--fish {
     --u: 0.47;
     --v: 0.87;
@@ -1201,17 +1330,6 @@ a {
   .welcome-leaf-link:nth-child(4) {
     --u: 0.53;
     --v: 0.66;
-  }
-
-  .welcome-critter--bird {
-    --u: 0.28;
-    --v: 0.2;
-  }
-
-  .welcome-critter--fawn {
-    --u: 0.44;
-    --v: 0.94;
-    width: 6.5rem;
   }
 
   .welcome-critter--snail {
@@ -1265,6 +1383,8 @@ a {
   .welcome-trail,
   .welcome-sparkle,
   .welcome-critter.is-revealed .welcome-critter-img,
+  .welcome-critter.is-revealed .welcome-part,
+  .welcome-critter .is-poked .welcome-part,
   .welcome-critter .welcome-critter-img.is-poked {
     animation: none;
   }

@@ -9,7 +9,14 @@ const SHAKE_CTA_DELAY_MS = HEADING_DELAY_MS + 1300;
 const SHAKE_ANIMATION_MS = 550;
 // Critters that have been placed in the willow scene so far. The rest
 // stay hidden until they get a spot here.
-const ENABLED_CRITTERS: readonly string[] = ["fish"];
+const ENABLED_CRITTERS: readonly string[] = ["fish", "bird", "fawn"];
+
+// Critters made of more than one animal. Each part is pinned to its own
+// spot in the photo (set in the CSS for its class).
+const CRITTER_PARTS: Partial<Record<string, readonly string[]>> = {
+  bird: ["robin-a", "robin-b"],
+  fawn: ["stag", "doe"],
+};
 
 // Fish spread through the whole river. u/v = where each one swims in the
 // photo (0-1 across and down), range = how far it swims each way (rem).
@@ -212,6 +219,11 @@ export function Welcome() {
               className={`welcome-critter-img${clicks > 1 ? " is-poked" : ""}`}
               aria-hidden="true"
             >
+              {CRITTER_PARTS[critter.id]?.map((part) => (
+                <span key={part} className={`welcome-pin welcome-part welcome-part--${part}`}>
+                  <span className="welcome-part-img" />
+                </span>
+              ))}
               {critter.id === "fish" &&
                 FISH.map((fish, f) => (
                   <span
