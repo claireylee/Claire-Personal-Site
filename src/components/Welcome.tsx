@@ -30,7 +30,7 @@ function CritterHintIcon({ id }: { id: CritterId }) {
           <span>z</span>
         </span>
       );
-    case "mantis":
+    case "leafbug":
       return (
         <span className="welcome-eyes">
           <span />

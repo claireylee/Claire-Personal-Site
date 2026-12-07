@@ -36,20 +36,20 @@ export const welcome = {
     {
       id: "bird",
       hint: "who's singing?",
-      label: "Something is singing in the sky. Find out who.",
-      revealedLabel: "A swallow. Click to make it swoop again.",
+      label: "Something is singing in the tree. Find out who.",
+      revealedLabel: "A little songbird. Click to make it hop.",
     },
     {
       id: "fawn",
       hint: "shh… someone's napping",
       label: "Something is napping in the grass. Take a peek.",
-      revealedLabel: "A sleeping fawn. Click to give it a nudge.",
+      revealedLabel: "A doe and her fawn, napping. Click to give them a nudge.",
     },
     {
-      id: "mantis",
-      hint: "is the grass watching you?",
-      label: "Something is hiding in the grass. Find it.",
-      revealedLabel: "A praying mantis. Click to say hi.",
+      id: "leafbug",
+      hint: "is that leaf watching you?",
+      label: "One of the leaves in the bush looks odd. Take a closer look.",
+      revealedLabel: "A leaf insect. Click to make it sway.",
     },
     {
       id: "snail",
