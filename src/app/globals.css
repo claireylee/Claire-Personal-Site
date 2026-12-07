@@ -190,9 +190,9 @@ a {
   --img-w: max(100cqw, 150.03cqh);
   --img-h: max(66.65cqw, 100cqh);
   background-image: url("/welcome-tree-canopy.webp");
-  /* the willows sway, hinged where their trunks meet the bank (69%) */
-  transform-origin: calc((100cqw - var(--img-w)) * var(--ax) + 0.48 * var(--img-w))
-    calc((100cqh - var(--img-h)) * 0.9 + 0.69 * var(--img-h));
+  /* the willow and its neighbors sway, hinged at the lawn (90%) */
+  transform-origin: calc((100cqw - var(--img-w)) * var(--ax) + 0.46 * var(--img-w))
+    calc((100cqh - var(--img-h)) * 0.9 + 0.9 * var(--img-h));
   will-change: transform;
 }
 
@@ -241,8 +241,8 @@ a {
   font-family: var(--font-serif), serif;
   font-weight: 400;
   font-size: clamp(1.75rem, 5vw, 3.75rem);
-  color: #fffdf4;
-  text-shadow: 0 2px 12px rgba(10, 30, 10, 0.55), 0 1px 3px rgba(10, 30, 10, 0.5);
+  color: #171a10;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.6);
   text-align: right;
   opacity: 0;
   transform: translateY(-14px);
@@ -257,9 +257,9 @@ a {
 .welcome-shake-cta {
   position: absolute;
   /* on the trunk, just under the canopy */
-  /* on the middle willow's trunk */
-  top: calc((100% - var(--img-h)) * 0.9 + 0.55 * var(--img-h));
-  left: calc((100% - var(--img-w)) * var(--ax) + 0.48 * var(--img-w));
+  /* in the willow's curtain of branches, just above the trunk */
+  top: calc((100% - var(--img-h)) * 0.9 + 0.76 * var(--img-h));
+  left: calc((100% - var(--img-w)) * var(--ax) + 0.46 * var(--img-w));
   transform: translate(-50%, -50%);
   margin: 0;
   border: 0;
@@ -331,48 +331,48 @@ a {
   pointer-events: auto;
 }
 
-/* each one starts up in the willows and lands on the grassy bank */
+/* each one starts up in the willow and lands on the lawn below */
 .welcome-drop:nth-child(1) {
-  --u: 0.25;
-  --v: 0.3;
+  --u: 0.36;
+  --v: 0.45;
 }
 
 .welcome-drop:nth-child(2) {
-  --u: 0.36;
-  --v: 0.25;
+  --u: 0.42;
+  --v: 0.38;
 }
 
 .welcome-drop:nth-child(3) {
-  --u: 0.45;
-  --v: 0.3;
+  --u: 0.52;
+  --v: 0.4;
 }
 
 .welcome-drop:nth-child(4) {
-  --u: 0.52;
-  --v: 0.22;
+  --u: 0.58;
+  --v: 0.48;
 }
 
 .welcome-drop:nth-child(1).is-dropped {
-  --u: 0.27;
-  --v: 0.71;
+  --u: 0.34;
+  --v: 0.9;
   transition-delay: 0.05s;
 }
 
 .welcome-drop:nth-child(2).is-dropped {
-  --u: 0.37;
-  --v: 0.66;
+  --u: 0.41;
+  --v: 0.93;
   transition-delay: 0.2s;
 }
 
 .welcome-drop:nth-child(3).is-dropped {
-  --u: 0.44;
-  --v: 0.73;
+  --u: 0.53;
+  --v: 0.92;
   transition-delay: 0.35s;
 }
 
 .welcome-drop:nth-child(4).is-dropped {
-  --u: 0.53;
-  --v: 0.68;
+  --u: 0.6;
+  --v: 0.89;
   transition-delay: 0.5s;
 }
 
@@ -496,20 +496,20 @@ a {
     opacity: 1;
   }
   25% {
-    transform: translate(2.5rem, calc(0.25 * (0.72 - var(--v)) * var(--img-h))) rotate(70deg);
+    transform: translate(2.5rem, calc(0.25 * (0.9 - var(--v)) * var(--img-h))) rotate(70deg);
   }
   50% {
-    transform: translate(-1.5rem, calc(0.55 * (0.72 - var(--v)) * var(--img-h))) rotate(-40deg);
+    transform: translate(-1.5rem, calc(0.55 * (0.9 - var(--v)) * var(--img-h))) rotate(-40deg);
   }
   75% {
-    transform: translate(2rem, calc(0.8 * (0.72 - var(--v)) * var(--img-h))) rotate(110deg);
+    transform: translate(2rem, calc(0.8 * (0.9 - var(--v)) * var(--img-h))) rotate(110deg);
   }
   85% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate(0.5rem, calc((0.72 - var(--v)) * var(--img-h))) rotate(160deg);
+    transform: translate(0.5rem, calc((0.9 - var(--v)) * var(--img-h))) rotate(160deg);
   }
 }
 
@@ -1060,7 +1060,7 @@ a {
    critters that live out at the edges into view. */
 @media (max-aspect-ratio: 3 / 4) {
   .welcome-hero {
-    --ax: 0.4;
+    --ax: 0.47;
   }
 
   .welcome-critter--bird {
