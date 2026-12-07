@@ -340,7 +340,7 @@ a {
 
 .welcome-apple-dot {
   display: block;
-  height: clamp(2.1rem, 3.5vw, 2.9rem);
+  height: clamp(1.8rem, 3vw, 2.5rem);
   aspect-ratio: 202 / 192;
   background: url("/apple.webp") center / contain no-repeat;
   /* grounds the apple on the grass */
