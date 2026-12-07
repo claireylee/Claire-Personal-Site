@@ -7,6 +7,9 @@ import { welcome } from "@/data/content";
 const HEADING_DELAY_MS = 350;
 const SHAKE_CTA_DELAY_MS = HEADING_DELAY_MS + 1300;
 const SHAKE_ANIMATION_MS = 550;
+// The critters are hidden while the new willow scene is being set up;
+// flip this back on once they've been placed in it.
+const SHOW_CRITTERS = false;
 // Extra leaves that flutter down on every shake (just for show).
 const FLURRY = [
   { id: 1, u: 0.22, v: 0.3, img: "leaf-long", delay: 0 },
@@ -115,7 +118,8 @@ export function Welcome() {
       </button>
 
       {/* Hidden critters: each hint reveals one, and clicking it again pokes it. */}
-      {critters.map((critter) => {
+      {SHOW_CRITTERS &&
+        critters.map((critter) => {
         const clicks = critterClicks[critter.id] ?? 0;
         const revealed = clicks > 0;
         return (

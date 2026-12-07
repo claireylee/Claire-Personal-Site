@@ -149,12 +149,12 @@ a {
   justify-content: center;
   overflow: hidden;
   padding: clamp(1.5rem, 5vw, 4rem);
-  /* The scene photo is 1920 x 1278 and covers the hero, anchored near
+  /* The scene photo is 2576 x 1717 and covers the hero, anchored near
      its bottom so the grass never gets cropped (extra height comes off
      the sky). These give its rendered size, so things can be pinned to
      spots in the photo with --u / --v (0-1 across and down the photo). */
-  --img-w: max(100vw, 150.23dvh);
-  --img-h: max(66.56vw, 100dvh);
+  --img-w: max(100vw, 150.03dvh);
+  --img-h: max(66.65vw, 100dvh);
   /* which part of the photo's width stays in view when it's cropped
      (0 = left edge, 1 = right edge); phones shift left to keep the trunk */
   --ax: 0.5;
@@ -187,12 +187,12 @@ a {
 }
 
 .welcome-scene-tree {
-  --img-w: max(100cqw, 150.23cqh);
-  --img-h: max(66.56cqw, 100cqh);
+  --img-w: max(100cqw, 150.03cqh);
+  --img-h: max(66.65cqw, 100cqh);
   background-image: url("/welcome-tree-canopy.webp");
-  /* everything above the meadow sways, hinged at the ground line (83%) */
-  transform-origin: calc((100cqw - var(--img-w)) * var(--ax) + 0.36 * var(--img-w))
-    calc((100cqh - var(--img-h)) * 0.9 + 0.83 * var(--img-h));
+  /* the willows sway, hinged where their trunks meet the bank (69%) */
+  transform-origin: calc((100cqw - var(--img-w)) * var(--ax) + 0.48 * var(--img-w))
+    calc((100cqh - var(--img-h)) * 0.9 + 0.69 * var(--img-h));
   will-change: transform;
 }
 
@@ -257,8 +257,9 @@ a {
 .welcome-shake-cta {
   position: absolute;
   /* on the trunk, just under the canopy */
-  top: calc((100% - var(--img-h)) * 0.9 + 0.7 * var(--img-h));
-  left: calc((100% - var(--img-w)) * var(--ax) + 0.365 * var(--img-w));
+  /* on the middle willow's trunk */
+  top: calc((100% - var(--img-h)) * 0.9 + 0.55 * var(--img-h));
+  left: calc((100% - var(--img-w)) * var(--ax) + 0.48 * var(--img-w));
   transform: translate(-50%, -50%);
   margin: 0;
   border: 0;
@@ -330,48 +331,48 @@ a {
   pointer-events: auto;
 }
 
-/* each one starts up in the oak and lands in the meadow below */
+/* each one starts up in the willows and lands on the grassy bank */
 .welcome-drop:nth-child(1) {
-  --u: 0.4;
-  --v: 0.45;
+  --u: 0.25;
+  --v: 0.3;
 }
 
 .welcome-drop:nth-child(2) {
-  --u: 0.47;
-  --v: 0.38;
+  --u: 0.36;
+  --v: 0.25;
 }
 
 .welcome-drop:nth-child(3) {
-  --u: 0.54;
-  --v: 0.42;
+  --u: 0.45;
+  --v: 0.3;
 }
 
 .welcome-drop:nth-child(4) {
-  --u: 0.6;
-  --v: 0.48;
+  --u: 0.52;
+  --v: 0.22;
 }
 
 .welcome-drop:nth-child(1).is-dropped {
-  --u: 0.385;
-  --v: 0.865;
+  --u: 0.27;
+  --v: 0.71;
   transition-delay: 0.05s;
 }
 
 .welcome-drop:nth-child(2).is-dropped {
-  --u: 0.455;
-  --v: 0.885;
+  --u: 0.37;
+  --v: 0.66;
   transition-delay: 0.2s;
 }
 
 .welcome-drop:nth-child(3).is-dropped {
-  --u: 0.53;
-  --v: 0.87;
+  --u: 0.44;
+  --v: 0.73;
   transition-delay: 0.35s;
 }
 
 .welcome-drop:nth-child(4).is-dropped {
-  --u: 0.605;
-  --v: 0.895;
+  --u: 0.53;
+  --v: 0.68;
   transition-delay: 0.5s;
 }
 
@@ -495,20 +496,20 @@ a {
     opacity: 1;
   }
   25% {
-    transform: translate(2.5rem, calc(0.14 * var(--img-h))) rotate(70deg);
+    transform: translate(2.5rem, calc(0.25 * (0.72 - var(--v)) * var(--img-h))) rotate(70deg);
   }
   50% {
-    transform: translate(-1.5rem, calc(0.3 * var(--img-h))) rotate(-40deg);
+    transform: translate(-1.5rem, calc(0.55 * (0.72 - var(--v)) * var(--img-h))) rotate(-40deg);
   }
   75% {
-    transform: translate(2rem, calc(0.42 * var(--img-h))) rotate(110deg);
+    transform: translate(2rem, calc(0.8 * (0.72 - var(--v)) * var(--img-h))) rotate(110deg);
   }
   85% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate(0.5rem, calc((0.88 - var(--v)) * var(--img-h))) rotate(160deg);
+    transform: translate(0.5rem, calc((0.72 - var(--v)) * var(--img-h))) rotate(160deg);
   }
 }
 
@@ -1059,7 +1060,7 @@ a {
    critters that live out at the edges into view. */
 @media (max-aspect-ratio: 3 / 4) {
   .welcome-hero {
-    --ax: 0.3;
+    --ax: 0.4;
   }
 
   .welcome-critter--bird {
@@ -1081,22 +1082,6 @@ a {
   .welcome-critter--leafbug {
     --u: 0.3;
     --v: 0.75;
-  }
-
-  .welcome-drop:nth-child(1).is-dropped {
-    --u: 0.25;
-  }
-
-  .welcome-drop:nth-child(2).is-dropped {
-    --u: 0.32;
-  }
-
-  .welcome-drop:nth-child(3).is-dropped {
-    --u: 0.4;
-  }
-
-  .welcome-drop:nth-child(4).is-dropped {
-    --u: 0.47;
   }
 }
 
