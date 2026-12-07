@@ -1516,9 +1516,14 @@ a {
 .site-body:has(.room) .site-header,
 .site-body:has(.room) .site-footer,
 .site-body:has(.room) .site-main {
-  position: relative;
-  z-index: 1;
   width: min(100% - 2 * clamp(1.25rem, 5vw, 4rem), 78rem);
+}
+
+/* header, footer and the page's content sit above the fixed grove photo */
+.site-body:has(.room) .site-header,
+.site-body:has(.room) .site-footer {
+  position: relative;
+  z-index: 2;
 }
 
 /* the grove: the river willows at dusk, fixed behind the page */
@@ -1612,8 +1617,12 @@ a {
 }
 
 .room {
-  position: relative;
   padding-block: 1.5rem 4rem;
+}
+
+.room > :not(.grove) {
+  position: relative;
+  z-index: 1;
 }
 
 .room-head {
