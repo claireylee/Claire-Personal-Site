@@ -30,6 +30,15 @@ export const welcome = {
     { label: "Hobbies", href: "/hobbies" },
     { label: "Contact", href: "/contact" },
   ],
+  // Little secrets that show up after the first shake.
+  critters: {
+    birdHint: "who's singing?",
+    birdLabel: "Something is singing in the sky. Find out who.",
+    birdAgainLabel: "A swallow. Click to make it swoop again.",
+    fawnHint: "shh… someone's napping",
+    fawnLabel: "Something is napping in the grass. Take a peek.",
+    fawnAgainLabel: "A sleeping fawn. Click to give it a nudge.",
+  },
 } as const;
 
 export const projects = [
