@@ -709,7 +709,7 @@ a {
   overflow: visible;
 }
 
-/* — two robins: one on the riverbank, one on the curved willow's knot — */
+/* — a bee-eater that flies loops around the willows once found — */
 
 .welcome-critter--bird {
   --u: 0.64;
@@ -718,111 +718,85 @@ a {
   aspect-ratio: 1;
 }
 
-.welcome-part--robin-a,
-.welcome-part--robin-b {
-  width: clamp(2.3rem, 3.2vw, 3rem);
-  transform-origin: 50% 100%;
+.welcome-part--beeeater {
+  --pu: 0.64;
+  --pv: 0.44;
+  width: clamp(3.6rem, 5.5vw, 5.2rem);
+  aspect-ratio: 420 / 363;
+  translate: -50% -50%;
 }
 
-.welcome-part--robin-a {
-  --pu: 0.618;
-  --pv: 0.63;
-  aspect-ratio: 184 / 209;
+.welcome-part--beeeater .welcome-part-img {
+  background-image: url("/beeeater.webp");
+  background-position: center;
+  filter: drop-shadow(0 8px 10px rgba(20, 30, 10, 0.35));
+  transform-origin: 55% 45%;
 }
 
-.welcome-part--robin-b {
-  --pu: 0.651;
-  --pv: 0.297;
-  width: clamp(1.9rem, 2.6vw, 2.5rem);
-  aspect-ratio: 137 / 244;
+/* the path: out across the river, up over the willows, swoop down the
+   bank and back. It faces left, so it flips while flying right. */
+.welcome-critter--bird.is-revealed .welcome-part--beeeater {
+  animation: welcome-beeeater-loop 11s ease-in-out infinite;
 }
 
-.welcome-part--robin-a .welcome-part-img {
-  background-image: url("/robin-right.webp");
+/* wings beat as it goes (a quick squash of the whole bird) */
+.welcome-critter--bird.is-revealed .welcome-part--beeeater .welcome-part-img {
+  animation: welcome-beeeater-flap 0.32s ease-in-out infinite alternate;
 }
 
-.welcome-part--robin-b .welcome-part-img {
-  background-image: url("/robin-left.webp");
-}
-
-.welcome-part--robin-a .welcome-part-img,
-.welcome-part--robin-b .welcome-part-img {
-  filter: drop-shadow(0 3px 3px rgba(20, 30, 10, 0.4));
-}
-
-/* they flutter down to their perches, then fidget now and then */
-.welcome-critter--bird.is-revealed .welcome-part {
-  animation:
-    welcome-bird-land 1s cubic-bezier(0.34, 1.4, 0.64, 1) both,
-    welcome-bird-fidget 4.5s ease-in-out 1s infinite;
-}
-
-.welcome-critter--bird.is-revealed .welcome-part--robin-b {
-  animation-delay: 0.35s, 2.6s;
-}
-
-/* poked: both hop */
-.welcome-critter--bird .is-poked .welcome-part {
-  animation:
-    welcome-bird-hop 0.6s ease both,
-    welcome-bird-fidget 4.5s ease-in-out 0.6s infinite;
-}
-
-.welcome-critter--bird .is-poked .welcome-part--robin-b {
-  animation-delay: 0.15s, 2s;
-}
-
-/* the singing notes hide once the robins are found */
-.welcome-critter--bird.is-revealed .welcome-critter-hint {
-  opacity: 0;
-}
-
-@keyframes welcome-bird-land {
+@keyframes welcome-beeeater-loop {
   0% {
     opacity: 0;
-    transform: translate(-60%, -220%) rotate(-18deg) scale(0.7);
+    transform: translate(0, 0) scale(0.6) scaleX(1) rotate(0deg);
+  }
+  4% {
+    opacity: 1;
+    transform: translate(-4vw, -3vh) scale(0.9) scaleX(1) rotate(-6deg);
+  }
+  18% {
+    transform: translate(-22vw, -20vh) scale(1) scaleX(1) rotate(-10deg);
+  }
+  30% {
+    transform: translate(-40vw, -6vh) scale(1.05) scaleX(1) rotate(8deg);
+  }
+  36% {
+    transform: translate(-45vw, 6vh) scale(1.05) scaleX(-1) rotate(-6deg);
   }
   50% {
-    opacity: 1;
+    transform: translate(-30vw, 18vh) scale(1.15) scaleX(-1) rotate(-12deg);
   }
-  100% {
-    opacity: 1;
-    transform: translate(0, 0) rotate(0deg) scale(1);
-  }
-}
-
-@keyframes welcome-bird-hop {
-  0%,
-  100% {
-    transform: translateY(0) scaleY(1);
-  }
-  20% {
-    transform: translateY(4%) scaleY(0.9);
-  }
-  50% {
-    transform: translateY(-45%) scaleY(1.04);
-  }
-  80% {
-    transform: translateY(2%) scaleY(0.95);
-  }
-}
-
-@keyframes welcome-bird-fidget {
-  0%,
-  70%,
-  100% {
-    transform: rotate(0deg);
+  64% {
+    transform: translate(-8vw, 8vh) scale(1.1) scaleX(-1) rotate(10deg);
   }
   76% {
-    transform: rotate(-7deg);
+    transform: translate(14vw, -14vh) scale(0.95) scaleX(-1) rotate(14deg);
   }
   84% {
-    transform: rotate(4deg);
+    transform: translate(22vw, -4vh) scale(0.95) scaleX(-1) rotate(-4deg);
   }
-  90%,
-  96% {
-    transform: rotate(0deg) scaleX(-1);
+  90% {
+    transform: translate(16vw, 6vh) scale(0.95) scaleX(1) rotate(6deg);
   }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.9) scaleX(1) rotate(0deg);
+  }
+}
+
+@keyframes welcome-beeeater-flap {
+  from {
+    transform: scaleY(1) skewX(0deg);
+  }
+  to {
+    transform: scaleY(0.84) skewX(-4deg);
+  }
+}
+
+/* poked: it sets off on a fresh loop (the new key restarts it) */
+
+/* the singing notes hide once the bird is found */
+.welcome-critter--bird.is-revealed .welcome-critter-hint {
+  opacity: 0;
 }
 
 /* — a family of deer resting on the far lawn, behind the willows — */
@@ -835,16 +809,16 @@ a {
 }
 
 .welcome-part--stag {
-  --pu: 0.14;
-  --pv: 0.475;
-  width: clamp(3.4rem, 5vw, 4.6rem);
+  --pu: 0.13;
+  --pv: 0.48;
+  width: clamp(5.4rem, 8vw, 7.4rem);
   aspect-ratio: 360 / 323;
 }
 
 .welcome-part--doe {
-  --pu: 0.235;
-  --pv: 0.47;
-  width: clamp(4.4rem, 6.4vw, 6rem);
+  --pu: 0.25;
+  --pv: 0.475;
+  width: clamp(7rem, 10.2vw, 9.6rem);
   aspect-ratio: 380 / 163;
 }
 
@@ -1281,14 +1255,9 @@ a {
     --v: 0.42;
   }
 
-  .welcome-part--robin-a {
-    --pu: 0.56;
-    --pv: 0.64;
-  }
-
-  .welcome-part--robin-b {
-    --pu: 0.475;
-    --pv: 0.26;
+  .welcome-part--beeeater {
+    --pu: 0.5;
+    --pv: 0.42;
   }
 
   .welcome-critter--fawn {
@@ -1384,6 +1353,7 @@ a {
   .welcome-sparkle,
   .welcome-critter.is-revealed .welcome-critter-img,
   .welcome-critter.is-revealed .welcome-part,
+  .welcome-critter--bird.is-revealed .welcome-part--beeeater .welcome-part-img,
   .welcome-critter .is-poked .welcome-part,
   .welcome-critter .welcome-critter-img.is-poked {
     animation: none;

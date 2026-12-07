@@ -45,7 +45,7 @@ export const welcome = {
       id: "bird",
       hint: "who's singing?",
       label: "Something is singing in the willows. Find out who.",
-      revealedLabel: "Two robins. Click to make them hop.",
+      revealedLabel: "A bee-eater, flying around the willows. Click to send it on another loop.",
     },
     {
       id: "fawn",

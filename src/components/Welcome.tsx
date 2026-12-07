@@ -14,7 +14,7 @@ const ENABLED_CRITTERS: readonly string[] = ["fish", "bird", "fawn"];
 // Critters made of more than one animal. Each part is pinned to its own
 // spot in the photo (set in the CSS for its class).
 const CRITTER_PARTS: Partial<Record<string, readonly string[]>> = {
-  bird: ["robin-a", "robin-b"],
+  bird: ["beeeater"],
   fawn: ["stag", "doe"],
 };
 
