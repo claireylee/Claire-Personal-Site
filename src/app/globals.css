@@ -190,7 +190,8 @@ a {
   --img-w: max(100cqw, 150.03cqh);
   --img-h: max(66.65cqw, 100cqh);
   background-image: url("/welcome-tree-canopy.webp");
-  /* the willows sway, hinged where their trunks meet the bank (69%) */
+  /* only the three front willows sway (this layer holds just them),
+     hinged where their trunks meet the bank (69%) */
   transform-origin: calc((100cqw - var(--img-w)) * var(--ax) + 0.48 * var(--img-w))
     calc((100cqh - var(--img-h)) * 0.9 + 0.69 * var(--img-h));
   will-change: transform;

@@ -10,6 +10,8 @@ const SHAKE_ANIMATION_MS = 550;
 // The critters are hidden while the new willow scene is being set up;
 // flip this back on once they've been placed in it.
 const SHOW_CRITTERS = false;
+// Nothing falls on a shake for now, while we decide what should.
+const SHOW_DROPS = false;
 // Extra leaves that flutter down on every shake (just for show).
 const FLURRY = [
   { id: 1, u: 0.22, v: 0.3, img: "leaf-long", delay: 0 },
@@ -148,7 +150,8 @@ export function Welcome() {
 
       {/* A few leaves flutter down with every shake. */}
       <div className="welcome-flurry" aria-hidden="true">
-        {shakeCount > 0 &&
+        {SHOW_DROPS &&
+          shakeCount > 0 &&
           FLURRY.map((leaf) => (
             <span
               key={`${shakeCount}-${leaf.id}`}
@@ -170,9 +173,9 @@ export function Welcome() {
           <Link
             key={drop.href}
             href={drop.href}
-            className={`welcome-drop welcome-drop--${drop.kind}${dropsFallen ? " is-dropped" : ""}`}
-            tabIndex={dropsFallen ? 0 : -1}
-            aria-hidden={!dropsFallen}
+            className={`welcome-drop welcome-drop--${drop.kind}${SHOW_DROPS && dropsFallen ? " is-dropped" : ""}`}
+            tabIndex={SHOW_DROPS && dropsFallen ? 0 : -1}
+            aria-hidden={!(SHOW_DROPS && dropsFallen)}
           >
             <span className="welcome-drop-img" aria-hidden="true" />
             <span className="welcome-drop-label">{drop.label}</span>
