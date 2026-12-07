@@ -1580,7 +1580,7 @@ a {
 .page-banner-photo {
   position: absolute;
   inset: 0;
-  background: url("/welcome-tree-bg.webp") 50% 42% / cover no-repeat;
+  background: url("/willow-banner.webp") 50% 42% / cover no-repeat;
   mask: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.5) 55%, transparent);
   -webkit-mask: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.5) 55%, transparent);
 }
@@ -1648,10 +1648,9 @@ a {
 .notebook-entry article {
   position: relative;
   padding: 2rem clamp(1.25rem, 4vw, 2.5rem) 1.75rem;
-  /* ruled notebook paper with a red margin line */
+  /* notebook paper with a red margin line */
   background:
     linear-gradient(90deg, transparent 2.1rem, rgba(190, 80, 70, 0.28) 2.1rem 2.2rem, transparent 2.2rem),
-    repeating-linear-gradient(transparent 0 1.85rem, rgba(78, 126, 134, 0.14) 1.85rem 1.9rem),
     #fffdf6;
   border-radius: 3px;
   box-shadow:
@@ -2003,7 +2002,6 @@ a {
   gap: 1rem;
   padding: 1.75rem 1.75rem 1.5rem;
   background:
-    repeating-linear-gradient(transparent 0 1.85rem, rgba(78, 126, 134, 0.14) 1.85rem 1.9rem),
     #fffdf6;
   border-radius: 3px;
   rotate: -0.6deg;
