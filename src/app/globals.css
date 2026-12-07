@@ -1620,7 +1620,7 @@ a {
   padding-block: 1.5rem 4rem;
 }
 
-.room > :not(.grove) {
+.room > :not(.grove, .water-light, .paper-boat) {
   position: relative;
   z-index: 1;
 }
@@ -1788,7 +1788,7 @@ a {
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: clamp(2rem, 5vw, 4rem);
   animation: exhibit-in 0.6s ease both;
 }
@@ -1803,6 +1803,7 @@ a {
 .tv-stand {
   position: relative;
   width: min(100%, 19rem);
+  margin-top: 2rem;
 }
 
 .crt {
@@ -1922,8 +1923,7 @@ a {
 }
 
 .museum-card {
-  width: min(100%, 24rem);
-  margin-bottom: 1.5rem;
+  width: min(100%, 30rem);
   padding: 1.4rem 1.5rem;
   background: var(--card);
   color: var(--card-ink);
