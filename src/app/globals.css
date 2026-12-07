@@ -805,22 +805,26 @@ a {
 /* — two fawns wandering the grassy bank in front of the willows — */
 
 .welcome-critter--fawn {
-  --u: 0.17;
+  --u: 0.22;
   --v: 0.5;
   width: 9rem;
   aspect-ratio: 2 / 1;
 }
 
 .welcome-part--fawn-a {
-  --pu: 0.11;
+  --pu: 0.17;
   --pv: 0.66;
+  --wl: -3vw;
+  --wr: 5vw;
   width: clamp(6.5rem, 9.5vw, 9rem);
   aspect-ratio: 220 / 314;
 }
 
 .welcome-part--fawn-b {
-  --pu: 0.24;
+  --pu: 0.275;
   --pv: 0.62;
+  --wl: -4vw;
+  --wr: 3vw;
   width: clamp(5.4rem, 8vw, 7.6rem);
   aspect-ratio: 190 / 393;
 }
@@ -866,21 +870,21 @@ a {
   }
   /* walk left */
   40% {
-    transform: translateX(-4vw) scaleX(1);
+    transform: translateX(var(--wl)) scaleX(1);
   }
   /* pause, turn around */
   46% {
-    transform: translateX(-4vw) scaleX(-1);
+    transform: translateX(var(--wl)) scaleX(-1);
   }
   /* walk right, past the start */
   86% {
-    transform: translateX(6vw) scaleX(-1);
+    transform: translateX(var(--wr)) scaleX(-1);
   }
   /* pause, turn back */
   92%,
   100% {
     opacity: 1;
-    transform: translateX(6vw) scaleX(1);
+    transform: translateX(var(--wr)) scaleX(1);
   }
 }
 
@@ -1303,11 +1307,6 @@ a {
   .welcome-part--beeeater {
     --pu: 0.5;
     --pv: 0.42;
-  }
-
-  .welcome-critter--fawn {
-    --u: 0.38;
-    --v: 0.44;
   }
 
   .welcome-critter--fawn {
