@@ -395,6 +395,8 @@ a {
   position: absolute;
   transform: translate(-50%, -50%);
   display: grid;
+  /* one cell exactly the critter's size; wider hints overflow it centered */
+  grid-template: 100% / 100%;
   place-items: center;
   margin: 0;
   padding: 0;
