@@ -6,11 +6,11 @@
 export const site = {
   name: "Claire Lee",
   role: "Product Engineer",
-  email: "hello@example.com",
+  email: "Claireylee1@gmail.com",
   links: {
     github: "https://github.com/claireylee",
-    linkedin: "https://linkedin.com/in/",
-    // resume: "/resume.pdf",
+    linkedin: "www.linkedin.com/in/claireylee1",
+    resume: //"/resume.pdf",
   },
 };
 
@@ -25,7 +25,7 @@ export const welcome = {
   heading: "Hi, I'm Claire",
   shakeCta: "Shake Me",
   // Shows once any animal is out; puts them all back into hiding.
-  calmButton: "ok, that's a lot. shoo",
+  calmButton: "Ok, that's a lot. shoo",
   calmButtonLabel: "Too much going on? Send the animals back into hiding.",
   // Willow leaves that fall when the trees are shaken. Each one links
   // to a page.
@@ -132,35 +132,21 @@ export const projects = [
     outcome: "[How people reacted, or what you would change]",
     links: [{ label: "Code", href: "https://github.com/claireylee/Unread" }],
   },
-  {
-    slug: "inkypages",
-    title: "InkyPages",
-    tagline: "Small experiments in interactive fiction and games",
-    year: "2026",
-    role: "Solo",
-    stack: ["Ink", "Ren'Py", "Godot / GDScript"],
-    problem:
-      "[Why you made these: what you were exploring about interactive stories]",
-    built:
-      "A collection of short pieces: branching stories in Ink and Ren'Py, and a little Godot game where you hop a frog around with the arrow keys.",
-    decision: "[Something you tried that worked, or didn't]",
-    outcome: "[What carried over into your later work]",
-    links: [{ label: "Code", href: "https://github.com/claireylee/InkyPages" }],
-  },
 ];
 
 export const about = {
   heading: "About me",
-  intro: "Under the willow",
+  // intro: "Under the willow",
   paragraphs: [
-    "[Who you are as a product engineer, in a sentence or two: how you think about problems, users, and shipping.]",
-    "I like building things people can poke at, which is why this page is full of hidden animals. My projects range from a digital closet with an AI stylist to a tree classifier and a visual novel. [Add a line about your background or school.]",
-    "[What you're looking for next: the kind of team and problems you want to work on.]",
+    "[]",
+    "[What kind of products do I like/want to build?]",
+    "[What you're looking for next]",
   ],
   currently: [
-    { label: "building", value: "this website, one animal at a time" },
-    { label: "learning", value: "[something you're learning]" },
-    { label: "reading", value: "[a book or newsletter]" },
+    { label: "Building", value: "This website, one animal at a time" },
+    { label: "Learning", value: "[something you're learning]" },
+    { label: "Reading", value: "[a book or newsletter]" },
+    { label: "Watching", value: "[]"},
   ],
   skills: [
     "Product thinking",
@@ -179,35 +165,34 @@ export const hobbies = {
   intro: "A cabinet of curiosities: hover a drawer to peek inside.",
   items: [
     {
-      title: "Outfits",
-      specimen: "Vestis ignea",
-      emoji: "👗",
+      title: "DJing",
+      specimen: "[]",
+      emoji: "[]",
       description:
-        "[Fashion clearly matters to you (you built Fettucine Fits). Say what you love about it.]",
+        "[]",
     },
     {
-      title: "Stories & games",
-      specimen: "Fabula interactiva",
-      emoji: "📖",
-      description: "[What draws you to interactive stories and visual novels]",
+      title: "Fishing",
+      specimen: "[]",
+      emoji: "[]",
+      description: "[]",
+    {
+      title: "[]",
+      specimen: "[]",
+      emoji: "[]",
+      description: "[]",
     },
     {
-      title: "Trees",
-      specimen: "Salix babylonica",
-      emoji: "🌳",
-      description: "[Willows, apparently. Anything outdoors you love]",
-    },
-    {
-      title: "Hobby four",
-      specimen: "Curiositas",
-      emoji: "✨",
-      description: "[Something unexpected that shows personality]",
+      title: "[]",
+      specimen: "[]",
+      emoji: "[]",
+      description: "[]",
     },
   ],
 };
 
 export const contact = {
   heading: "Leave a note by the river",
-  body: "Open to product engineering roles. Write me a note and it'll float my way, or reach me directly below.",
+  body: "Open to product engineering roles. Write me a note, and it'll float my way, or reach me directly below.",
   sentMessage: "Your note is on its way down the river. Thank you!",
 };
