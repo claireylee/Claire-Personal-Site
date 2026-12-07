@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { site } from "@/data/content";
 import { NavLinks } from "@/components/NavLinks";
 
 export function Header() {
@@ -15,7 +14,7 @@ export function Header() {
   return (
     <header className="site-header">
       <Link href="/" className="site-logo">
-        {site.name}
+        <span aria-hidden="true">←</span> back to the willows
       </Link>
       <NavLinks />
     </header>
