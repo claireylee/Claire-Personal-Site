@@ -149,9 +149,10 @@ a {
   justify-content: center;
   overflow: hidden;
   padding: clamp(1.5rem, 5vw, 4rem);
-  /* The scene photo is 2576 x 1714 and covers the hero. These give its
-     rendered size, so things can be pinned to spots in the photo with
-     --u / --v (0-1 across and down the photo). */
+  /* The scene photo is 2576 x 1714 and covers the hero, anchored near
+     its bottom so the grass never gets cropped (extra height comes off
+     the sky). These give its rendered size, so things can be pinned to
+     spots in the photo with --u / --v (0-1 across and down the photo). */
   --img-w: max(100vw, 150.3dvh);
   --img-h: max(66.54vw, 100dvh);
 }
@@ -162,7 +163,6 @@ a {
   z-index: 0;
   overflow: hidden;
   background: #bcd8ef;
-  filter: saturate(1.1) contrast(1.08) brightness(1.02);
   /* lets the tree layer find its trunk in cq units */
   container-type: size;
 }
@@ -173,7 +173,7 @@ a {
 .welcome-scene-tree {
   position: absolute;
   inset: 0;
-  background-position: center;
+  background-position: 50% 90%;
   background-size: cover;
   background-repeat: no-repeat;
   image-rendering: -webkit-optimize-contrast;
@@ -189,7 +189,7 @@ a {
   background-image: url("/welcome-tree-canopy.webp");
   /* pivot at the base of the trunk (50.5%, 91% of the photo) */
   transform-origin: calc(50cqw + 0.005 * var(--img-w))
-    calc(50cqh + 0.41 * var(--img-h));
+    calc((100cqh - var(--img-h)) * 0.9 + 0.91 * var(--img-h));
   will-change: transform;
 }
 
@@ -251,7 +251,7 @@ a {
 .welcome-shake-cta {
   position: absolute;
   /* on the trunk, just under the canopy */
-  top: calc(50% + 0.2 * var(--img-h));
+  top: calc((100% - var(--img-h)) * 0.9 + 0.7 * var(--img-h));
   left: calc(50% + 0.005 * var(--img-w));
   transform: translate(-50%, -50%);
   margin: 0;
@@ -304,7 +304,7 @@ a {
   --u: 0.5;
   --v: 0.5;
   left: calc(50% + (var(--u) - 0.5) * var(--img-w));
-  top: calc(50% + (var(--v) - 0.5) * var(--img-h));
+  top: calc((100% - var(--img-h)) * 0.9 + var(--v) * var(--img-h));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -422,7 +422,7 @@ a {
 .welcome-critter {
   position: absolute;
   left: calc(50% + (var(--u) - 0.5) * var(--img-w));
-  top: calc(50% + (var(--v) - 0.5) * var(--img-h));
+  top: calc((100% - var(--img-h)) * 0.9 + var(--v) * var(--img-h));
   transform: translate(-50%, -50%);
   display: grid;
   /* one cell exactly the critter's size; wider hints overflow it centered */
