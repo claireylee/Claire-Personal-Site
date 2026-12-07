@@ -1,4 +1,4 @@
-# Claire personal site
+Personal site
 
 <!-- Portfolio blueprint for product engineering roles. Structure and placeholder copy only — design is yours to evolve.
 
