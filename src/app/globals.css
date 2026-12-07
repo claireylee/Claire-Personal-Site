@@ -316,7 +316,7 @@ a {
 
 .welcome-apple:nth-child(1).is-dropped {
   top: 66%;
-  left: 31%;
+  left: 28%;
   transition-delay: 0.05s;
 }
 
