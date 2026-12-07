@@ -51,7 +51,7 @@ export const welcome = {
       id: "fawn",
       hint: "someone's wandering in the shade…",
       label: "Something is moving on the far lawn. Take a peek.",
-      revealedLabel: "Two fawns, wandering the lawn. Click to make them hop.",
+      revealedLabel: "A fawn, wandering the bank. Click to make it hop.",
     },
     {
       id: "leafbug",

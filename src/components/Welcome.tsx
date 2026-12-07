@@ -15,7 +15,7 @@ const ENABLED_CRITTERS: readonly string[] = ["fish", "bird", "fawn"];
 // spot in the photo (set in the CSS for its class).
 const CRITTER_PARTS: Partial<Record<string, readonly string[]>> = {
   bird: ["beeeater"],
-  fawn: ["fawn-a", "fawn-b"],
+  fawn: ["fawn-a"],
 };
 
 // Fish spread through the whole river. u/v = where each one swims in the

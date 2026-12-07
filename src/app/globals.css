@@ -845,7 +845,7 @@ a {
   }
 }
 
-/* — two fawns wandering the grassy bank in front of the willows — */
+/* — a fawn wandering the grassy bank in front of the willows — */
 
 .welcome-critter--fawn {
   --u: 0.22;
@@ -858,31 +858,17 @@ a {
   --pu: 0.15;
   --pv: 0.66;
   --wl: -1.5vw;
-  --wr: 1.5vw;
+  --wr: 6vw;
   width: clamp(6.5rem, 9.5vw, 9rem);
   aspect-ratio: 220 / 314;
-}
-
-.welcome-part--fawn-b {
-  --pu: 0.265;
-  --pv: 0.62;
-  --wl: -1vw;
-  --wr: 0.5vw;
-  width: clamp(5.4rem, 8vw, 7.6rem);
-  aspect-ratio: 190 / 393;
 }
 
 .welcome-part--fawn-a .welcome-part-img {
   background-image: url("/fawn-a.webp");
 }
 
-.welcome-part--fawn-b .welcome-part-img {
-  background-image: url("/fawn-b.webp");
-}
-
 /* up close in dappled light, with a soft shadow on the grass */
-.welcome-part--fawn-a .welcome-part-img,
-.welcome-part--fawn-b .welcome-part-img {
+.welcome-part--fawn-a .welcome-part-img {
   filter: saturate(1.05) brightness(0.97)
     drop-shadow(0 5px 4px rgba(0, 0, 0, 0.35));
   transform-origin: 50% 100%;
@@ -892,11 +878,6 @@ a {
    with a little step-bob as they walk */
 .welcome-critter--fawn.is-revealed .welcome-part {
   animation: welcome-fawn-wander 16s ease-in-out infinite;
-}
-
-.welcome-critter--fawn.is-revealed .welcome-part--fawn-b {
-  animation-duration: 19s;
-  animation-delay: -6s;
 }
 
 .welcome-critter--fawn.is-revealed .welcome-part-img {
@@ -1362,10 +1343,6 @@ a {
     --pv: 0.66;
   }
 
-  .welcome-part--fawn-b {
-    --pu: 0.43;
-    --pv: 0.62;
-  }
 
   .welcome-critter--fish {
     --u: 0.47;
