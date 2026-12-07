@@ -966,7 +966,7 @@ a {
 
 .welcome-critter--ladybug {
   --u: 0.375;
-  --v: 0.765;
+  --v: 0.805;
   width: clamp(1.1rem, 1.5vw, 1.35rem);
   aspect-ratio: 116 / 153;
 }
