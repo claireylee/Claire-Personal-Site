@@ -24,12 +24,13 @@ export const nav = [
 export const welcome = {
   heading: "Hi, I'm Claire",
   shakeCta: "Shake Me",
-  // What falls out of the oak when it's shaken: each one links to a page.
-  drops: [
-    { label: "About Me", href: "/about", kind: "acorn" },
-    { label: "Projects", href: "/work", kind: "leaf-oak" },
-    { label: "Hobbies", href: "/hobbies", kind: "acorn-tilted" },
-    { label: "Contact", href: "/contact", kind: "leaf-serrated" },
+  // Fireflies that rise out of the grass when the willows are shaken.
+  // Each one links to a page.
+  fireflies: [
+    { label: "About Me", href: "/about" },
+    { label: "Projects", href: "/work" },
+    { label: "Hobbies", href: "/hobbies" },
+    { label: "Contact", href: "/contact" },
   ],
   // Little secrets hidden around the scene. Each shows a hint first;
   // clicking the hint reveals the critter, clicking again pokes it.

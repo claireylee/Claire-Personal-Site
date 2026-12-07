@@ -203,8 +203,8 @@ a {
 
 .welcome-heading,
 .welcome-shake-cta,
-.welcome-drops,
-.welcome-flurry {
+.welcome-fireflies,
+.welcome-firefly-links {
   z-index: 1;
 }
 
@@ -301,217 +301,262 @@ a {
   color: #eaffb0;
 }
 
-.welcome-drops,
-.welcome-flurry {
+/* —— Fireflies —— */
+
+/* the scene settles into dusk once the fireflies come out */
+.welcome-scene {
+  transition: filter 1.6s ease;
+}
+
+.welcome-hero.is-dusk .welcome-scene {
+  filter: brightness(0.72) saturate(1.08) hue-rotate(-6deg);
+}
+
+.welcome-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 40% 60%,
+    transparent 35%,
+    rgba(18, 22, 40, 0.45) 100%
+  );
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+.welcome-hero.is-dusk::after {
+  opacity: 1;
+}
+
+.welcome-fireflies,
+.welcome-firefly-links {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-.welcome-drop {
+/* the glowing body: a hot white core, a golden halo and a soft bloom */
+.welcome-firefly-light {
+  position: relative;
+  display: block;
+  width: var(--size, 10px);
+  height: var(--size, 10px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffef0 0 30%, #fff3a0 55%, #ffd84a 100%);
+  box-shadow:
+    0 0 calc(var(--size, 10px) * 0.6) calc(var(--size, 10px) * 0.3) #ffec80,
+    0 0 calc(var(--size, 10px) * 2) calc(var(--size, 10px) * 0.8) rgba(255, 214, 80, 0.55),
+    0 0 calc(var(--size, 10px) * 5) calc(var(--size, 10px) * 1.6) rgba(255, 200, 60, 0.22);
+  animation: welcome-firefly-twinkle 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.37s);
+}
+
+@keyframes welcome-firefly-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  45% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* a four-point star glint that flashes across the link fireflies */
+.welcome-firefly-glint {
   position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--size) * 4.2);
+  height: calc(var(--size) * 4.2);
+  translate: -50% -50%;
+  background:
+    linear-gradient(90deg, transparent 0 42%, rgba(255, 255, 235, 0.95) 50%, transparent 58% 100%)
+      center / 100% 12% no-repeat,
+    linear-gradient(0deg, transparent 0 42%, rgba(255, 255, 235, 0.95) 50%, transparent 58% 100%)
+      center / 12% 100% no-repeat;
+  mask: radial-gradient(circle, #000 0 18%, transparent 70%);
+  -webkit-mask: radial-gradient(circle, #000 0 18%, transparent 70%);
+  animation: welcome-firefly-glint 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.8s);
+  pointer-events: none;
+}
+
+@keyframes welcome-firefly-glint {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+    transform: rotate(0deg) scale(0.4);
+  }
+  72% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
+  85% {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.6);
+  }
+}
+
+/* — the swarm — */
+
+.welcome-firefly-ambient {
+  position: absolute;
+  left: calc((100% - var(--img-w)) * var(--ax) + var(--u) * var(--img-w));
+  top: calc((100% - var(--img-h)) * 0.9 + var(--v) * var(--img-h));
+  --size: 6px;
+  opacity: 0;
+}
+
+.welcome-firefly-ambient--2 {
+  --size: 8px;
+}
+
+.welcome-firefly-ambient .welcome-firefly-light {
+  translate: -50% -50%;
+}
+
+/* rise up out of the grass, then wander in slow loops */
+.welcome-fireflies.is-out .welcome-firefly-ambient {
+  animation:
+    welcome-firefly-rise 2.6s cubic-bezier(0.2, 0.7, 0.3, 1) both,
+    welcome-firefly-wander 7s ease-in-out infinite;
+  animation-delay:
+    calc(0.25s + var(--i) * 0.11s),
+    calc(2.6s + var(--i) * -0.9s);
+}
+
+@keyframes welcome-firefly-rise {
+  from {
+    opacity: 0;
+    transform: translate(0, 9rem);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes welcome-firefly-wander {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(1.6rem, -1.1rem);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translate(0.4rem, -2.2rem);
+  }
+  75% {
+    transform: translate(-1.4rem, -0.8rem);
+  }
+}
+
+/* — the four that are links — */
+
+.welcome-firefly {
   --u: 0.5;
   --v: 0.5;
+  --size: 13px;
+  position: absolute;
   left: calc((100% - var(--img-w)) * var(--ax) + var(--u) * var(--img-w));
   top: calc((100% - var(--img-h)) * 0.9 + var(--v) * var(--img-h));
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.9rem;
+  translate: -50% -50%;
+  padding: 0.6rem;
   text-decoration: none;
   opacity: 0;
-  transform: translate(-50%, -10px) scale(0.5);
-  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
-    top 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.6s ease;
   pointer-events: none;
 }
 
-.welcome-drop.is-dropped {
-  opacity: 1;
-  transform: translate(-50%, 0) scale(1);
+.welcome-firefly:nth-child(1) {
+  --u: 0.19;
+  --v: 0.55;
+}
+
+.welcome-firefly:nth-child(2) {
+  --u: 0.33;
+  --v: 0.47;
+}
+
+.welcome-firefly:nth-child(3) {
+  --u: 0.47;
+  --v: 0.53;
+}
+
+.welcome-firefly:nth-child(4) {
+  --u: 0.6;
+  --v: 0.45;
+}
+
+.welcome-firefly.is-out {
   pointer-events: auto;
+  animation:
+    welcome-firefly-rise 2.8s cubic-bezier(0.2, 0.7, 0.3, 1) both,
+    welcome-firefly-hover 4.5s ease-in-out infinite;
+  animation-delay:
+    calc(0.5s + var(--i) * 0.3s),
+    calc(3.3s + var(--i) * 0.3s);
 }
 
-/* each one starts up in the willows and lands on the grassy bank */
-.welcome-drop:nth-child(1) {
-  --u: 0.25;
-  --v: 0.3;
-}
-
-.welcome-drop:nth-child(2) {
-  --u: 0.36;
-  --v: 0.25;
-}
-
-.welcome-drop:nth-child(3) {
-  --u: 0.45;
-  --v: 0.3;
-}
-
-.welcome-drop:nth-child(4) {
-  --u: 0.52;
-  --v: 0.22;
-}
-
-.welcome-drop:nth-child(1).is-dropped {
-  --u: 0.27;
-  --v: 0.71;
-  transition-delay: 0.05s;
-}
-
-.welcome-drop:nth-child(2).is-dropped {
-  --u: 0.37;
-  --v: 0.66;
-  transition-delay: 0.2s;
-}
-
-.welcome-drop:nth-child(3).is-dropped {
-  --u: 0.44;
-  --v: 0.73;
-  transition-delay: 0.35s;
-}
-
-.welcome-drop:nth-child(4).is-dropped {
-  --u: 0.53;
-  --v: 0.68;
-  transition-delay: 0.5s;
-}
-
-/* leaves drift down slower and sway on the way */
-.welcome-drop--leaf-oak,
-.welcome-drop--leaf-serrated {
-  transition: opacity 0.5s ease, transform 1.3s ease,
-    top 1.4s cubic-bezier(0.3, 0.1, 0.3, 1), left 1.4s ease-in-out;
-}
-
-.welcome-drop--leaf-oak.is-dropped .welcome-drop-img,
-.welcome-drop--leaf-serrated.is-dropped .welcome-drop-img {
-  animation: welcome-leaf-settle 1.4s ease-out both;
-}
-
-.welcome-drop:nth-child(2).is-dropped .welcome-drop-img {
-  animation-delay: 0.2s;
-}
-
-.welcome-drop:nth-child(4).is-dropped .welcome-drop-img {
-  animation-delay: 0.5s;
-}
-
-@keyframes welcome-leaf-settle {
-  0% {
-    rotate: -50deg;
-  }
-  30% {
-    rotate: 35deg;
-  }
-  60% {
-    rotate: -20deg;
-  }
+@keyframes welcome-firefly-hover {
+  0%,
   100% {
-    rotate: var(--rest, 0deg);
-  }
-}
-
-.welcome-drop-img {
-  display: block;
-  background-position: center;
-  background-size: contain;
-  background-repeat: no-repeat;
-  /* a shadow that grounds it on the grass */
-  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.35));
-  rotate: var(--rest, 0deg);
-  transition: transform 0.2s ease;
-}
-
-.welcome-drop--acorn .welcome-drop-img {
-  height: clamp(1.6rem, 2.5vw, 2.1rem);
-  aspect-ratio: 140 / 198;
-  background-image: url("/acorn.webp");
-  --rest: -12deg;
-}
-
-.welcome-drop--acorn-tilted .welcome-drop-img {
-  height: clamp(1.4rem, 2.2vw, 1.85rem);
-  aspect-ratio: 160 / 153;
-  background-image: url("/acorn-tilted.webp");
-  --rest: 6deg;
-}
-
-.welcome-drop--leaf-oak .welcome-drop-img {
-  height: clamp(2.4rem, 3.8vw, 3.2rem);
-  aspect-ratio: 200 / 271;
-  background-image: url("/leaf-oak.webp");
-  --rest: 62deg;
-}
-
-.welcome-drop--leaf-serrated .welcome-drop-img {
-  height: clamp(2.4rem, 3.8vw, 3.2rem);
-  aspect-ratio: 180 / 263;
-  background-image: url("/leaf-serrated.webp");
-  --rest: -70deg;
-}
-
-.welcome-drop:hover .welcome-drop-img,
-.welcome-drop:focus-visible .welcome-drop-img {
-  transform: scale(1.12);
-}
-
-.welcome-drop-label {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #fff;
-  background: rgba(20, 23, 15, 0.6);
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.welcome-drop:hover .welcome-drop-label,
-.welcome-drop:focus-visible .welcome-drop-label {
-  opacity: 1;
-}
-
-/* the extra leaves: flutter from the canopy to the meadow, then fade */
-.welcome-flurry-leaf {
-  position: absolute;
-  left: calc((100% - var(--img-w)) * var(--ax) + var(--u) * var(--img-w));
-  top: calc((100% - var(--img-h)) * 0.9 + var(--v) * var(--img-h));
-  width: clamp(1.25rem, 2vw, 1.75rem);
-  aspect-ratio: 3 / 4;
-  background-position: center;
-  background-size: contain;
-  background-repeat: no-repeat;
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.3));
-  opacity: 0;
-  animation: welcome-flurry-fall 3.4s ease-in var(--delay) both;
-}
-
-@keyframes welcome-flurry-fall {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(0deg);
-  }
-  8% {
     opacity: 1;
-  }
-  25% {
-    transform: translate(2.5rem, calc(0.25 * (0.72 - var(--v)) * var(--img-h))) rotate(70deg);
+    transform: translate(0, 0);
   }
   50% {
-    transform: translate(-1.5rem, calc(0.55 * (0.72 - var(--v)) * var(--img-h))) rotate(-40deg);
-  }
-  75% {
-    transform: translate(2rem, calc(0.8 * (0.72 - var(--v)) * var(--img-h))) rotate(110deg);
-  }
-  85% {
     opacity: 1;
+    transform: translate(0.35rem, -0.6rem);
   }
-  100% {
-    opacity: 0;
-    transform: translate(0.5rem, calc((0.72 - var(--v)) * var(--img-h))) rotate(160deg);
-  }
+}
+
+.welcome-firefly-label {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(20, 18, 8, 0.5);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 230, 140, 0.35);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #fff8d6;
+  text-shadow: 0 0 8px rgba(255, 220, 110, 0.8);
+  white-space: nowrap;
+  box-shadow: 0 0 14px rgba(255, 214, 90, 0.25);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.welcome-firefly:hover .welcome-firefly-light,
+.welcome-firefly:focus-visible .welcome-firefly-light {
+  --size: 17px;
+}
+
+.welcome-firefly:hover .welcome-firefly-label,
+.welcome-firefly:focus-visible .welcome-firefly-label {
+  background: rgba(40, 32, 8, 0.7);
+  box-shadow: 0 0 22px rgba(255, 214, 90, 0.55);
+}
+
+.welcome-firefly:focus-visible {
+  outline: none;
 }
 
 /* —— Welcome critters: little secrets hidden around the scene —— */
@@ -1064,6 +1109,26 @@ a {
     --ax: 0.4;
   }
 
+  .welcome-firefly:nth-child(1) {
+    --u: 0.34;
+    --v: 0.58;
+  }
+
+  .welcome-firefly:nth-child(2) {
+    --u: 0.43;
+    --v: 0.47;
+  }
+
+  .welcome-firefly:nth-child(3) {
+    --u: 0.5;
+    --v: 0.6;
+  }
+
+  .welcome-firefly:nth-child(4) {
+    --u: 0.54;
+    --v: 0.42;
+  }
+
   .welcome-critter--bird {
     --u: 0.28;
     --v: 0.2;
@@ -1087,10 +1152,6 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .welcome-flurry {
-    display: none;
-  }
-
   .welcome-hero.is-shaking .welcome-scene-tree {
     animation: none;
   }
@@ -1100,8 +1161,21 @@ a {
   }
 
   .welcome-heading,
-  .welcome-drop {
+  .welcome-scene,
+  .welcome-hero::after {
     transition-duration: 0.01ms;
+  }
+
+  /* fireflies just appear and glow, without rising or drifting */
+  .welcome-fireflies.is-out .welcome-firefly-ambient,
+  .welcome-firefly.is-out {
+    animation: none;
+    opacity: 1;
+  }
+
+  .welcome-firefly-light,
+  .welcome-firefly-glint {
+    animation: none;
   }
 
   .welcome-notes span,
@@ -1110,7 +1184,6 @@ a {
   .welcome-trail,
   .welcome-sparkle,
   .welcome-critter.is-revealed .welcome-critter-img,
-  .welcome-drop.is-dropped .welcome-drop-img,
   .welcome-critter .welcome-critter-img.is-poked {
     animation: none;
   }

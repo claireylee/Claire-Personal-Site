@@ -10,16 +10,23 @@ const SHAKE_ANIMATION_MS = 550;
 // The critters are hidden while the new willow scene is being set up;
 // flip this back on once they've been placed in it.
 const SHOW_CRITTERS = false;
-// Nothing falls on a shake for now, while we decide what should.
-const SHOW_DROPS = false;
-// Extra leaves that flutter down on every shake (just for show).
-const FLURRY = [
-  { id: 1, u: 0.22, v: 0.3, img: "leaf-long", delay: 0 },
-  { id: 2, u: 0.48, v: 0.22, img: "leaf-oak", delay: 0.15 },
-  { id: 3, u: 0.63, v: 0.35, img: "leaf-serrated", delay: 0.3 },
-  { id: 4, u: 0.4, v: 0.4, img: "leaf-serrated", delay: 0.45 },
-  { id: 5, u: 0.56, v: 0.15, img: "leaf-long", delay: 0.6 },
-  { id: 6, u: 0.78, v: 0.28, img: "leaf-oak", delay: 0.25 },
+// Extra fireflies that drift around for atmosphere (not links).
+// u/v are spots in the photo (0-1 across and down); size is 1 or 2.
+const AMBIENT_FIREFLIES = [
+  { u: 0.06, v: 0.3, size: 1 },
+  { u: 0.12, v: 0.58, size: 2 },
+  { u: 0.21, v: 0.24, size: 1 },
+  { u: 0.27, v: 0.66, size: 1 },
+  { u: 0.36, v: 0.32, size: 2 },
+  { u: 0.42, v: 0.6, size: 1 },
+  { u: 0.52, v: 0.2, size: 1 },
+  { u: 0.58, v: 0.62, size: 2 },
+  { u: 0.66, v: 0.36, size: 1 },
+  { u: 0.73, v: 0.52, size: 1 },
+  { u: 0.81, v: 0.27, size: 2 },
+  { u: 0.88, v: 0.46, size: 1 },
+  { u: 0.94, v: 0.33, size: 1 },
+  { u: 0.31, v: 0.46, size: 1 },
 ] as const;
 
 const { critters } = welcome;
@@ -64,9 +71,8 @@ export function Welcome() {
   const [showHeading, setShowHeading] = useState(false);
   const [showShakeCta, setShowShakeCta] = useState(false);
   const [isShaking, setIsShaking] = useState(false);
-  const [dropsFallen, setDropsFallen] = useState(false);
-  // bumps on each shake so the leaf flurry replays
-  const [shakeCount, setShakeCount] = useState(0);
+  // once the willows have been shaken, the fireflies come out
+  const [firefliesOut, setFirefliesOut] = useState(false);
   const [hasShaken, setHasShaken] = useState(false);
   // how many times each critter has been clicked (0 = still hidden)
   const [critterClicks, setCritterClicks] = useState<Partial<Record<CritterId, number>>>({});
@@ -83,8 +89,7 @@ export function Welcome() {
 
   function handleShake() {
     setIsShaking(true);
-    setDropsFallen(true);
-    setShakeCount((n) => n + 1);
+    setFirefliesOut(true);
     setHasShaken(true);
     setTimeout(() => setIsShaking(false), SHAKE_ANIMATION_MS);
   }
@@ -95,7 +100,7 @@ export function Welcome() {
 
   return (
     <section
-      className={`welcome-hero${isShaking ? " is-shaking" : ""}`}
+      className={`welcome-hero${isShaking ? " is-shaking" : ""}${firefliesOut ? " is-dusk" : ""}`}
       aria-labelledby="welcome-heading"
     >
       {/* Background plate and tree are separate layers so only the tree moves. */}
@@ -148,40 +153,45 @@ export function Welcome() {
         );
       })}
 
-      {/* A few leaves flutter down with every shake. */}
-      <div className="welcome-flurry" aria-hidden="true">
-        {SHOW_DROPS &&
-          shakeCount > 0 &&
-          FLURRY.map((leaf) => (
-            <span
-              key={`${shakeCount}-${leaf.id}`}
-              className="welcome-flurry-leaf"
-              style={
-                {
-                  "--u": leaf.u,
-                  "--v": leaf.v,
-                  "--delay": `${leaf.delay}s`,
-                  backgroundImage: `url("/${leaf.img}.webp")`,
-                } as CSSProperties
-              }
-            />
-          ))}
-      </div>
-
-      <div className="welcome-drops">
-        {welcome.drops.map((drop) => (
-          <Link
-            key={drop.href}
-            href={drop.href}
-            className={`welcome-drop welcome-drop--${drop.kind}${SHOW_DROPS && dropsFallen ? " is-dropped" : ""}`}
-            tabIndex={SHOW_DROPS && dropsFallen ? 0 : -1}
-            aria-hidden={!(SHOW_DROPS && dropsFallen)}
+      {/* Fireflies: a swarm for atmosphere, plus four that are links. */}
+      <div
+        className={`welcome-fireflies${firefliesOut ? " is-out" : ""}`}
+        aria-hidden="true"
+      >
+        {AMBIENT_FIREFLIES.map((fly, i) => (
+          <span
+            key={i}
+            className={`welcome-firefly-ambient welcome-firefly-ambient--${fly.size}`}
+            style={
+              {
+                "--u": fly.u,
+                "--v": fly.v,
+                "--i": i,
+              } as CSSProperties
+            }
           >
-            <span className="welcome-drop-img" aria-hidden="true" />
-            <span className="welcome-drop-label">{drop.label}</span>
-          </Link>
+            <span className="welcome-firefly-light" />
+          </span>
         ))}
       </div>
+
+      <nav className="welcome-firefly-links" aria-label="Pages">
+        {welcome.fireflies.map((fly, i) => (
+          <Link
+            key={fly.href}
+            href={fly.href}
+            className={`welcome-firefly${firefliesOut ? " is-out" : ""}`}
+            style={{ "--i": i } as CSSProperties}
+            tabIndex={firefliesOut ? 0 : -1}
+            aria-hidden={!firefliesOut}
+          >
+            <span className="welcome-firefly-light" aria-hidden="true">
+              <span className="welcome-firefly-glint" />
+            </span>
+            <span className="welcome-firefly-label">{fly.label}</span>
+          </Link>
+        ))}
+      </nav>
     </section>
   );
 }
