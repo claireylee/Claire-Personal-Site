@@ -1,15 +1,36 @@
 import { hobbies } from "@/data/content";
+import { Fill } from "@/components/Fill";
+import { PageBanner } from "@/components/PageBanner";
 
+// A cabinet of curiosities: each hobby is a specimen drawer that slides
+// open on hover (or keyboard focus).
 export function Hobbies() {
   return (
-    <section className="section page-section" aria-labelledby="hobbies-heading">
-      <h1 id="hobbies-heading">{hobbies.heading}</h1>
-      <p className="section-intro">{hobbies.intro}</p>
-      <ul className="hobby-list">
-        {hobbies.items.map((item) => (
-          <li key={item.title} className="hobby-item">
-            <h2>{item.title}</h2>
-            <p>{item.description}</p>
+    <section className="page" aria-labelledby="hobbies-heading">
+      <PageBanner id="hobbies-heading" kicker="cabinet of curiosities" title={hobbies.heading} />
+      <p className="page-intro">{hobbies.intro}</p>
+
+      <ul className="cabinet">
+        {hobbies.items.map((item, i) => (
+          <li key={item.title}>
+            <div className="drawer" tabIndex={0}>
+              <div className="drawer-front">
+                <span className="drawer-label">
+                  <span className="drawer-no">No. {i + 1}</span>
+                  {item.title}
+                </span>
+                <span className="drawer-knob" aria-hidden="true" />
+              </div>
+              <div className="drawer-inside">
+                <span className="drawer-specimen" aria-hidden="true">
+                  {item.emoji}
+                </span>
+                <p className="drawer-latin">{item.specimen}</p>
+                <p>
+                  <Fill text={item.description} />
+                </p>
+              </div>
+            </div>
           </li>
         ))}
       </ul>
