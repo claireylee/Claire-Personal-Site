@@ -6,7 +6,7 @@ import { PageBanner } from "@/components/PageBanner";
 export function About() {
   return (
     <section className="page" aria-labelledby="about-heading">
-      <PageBanner id="about-heading" kicker={about.intro} title={about.heading} />
+      <PageBanner id="about-heading" title={about.heading} />
 
       <div className="about-body">
         {about.paragraphs.map((paragraph) => (

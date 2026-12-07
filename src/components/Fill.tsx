@@ -8,7 +8,7 @@ export function Fill({ text }: { text: string }) {
       {parts.map((part, i) =>
         part.startsWith("[") && part.endsWith("]") ? (
           <span key={i} className="fill-note" title="To fill in">
-            {part.slice(1, -1)}
+            {part.slice(1, -1) || "to fill in"}
           </span>
         ) : (
           <span key={i}>{part}</span>

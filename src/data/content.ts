@@ -9,8 +9,8 @@ export const site = {
   email: "Claireylee1@gmail.com",
   links: {
     github: "https://github.com/claireylee",
-    linkedin: "www.linkedin.com/in/claireylee1",
-    resume: //"/resume.pdf",
+    linkedin: "https://www.linkedin.com/in/claireylee1",
+    // resume: "/resume.pdf",
   },
 };
 
@@ -176,6 +176,7 @@ export const hobbies = {
       specimen: "[]",
       emoji: "[]",
       description: "[]",
+    },
     {
       title: "[]",
       specimen: "[]",
