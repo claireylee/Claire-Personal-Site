@@ -720,7 +720,7 @@ a {
 
 .welcome-part--robin-a,
 .welcome-part--robin-b {
-  width: clamp(1.9rem, 2.6vw, 2.5rem);
+  width: clamp(2.3rem, 3.2vw, 3rem);
   transform-origin: 50% 100%;
 }
 
@@ -733,7 +733,7 @@ a {
 .welcome-part--robin-b {
   --pu: 0.651;
   --pv: 0.297;
-  width: clamp(1.6rem, 2.2vw, 2.1rem);
+  width: clamp(1.9rem, 2.6vw, 2.5rem);
   aspect-ratio: 137 / 244;
 }
 
@@ -828,22 +828,22 @@ a {
 /* — a family of deer resting on the far lawn, behind the willows — */
 
 .welcome-critter--fawn {
-  --u: 0.15;
+  --u: 0.2;
   --v: 0.43;
   width: 9rem;
   aspect-ratio: 2 / 1;
 }
 
 .welcome-part--stag {
-  --pu: 0.1;
-  --pv: 0.47;
+  --pu: 0.14;
+  --pv: 0.475;
   width: clamp(3.4rem, 5vw, 4.6rem);
   aspect-ratio: 360 / 323;
 }
 
 .welcome-part--doe {
-  --pu: 0.205;
-  --pv: 0.465;
+  --pu: 0.235;
+  --pv: 0.47;
   width: clamp(4.4rem, 6.4vw, 6rem);
   aspect-ratio: 380 / 163;
 }
