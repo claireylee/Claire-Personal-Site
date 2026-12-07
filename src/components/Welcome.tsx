@@ -10,23 +10,28 @@ const SHAKE_ANIMATION_MS = 550;
 // The critters are hidden while the new willow scene is being set up;
 // flip this back on once they've been placed in it.
 const SHOW_CRITTERS = false;
-// Extra fireflies that drift around for atmosphere (not links).
-// u/v are spots in the photo (0-1 across and down); size is 1 or 2.
-const AMBIENT_FIREFLIES = [
-  { u: 0.06, v: 0.3, size: 1 },
-  { u: 0.12, v: 0.58, size: 2 },
-  { u: 0.21, v: 0.24, size: 1 },
-  { u: 0.27, v: 0.66, size: 1 },
-  { u: 0.36, v: 0.32, size: 2 },
-  { u: 0.42, v: 0.6, size: 1 },
-  { u: 0.52, v: 0.2, size: 1 },
-  { u: 0.58, v: 0.62, size: 2 },
-  { u: 0.66, v: 0.36, size: 1 },
-  { u: 0.73, v: 0.52, size: 1 },
-  { u: 0.81, v: 0.27, size: 2 },
-  { u: 0.88, v: 0.46, size: 1 },
-  { u: 0.94, v: 0.33, size: 1 },
-  { u: 0.31, v: 0.46, size: 1 },
+// Extra leaves that flutter down on every shake (just for show).
+// u = where across the photo it falls (0-1), v0/v = start and landing
+// height in the photo, r = how it's tilted when it lands.
+const FALLING_LEAVES = [
+  { u: 0.08, v0: 0.12, v: 0.6, r: 70, silver: false },
+  { u: 0.2, v0: 0.05, v: 0.74, r: -40, silver: true },
+  { u: 0.27, v0: 0.18, v: 0.58, r: 110, silver: false },
+  { u: 0.36, v0: 0.08, v: 0.76, r: -75, silver: false },
+  { u: 0.45, v0: 0.2, v: 0.7, r: 30, silver: true },
+  { u: 0.55, v0: 0.1, v: 0.8, r: -100, silver: false },
+  { u: 0.63, v0: 0.22, v: 0.84, r: 55, silver: false },
+  { u: 0.71, v0: 0.06, v: 0.9, r: -20, silver: true },
+  { u: 0.8, v0: 0.15, v: 0.82, r: 85, silver: false },
+  { u: 0.9, v0: 0.09, v: 0.93, r: -60, silver: false },
+] as const;
+
+// Where the four link leaves start up in the willows and land on the bank.
+const LINK_LEAVES = [
+  { v0: 0.14, r: -58, silver: false },
+  { v0: 0.08, r: 64, silver: true },
+  { v0: 0.18, r: -30, silver: false },
+  { v0: 0.1, r: 48, silver: false },
 ] as const;
 
 const { critters } = welcome;
@@ -71,8 +76,10 @@ export function Welcome() {
   const [showHeading, setShowHeading] = useState(false);
   const [showShakeCta, setShowShakeCta] = useState(false);
   const [isShaking, setIsShaking] = useState(false);
-  // once the willows have been shaken, the fireflies come out
-  const [firefliesOut, setFirefliesOut] = useState(false);
+  // once the willows have been shaken, the link leaves are on the ground
+  const [leavesFallen, setLeavesFallen] = useState(false);
+  // bumps on each shake so the extra leaves fall again
+  const [shakeCount, setShakeCount] = useState(0);
   const [hasShaken, setHasShaken] = useState(false);
   // how many times each critter has been clicked (0 = still hidden)
   const [critterClicks, setCritterClicks] = useState<Partial<Record<CritterId, number>>>({});
@@ -89,7 +96,8 @@ export function Welcome() {
 
   function handleShake() {
     setIsShaking(true);
-    setFirefliesOut(true);
+    setLeavesFallen(true);
+    setShakeCount((n) => n + 1);
     setHasShaken(true);
     setTimeout(() => setIsShaking(false), SHAKE_ANIMATION_MS);
   }
@@ -100,7 +108,7 @@ export function Welcome() {
 
   return (
     <section
-      className={`welcome-hero${isShaking ? " is-shaking" : ""}${firefliesOut ? " is-dusk" : ""}`}
+      className={`welcome-hero${isShaking ? " is-shaking" : ""}`}
       aria-labelledby="welcome-heading"
     >
       {/* Background plate and tree are separate layers so only the tree moves. */}
@@ -153,44 +161,52 @@ export function Welcome() {
         );
       })}
 
-      {/* Fireflies: a swarm for atmosphere, plus four that are links. */}
-      <div
-        className={`welcome-fireflies${firefliesOut ? " is-out" : ""}`}
-        aria-hidden="true"
-      >
-        {AMBIENT_FIREFLIES.map((fly, i) => (
-          <span
-            key={i}
-            className={`welcome-firefly-ambient welcome-firefly-ambient--${fly.size}`}
-            style={
-              {
-                "--u": fly.u,
-                "--v": fly.v,
-                "--i": i,
-              } as CSSProperties
-            }
-          >
-            <span className="welcome-firefly-light" />
-          </span>
-        ))}
+      {/* Extra leaves flutter down with every shake. */}
+      <div className="welcome-falling-leaves" aria-hidden="true">
+        {shakeCount > 0 &&
+          FALLING_LEAVES.map((leaf, i) => (
+            <span
+              key={`${shakeCount}-${i}`}
+              className={`welcome-leaf welcome-leaf--falling${leaf.silver ? " is-silver" : ""}`}
+              style={
+                {
+                  "--u": leaf.u,
+                  "--v0": leaf.v0,
+                  "--v": leaf.v,
+                  "--r": `${leaf.r}deg`,
+                  "--i": i,
+                } as CSSProperties
+              }
+            />
+          ))}
       </div>
 
-      <nav className="welcome-firefly-links" aria-label="Pages">
-        {welcome.fireflies.map((fly, i) => (
-          <Link
-            key={fly.href}
-            href={fly.href}
-            className={`welcome-firefly${firefliesOut ? " is-out" : ""}`}
-            style={{ "--i": i } as CSSProperties}
-            tabIndex={firefliesOut ? 0 : -1}
-            aria-hidden={!firefliesOut}
-          >
-            <span className="welcome-firefly-light" aria-hidden="true">
-              <span className="welcome-firefly-glint" />
-            </span>
-            <span className="welcome-firefly-label">{fly.label}</span>
-          </Link>
-        ))}
+      <nav className="welcome-leaf-links" aria-label="Pages">
+        {welcome.leaves.map((link, i) => {
+          const leaf = LINK_LEAVES[i % LINK_LEAVES.length];
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`welcome-leaf-link${leavesFallen ? " is-fallen" : ""}`}
+              style={
+                {
+                  "--v0": leaf.v0,
+                  "--r": `${leaf.r}deg`,
+                  "--i": i,
+                } as CSSProperties
+              }
+              tabIndex={leavesFallen ? 0 : -1}
+              aria-hidden={!leavesFallen}
+            >
+              <span
+                className={`welcome-leaf${leaf.silver ? " is-silver" : ""}`}
+                aria-hidden="true"
+              />
+              <span className="welcome-leaf-label">{link.label}</span>
+            </Link>
+          );
+        })}
       </nav>
     </section>
   );

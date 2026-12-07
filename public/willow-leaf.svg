@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 160">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#3f6b24"/>
+      <stop offset="0.48" stop-color="#5f8f35"/>
+      <stop offset="0.52" stop-color="#4c7a2b"/>
+      <stop offset="1" stop-color="#3a6420"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.18"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 4 C30 30 35 62 33 94 C31 122 25 142 20 152 C15 142 9 122 7 94 C5 62 10 30 20 4 Z" fill="url(#g)"/>
+  <path d="M20 4 C30 30 35 62 33 94 C31 122 25 142 20 152 C15 142 9 122 7 94 C5 62 10 30 20 4 Z" fill="url(#sheen)"/>
+  <path d="M20 6 L20 158" stroke="#b9d07a" stroke-width="1.4" stroke-linecap="round"/>
+  <g stroke="#a9c56a" stroke-opacity="0.45" stroke-width="0.7" fill="none">
+    <path d="M20 30 Q25 34 29 44"/><path d="M20 30 Q15 34 11 44"/>
+    <path d="M20 52 Q26 57 31 68"/><path d="M20 52 Q14 57 9 68"/>
+    <path d="M20 76 Q26 81 31 92"/><path d="M20 76 Q14 81 9 92"/>
+    <path d="M20 100 Q25 105 29 116"/><path d="M20 100 Q15 105 11 116"/>
+    <path d="M20 122 Q23 127 25 135"/><path d="M20 122 Q17 127 15 135"/>
+  </g>
+  <path d="M20 152 L20 159" stroke="#7a5a35" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

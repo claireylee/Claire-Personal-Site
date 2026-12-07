@@ -24,9 +24,9 @@ export const nav = [
 export const welcome = {
   heading: "Hi, I'm Claire",
   shakeCta: "Shake Me",
-  // Fireflies that rise out of the grass when the willows are shaken.
-  // Each one links to a page.
-  fireflies: [
+  // Willow leaves that fall when the trees are shaken. Each one links
+  // to a page.
+  leaves: [
     { label: "About Me", href: "/about" },
     { label: "Projects", href: "/work" },
     { label: "Hobbies", href: "/hobbies" },
