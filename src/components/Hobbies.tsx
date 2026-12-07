@@ -17,15 +17,17 @@ export function Hobbies() {
               <div className="drawer-front">
                 <span className="drawer-label">
                   <span className="drawer-no">No. {i + 1}</span>
-                  {item.title}
+                  <Fill text={item.title} />
                 </span>
                 <span className="drawer-knob" aria-hidden="true" />
               </div>
               <div className="drawer-inside">
                 <span className="drawer-specimen" aria-hidden="true">
-                  {item.emoji}
+                  {item.emoji.startsWith("[") ? "✦" : item.emoji}
                 </span>
-                <p className="drawer-latin">{item.specimen}</p>
+                <p className="drawer-latin">
+                  <Fill text={item.specimen} />
+                </p>
                 <p>
                   <Fill text={item.description} />
                 </p>
