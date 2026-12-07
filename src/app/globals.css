@@ -472,7 +472,7 @@ a {
 .welcome-firefly {
   --u: 0.5;
   --v: 0.5;
-  --size: 13px;
+  --size: 16px;
   position: absolute;
   left: calc((100% - var(--img-w)) * var(--ax) + var(--u) * var(--img-w));
   top: calc((100% - var(--img-h)) * 0.9 + var(--v) * var(--img-h));
@@ -498,8 +498,8 @@ a {
 }
 
 .welcome-firefly:nth-child(3) {
-  --u: 0.47;
-  --v: 0.53;
+  --u: 0.43;
+  --v: 0.635;
 }
 
 .welcome-firefly:nth-child(4) {
@@ -546,7 +546,7 @@ a {
 
 .welcome-firefly:hover .welcome-firefly-light,
 .welcome-firefly:focus-visible .welcome-firefly-light {
-  --size: 17px;
+  --size: 21px;
 }
 
 .welcome-firefly:hover .welcome-firefly-label,
@@ -1120,8 +1120,8 @@ a {
   }
 
   .welcome-firefly:nth-child(3) {
-    --u: 0.5;
-    --v: 0.6;
+    --u: 0.45;
+    --v: 0.66;
   }
 
   .welcome-firefly:nth-child(4) {
