@@ -969,18 +969,18 @@ a {
   }
 
   .welcome-critter--fawn {
-    --u: 0.6;
+    --u: 0.58;
     --v: 0.935;
     width: 6.5rem;
   }
 
   .welcome-critter--leafbug {
-    --u: 0.39;
+    --u: 0.415;
     --v: 0.78;
   }
 
   .welcome-critter--snail {
-    --u: 0.405;
+    --u: 0.43;
     --v: 0.965;
   }
 }
