@@ -1,42 +1,49 @@
-import type { CSSProperties } from "react";
 import { about } from "@/data/content";
 import { Fill } from "@/components/Fill";
 import { PageBanner } from "@/components/PageBanner";
 
+// The statement is on a sheer screen strung up between the willows,
+// with small placards set out on the grass below.
 export function About() {
+  const [lead, ...rest] = about.paragraphs;
   return (
-    <section className="page" aria-labelledby="about-heading">
-      <PageBanner id="about-heading" title={about.heading} />
+    <section className="room" aria-labelledby="about-heading">
+      <PageBanner id="about-heading" kicker="ROOM 01" title={about.heading} />
 
-      <div className="about-body">
-        {about.paragraphs.map((paragraph) => (
-          <p key={paragraph.slice(0, 24)}>
-            <Fill text={paragraph} />
+      <div className="sheer-hang">
+        <span className="cord cord-left" aria-hidden="true" />
+        <span className="cord cord-right" aria-hidden="true" />
+        <div className="sheer">
+          <p className="sheer-lead">
+            <Fill text={lead} />
           </p>
-        ))}
+          {rest.map((paragraph, i) => (
+            <p key={i}>
+              <Fill text={paragraph} />
+            </p>
+          ))}
+        </div>
       </div>
 
-      <h2 className="page-subhead">Currently</h2>
-      <dl className="currently">
-        {about.currently.map((item) => (
-          <div key={item.label}>
-            <dt>{item.label}</dt>
-            <dd>
-              <Fill text={item.value} />
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <h2 className="page-subhead">Things I work with</h2>
-      <ul className="leaf-skills">
-        {about.skills.map((skill, i) => (
-          <li key={skill} style={{ "--i": i } as CSSProperties}>
-            <span className="leaf-skill-leaf" aria-hidden="true" />
-            {skill}
-          </li>
-        ))}
-      </ul>
+      <div className="placards">
+        <section aria-labelledby="currently-heading">
+          <h2 id="currently-heading">CURRENTLY</h2>
+          <dl>
+            {about.currently.map((item) => (
+              <div key={item.label}>
+                <dt>{item.label.toLowerCase()}</dt>
+                <dd>
+                  <Fill text={item.value} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <section aria-labelledby="materials-heading">
+          <h2 id="materials-heading">MATERIALS</h2>
+          <p>{about.skills.join(", ")}</p>
+        </section>
+      </div>
     </section>
   );
 }
