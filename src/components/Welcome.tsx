@@ -206,7 +206,7 @@ export function Welcome() {
         aria-hidden={!anyCritterOut}
         aria-label={welcome.calmButtonLabel}
       >
-        <span aria-hidden="true">🙈</span> {welcome.calmButton}
+        {welcome.calmButton}
       </button>
 
       <button

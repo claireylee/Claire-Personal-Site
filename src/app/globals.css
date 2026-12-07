@@ -357,13 +357,6 @@ a {
   text-underline-offset: 0.2em;
 }
 
-/* the monkey covers its eyes a little harder on hover */
-.welcome-calm:hover span,
-.welcome-calm:focus-visible span {
-  display: inline-block;
-  animation: welcome-wiggle 0.6s ease;
-}
-
 /* —— Falling willow leaves —— */
 
 .welcome-falling-leaves,
