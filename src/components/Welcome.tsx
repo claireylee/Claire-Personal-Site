@@ -41,6 +41,8 @@ function CritterHintIcon({ id }: { id: CritterId }) {
       return <span className="welcome-trail" />;
     case "ladybug":
       return <span className="welcome-sparkle">✦</span>;
+    default:
+      return null;
   }
 }
 
@@ -75,78 +77,6 @@ export function Welcome() {
   }
 
   return (
-        <span className="welcome-notes">
-          <span>♪</span>
-          <span>♫</span>
-          <span>♪</span>
-        </span>
-      );
-    case "fawn":
-      return (
-        <span className="welcome-zzz">
-          <span>z</span>
-          <span>z</span>
-          <span>z</span>
-        </span>
-      );
-    case "mantis":
-      return (
-        <span className="welcome-eyes">
-          <span />
-          <span />
-        </span>
-      );
-    case "snail":
-      return <span className="welcome-trail" />;
-    case "ladybug":
-      return <span className="welcome-sparkle">✦</span>;
-  }
-}
-
-export function Welcome() {
-  const [showHeading, setShowHeading] = useState(false);
-  const [showShakeCta, setShowShakeCta] = useState(false);
-  const [isShaking, setIsShaking] = useState(false);
-  const [applesDropped, setApplesDropped] = useState(false);
-  const [hasShaken, setHasShaken] = useState(false);
-  // how many times each critter has been clicked (0 = still hidden)
-  const [critterClicks, setCritterClicks] = useState<Partial<Record<CritterId, number>>>({});
-
-  useEffect(() => {
-    const headingTimer = setTimeout(() => setShowHeading(true), HEADING_DELAY_MS);
-    const shakeCtaTimer = setTimeout(() => setShowShakeCta(true), SHAKE_CTA_DELAY_MS);
-
-    return () => {
-      clearTimeout(headingTimer);
-      clearTimeout(shakeCtaTimer);
-    };
-  }, []);
-
-  function handleShake() {
-    setIsShaking(true);
-    setApplesDropped(true);
-    setHasShaken(true);
-    setTimeout(() => setIsShaking(false), SHAKE_ANIMATION_MS);
-  }
-
-  function handleBird() {
-    if (birdState === "swooping") return;
-    // a new key restarts the swoop animation from the start
-    setBirdSwoops((n) => n + 1);
-    setBirdState("swooping");
-    setTimeout(() => setBirdState("gliding"), BIRD_SWOOP_MS);
-  }
-
-  function handleFawn() {
-    if (!fawnRevealed) {
-      setFawnRevealed(true);
-      return;
-    }
-    setFawnNudged(true);
-    setTimeout(() => setFawnNudged(false), FAWN_NUDGE_MS);
-  }
-
-  return (
     <section
       className={`welcome-hero${isShaking ? " is-shaking" : ""}`}
       aria-labelledby="welcome-heading"
@@ -172,6 +102,7 @@ export function Welcome() {
         {welcome.shakeCta}
       </button>
 
+      {/* Hidden critters: each hint reveals one, and clicking it again pokes it. */}
       {critters.map((critter) => {
         const clicks = critterClicks[critter.id] ?? 0;
         const revealed = clicks > 0;
