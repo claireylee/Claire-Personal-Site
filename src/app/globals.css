@@ -1074,8 +1074,13 @@ a {
   }
 
   .welcome-critter--snail {
-    --u: 0.27;
+    --u: 0.3;
     --v: 0.965;
+  }
+
+  .welcome-critter--leafbug {
+    --u: 0.3;
+    --v: 0.75;
   }
 
   .welcome-drop:nth-child(1).is-dropped {
