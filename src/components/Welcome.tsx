@@ -11,16 +11,42 @@ const SHAKE_ANIMATION_MS = 550;
 // stay hidden until they get a spot here.
 const ENABLED_CRITTERS: readonly string[] = ["fish"];
 
-// The school of fish: each one's depth offset and timing.
+// Fish spread through the whole river. u/v = where each one swims in the
+// photo (0-1 across and down), range = how far it swims each way (rem).
 const FISH = [
-  { y: "-1.6rem", delay: "0s", size: 1 },
-  { y: "0.9rem", delay: "-1.6s", size: 0.85 },
-  { y: "-0.3rem", delay: "-3.4s", size: 0.7 },
-  { y: "2.1rem", delay: "-5.1s", size: 0.95 },
-  { y: "-2.6rem", delay: "-6.6s", size: 0.65 },
-  { y: "1.5rem", delay: "-7.9s", size: 0.75 },
-  { y: "0.2rem", delay: "-2.5s", size: 0.6 },
+  { u: 0.24, v: 0.95, range: 3.5, size: 0.7, delay: "0s" },
+  { u: 0.37, v: 0.885, range: 6, size: 0.85, delay: "-1.6s" },
+  { u: 0.5, v: 0.93, range: 7, size: 1, delay: "-3.4s" },
+  { u: 0.6, v: 0.84, range: 6, size: 0.9, delay: "-5.1s" },
+  { u: 0.58, v: 0.975, range: 5, size: 0.75, delay: "-6.6s" },
+  { u: 0.72, v: 0.95, range: 7, size: 1, delay: "-7.9s" },
+  { u: 0.79, v: 0.75, range: 6, size: 0.8, delay: "-2.5s" },
+  { u: 0.86, v: 0.97, range: 5, size: 0.7, delay: "-4.2s" },
+  { u: 0.9, v: 0.86, range: 6, size: 0.95, delay: "-0.8s" },
+  { u: 0.75, v: 0.64, range: 4, size: 0.55, delay: "-5.8s" },
+  { u: 0.94, v: 0.64, range: 3.5, size: 0.6, delay: "-3s" },
 ] as const;
+
+// Extra bubble clusters dotted around the river (u/v in the photo).
+const BUBBLE_SPOTS = [
+  { u: 0.29, v: 0.93 },
+  { u: 0.46, v: 0.87 },
+  { u: 0.63, v: 0.96 },
+  { u: 0.68, v: 0.8 },
+  { u: 0.86, v: 0.84 },
+  { u: 0.93, v: 0.7 },
+  { u: 0.71, v: 0.67 },
+] as const;
+
+function Bubbles({ count = 8 }: { count?: number }) {
+  return (
+    <span className="welcome-bubbles">
+      {Array.from({ length: count }, (_, b) => (
+        <span key={b} />
+      ))}
+    </span>
+  );
+}
 // Extra leaves that flutter down on every shake (just for show).
 // u = where across the photo it falls (0-1), v0/v = start and landing
 // height in the photo, r = how it's tilted when it lands.
@@ -80,11 +106,24 @@ function CritterHintIcon({ id }: { id: CritterId }) {
       return <span className="welcome-sparkle">✦</span>;
     case "fish":
       return (
-        <span className="welcome-bubbles">
-          {Array.from({ length: 8 }, (_, b) => (
-            <span key={b} />
+        <>
+          <Bubbles />
+          {BUBBLE_SPOTS.map((spot, i) => (
+            <span
+              key={i}
+              className="welcome-bubbles-spot"
+              style={
+                {
+                  "--bu": spot.u,
+                  "--bv": spot.v,
+                  "--bi": i,
+                } as CSSProperties
+              }
+            >
+              <Bubbles count={4} />
+            </span>
           ))}
-        </span>
+        </>
       );
     default:
       return null;
@@ -180,7 +219,9 @@ export function Welcome() {
                     className="welcome-fish"
                     style={
                       {
-                        "--fy": fish.y,
+                        "--fu": fish.u,
+                        "--fv": fish.v,
+                        "--range": `${fish.range}rem`,
                         "--fd": fish.delay,
                         "--fs": fish.size,
                         "--f": f,

@@ -1001,6 +1001,14 @@ a {
 .welcome-bubbles span:nth-child(7) { left: 2.4rem; width: 0.85rem; height: 0.85rem; animation-delay: 2.2s; animation-duration: 3s; }
 .welcome-bubbles span:nth-child(8) { left: 0.4rem; width: 0.4rem; height: 0.4rem; animation-delay: 1.4s; animation-duration: 2.6s; }
 
+.welcome-bubbles-spot .welcome-bubbles span {
+  animation-delay: calc(var(--bi) * -0.45s - var(--n, 0) * 0.6s);
+}
+
+.welcome-bubbles-spot .welcome-bubbles span:nth-child(2) { --n: 1; }
+.welcome-bubbles-spot .welcome-bubbles span:nth-child(3) { --n: 2; }
+.welcome-bubbles-spot .welcome-bubbles span:nth-child(4) { --n: 3; }
+
 @keyframes welcome-bubble-rise {
   0% {
     opacity: 0;
@@ -1025,13 +1033,18 @@ a {
 }
 
 /* each fish swims along the river and turns around at the ends */
-.welcome-fish {
+/* fish and bubble spots are pinned to their own place in the river,
+   measured from this critter's spot (--u/--v) */
+.welcome-fish,
+.welcome-bubbles-spot {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  left: calc(50% + (var(--fu, var(--bu)) - var(--u)) * var(--img-w));
+  top: calc(50% + (var(--fv, var(--bv)) - var(--v)) * var(--img-h));
+}
+
+.welcome-fish {
   width: calc(clamp(3.5rem, 5.5vw, 4.75rem) * var(--fs));
   aspect-ratio: 360 / 181;
-  margin-top: var(--fy);
   translate: -50% -50%;
   animation: welcome-fish-swim 9s ease-in-out infinite;
   animation-delay: var(--fd);
@@ -1053,19 +1066,19 @@ a {
 
 @keyframes welcome-fish-swim {
   0% {
-    transform: translateX(-7rem) scaleX(1);
+    transform: translateX(calc(-1 * var(--range))) scaleX(1);
   }
   44% {
-    transform: translateX(7rem) translateY(-0.3rem) scaleX(1);
+    transform: translateX(var(--range)) translateY(-0.3rem) scaleX(1);
   }
   50% {
-    transform: translateX(7.3rem) translateY(-0.1rem) scaleX(-1);
+    transform: translateX(calc(var(--range) + 0.3rem)) translateY(-0.1rem) scaleX(-1);
   }
   94% {
-    transform: translateX(-7rem) translateY(0.3rem) scaleX(-1);
+    transform: translateX(calc(-1 * var(--range))) translateY(0.3rem) scaleX(-1);
   }
   100% {
-    transform: translateX(-7.3rem) scaleX(1);
+    transform: translateX(calc(-1 * var(--range) - 0.3rem)) scaleX(1);
   }
 }
 
@@ -1101,11 +1114,6 @@ a {
   animation: welcome-fish-scatter 1.4s cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
 
-.welcome-critter--fish .welcome-critter-img.is-poked .welcome-fish:nth-child(1) {
-  margin-top: calc(var(--fy) - 1.2rem);
-  transition: margin-top 1.4s ease;
-}
-
 @keyframes welcome-fish-scatter {
   0% {
     transform: scale(1);
@@ -1120,8 +1128,16 @@ a {
   }
 }
 
-/* the hint steps aside once the fish are found */
+.welcome-bubbles-spot {
+  translate: -50% -100%;
+}
+
+/* once the fish are found the label goes, but the bubbles keep rising */
 .welcome-critter--fish.is-revealed .welcome-critter-hint {
+  opacity: 1;
+}
+
+.welcome-critter--fish.is-revealed .welcome-critter-label {
   opacity: 0;
 }
 
