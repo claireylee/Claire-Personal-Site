@@ -389,7 +389,7 @@ a {
   opacity: 1;
 }
 
-/* —— Welcome critters: hidden swallow + napping fawn —— */
+/* —— Welcome critters: little secrets hidden around the scene —— */
 
 .welcome-critter {
   position: absolute;
@@ -404,7 +404,7 @@ a {
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.8s ease;
+  transition: opacity 0.15s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -423,22 +423,41 @@ a {
   grid-area: 1 / 1;
 }
 
+.welcome-critter-img {
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0;
+}
+
+.welcome-critter.is-revealed .welcome-critter-img {
+  opacity: 1;
+}
+
 .welcome-critter-hint {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.2rem;
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  gap: 0.25rem;
+  transition: opacity 0.5s ease;
 }
 
+/* most hints step aside once their critter is found */
+.welcome-critter.is-revealed .welcome-critter-hint {
+  opacity: 0;
+}
+
+/* same type as the Shake Me button */
 .welcome-critter-label {
   padding: 0.2rem 0.65rem;
   border-radius: 999px;
   background: rgba(18, 28, 16, 0.5);
   backdrop-filter: blur(3px);
-  font-family: var(--font-serif), serif;
-  font-style: italic;
-  font-size: clamp(0.875rem, 1.15vw, 1rem);
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(0.8125rem, 1.1vw, 0.9375rem);
+  font-weight: 600;
   color: #fff;
   white-space: nowrap;
   opacity: 0.9;
@@ -451,42 +470,63 @@ a {
   background: rgba(18, 28, 16, 0.7);
 }
 
-/* Sky: the swallow */
+/* — hint symbols — */
 
-.welcome-critter--bird {
-  top: 24%;
-  left: 20%;
-  width: clamp(4.5rem, 9vw, 7.5rem);
-  aspect-ratio: 360 / 292;
+.welcome-notes,
+.welcome-zzz {
+  display: flex;
+  align-items: flex-end;
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 600;
+  line-height: 1;
 }
 
 .welcome-notes {
-  display: flex;
   gap: 0.4rem;
   font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-  line-height: 1;
   color: #1d3557;
   text-shadow: 0 0 6px rgba(255, 255, 255, 0.9), 0 0 2px #fff;
 }
 
-.welcome-notes span {
-  display: inline-block;
-  animation: welcome-note-float 2.4s ease-in-out infinite;
+.welcome-zzz {
+  gap: 0.15rem;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
-.welcome-notes span:nth-child(2) {
+.welcome-notes span,
+.welcome-zzz span {
+  display: inline-block;
+  animation: welcome-hint-bob 2.4s ease-in-out infinite;
+}
+
+.welcome-notes span:nth-child(2),
+.welcome-zzz span:nth-child(2) {
   animation-delay: 0.4s;
 }
 
-.welcome-notes span:nth-child(3) {
+.welcome-notes span:nth-child(3),
+.welcome-zzz span:nth-child(3) {
   animation-delay: 0.8s;
 }
 
-@keyframes welcome-note-float {
+.welcome-zzz span:nth-child(1) {
+  font-size: 1.05rem;
+}
+
+.welcome-zzz span:nth-child(2) {
+  font-size: 1.35rem;
+}
+
+.welcome-zzz span:nth-child(3) {
+  font-size: 1.7rem;
+}
+
+@keyframes welcome-hint-bob {
   0%,
   100% {
     transform: translateY(0) rotate(-6deg);
-    opacity: 0.55;
+    opacity: 0.5;
   }
   50% {
     transform: translateY(-8px) rotate(6deg);
@@ -494,40 +534,101 @@ a {
   }
 }
 
-.welcome-bird-flight {
-  width: 100%;
-  height: 100%;
-  opacity: 0;
+/* two little eyes that blink, peeking out of the grass */
+.welcome-eyes {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.25rem 0.4rem;
 }
 
-.welcome-bird-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: url("/bird.webp") center / contain no-repeat;
+.welcome-eyes span {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 55%, #1a1a1a 0 32%, #f4f7e8 36%);
+  box-shadow: 0 0 0 1.5px #3c5a1e, 0 1px 3px rgba(0, 0, 0, 0.45);
+  animation: welcome-eyes-blink 3.6s ease-in-out infinite;
+}
+
+@keyframes welcome-eyes-blink {
+  0%,
+  44%,
+  52%,
+  100% {
+    transform: scaleY(1);
+  }
+  48% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* a glistening slime trail */
+.welcome-trail {
+  width: clamp(3rem, 5vw, 4.25rem);
+  height: 0.3rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 35%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0.55) 65%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+  animation: welcome-trail-shine 2.2s linear infinite;
+}
+
+@keyframes welcome-trail-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.welcome-sparkle {
+  font-size: 1.2rem;
+  line-height: 1;
+  color: #fff6c2;
+  text-shadow: 0 0 6px #ffe98a, 0 0 12px rgba(255, 233, 138, 0.7);
+  animation: welcome-sparkle-twinkle 1.8s ease-in-out infinite;
+}
+
+@keyframes welcome-sparkle-twinkle {
+  0%,
+  100% {
+    transform: scale(0.75) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+/* — the swallow (sky) — */
+
+.welcome-critter--bird {
+  top: 17%;
+  left: 20%;
+  width: clamp(4.5rem, 9vw, 7.5rem);
+  aspect-ratio: 360 / 292;
+}
+
+.welcome-critter--bird .welcome-critter-img {
+  background-image: url("/bird.webp");
   filter: drop-shadow(0 6px 6px rgba(20, 40, 80, 0.25));
 }
 
-.welcome-critter--bird:not(.is-hidden) .welcome-critter-hint {
-  opacity: 0;
-  transform: translateY(-6px);
+/* swoops in, then keeps gliding; clicking again replays the swoop */
+.welcome-critter--bird.is-revealed .welcome-critter-img {
+  animation: welcome-bird-swoop 2.6s cubic-bezier(0.33, 0.1, 0.25, 1) both,
+    welcome-bird-glide 3.2s ease-in-out 2.6s infinite;
 }
 
-.welcome-critter--bird.is-swooping .welcome-bird-flight {
-  opacity: 1;
-  animation: welcome-bird-swoop 2.6s cubic-bezier(0.33, 0.1, 0.25, 1) both;
-}
-
-.welcome-critter--bird.is-swooping .welcome-bird-img {
-  animation: welcome-bird-flap 0.22s ease-in-out infinite alternate;
-}
-
-.welcome-critter--bird.is-gliding .welcome-bird-flight {
-  opacity: 1;
-  animation: welcome-bird-glide 3.2s ease-in-out infinite;
-}
-
-/* swoops in low from the left, climbs past its spot, then settles back */
 @keyframes welcome-bird-swoop {
   0% {
     opacity: 0;
@@ -548,15 +649,6 @@ a {
   }
 }
 
-@keyframes welcome-bird-flap {
-  from {
-    transform: scaleY(1);
-  }
-  to {
-    transform: scaleY(0.82) skewX(-4deg);
-  }
-}
-
 @keyframes welcome-bird-glide {
   0%,
   100% {
@@ -567,7 +659,7 @@ a {
   }
 }
 
-/* Grass: the fawn */
+/* — the fawn (front grass, right) — */
 
 .welcome-critter--fawn {
   top: 84%;
@@ -576,29 +668,217 @@ a {
   aspect-ratio: 360 / 246;
 }
 
-.welcome-fawn-img {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  background: url("/fawn.webp") center / contain no-repeat;
-  /* outdoor light + a soft contact shadow on the grass */
+.welcome-critter--fawn .welcome-critter-img {
+  background-image: url("/fawn.webp");
   filter: saturate(1.05) contrast(1.05) brightness(0.95)
     drop-shadow(0 5px 4px rgba(0, 0, 0, 0.35));
-  opacity: 0;
-  transform: scale(0.85) translateY(6px);
-  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.welcome-critter--fawn.is-revealed .welcome-fawn-img {
+.welcome-critter--fawn.is-revealed .welcome-critter-img {
+  animation: welcome-pop-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.welcome-critter--fawn .welcome-critter-img.is-poked {
+  animation: welcome-wiggle 0.7s ease both;
+}
+
+/* the fawn keeps its z's, now floating over its head */
+.welcome-critter--fawn.is-revealed .welcome-critter-hint {
   opacity: 1;
-  transform: scale(1) translateY(0);
+  align-self: start;
+  justify-self: start;
+  margin: -1.1rem 0 0 28%;
 }
 
-.welcome-critter--fawn.is-nudged .welcome-fawn-img {
-  animation: welcome-fawn-nudge 0.7s ease;
+.welcome-critter--fawn.is-revealed .welcome-critter-label {
+  display: none;
 }
 
-@keyframes welcome-fawn-nudge {
+/* — the mantis (left grass), camouflaged until found — */
+
+.welcome-critter--mantis {
+  top: 80%;
+  left: 11%;
+  width: clamp(3.5rem, 6vw, 5rem);
+  aspect-ratio: 300 / 307;
+}
+
+.welcome-critter--mantis .welcome-critter-img {
+  background-image: url("/mantis.webp");
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.35));
+  transform-origin: 50% 100%;
+}
+
+.welcome-critter--mantis.is-revealed .welcome-critter-img {
+  animation: welcome-uncamouflage 1.4s ease both;
+}
+
+.welcome-critter--mantis .welcome-critter-img.is-poked {
+  animation: welcome-mantis-bow 0.9s ease both;
+}
+
+@keyframes welcome-uncamouflage {
+  0% {
+    opacity: 0;
+    filter: blur(3px) saturate(0.4) brightness(0.7);
+  }
+  40% {
+    opacity: 0.45;
+    filter: blur(1.5px) saturate(0.6) brightness(0.8);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0) saturate(1) brightness(1)
+      drop-shadow(0 4px 3px rgba(0, 0, 0, 0.35));
+  }
+}
+
+@keyframes welcome-mantis-bow {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35%,
+  60% {
+    transform: rotate(-9deg) translateY(2px);
+  }
+}
+
+/* — the snail (front grass, center-left) — */
+
+.welcome-critter--snail {
+  top: 91%;
+  left: 34%;
+  width: clamp(3rem, 5vw, 4.25rem);
+  aspect-ratio: 280 / 148;
+}
+
+.welcome-critter--snail .welcome-critter-img {
+  background-image: url("/snail.webp");
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
+}
+
+/* appears at the start of its trail, then inches forward */
+.welcome-critter--snail.is-revealed .welcome-critter-img {
+  animation: welcome-snail-crawl 9s ease-out both;
+}
+
+.welcome-critter--snail .welcome-critter-img.is-poked {
+  animation: welcome-snail-hide 0.9s ease both;
+  transform: translateX(45%);
+}
+
+/* the trail stays behind the snail */
+.welcome-critter--snail.is-revealed .welcome-critter-hint {
+  opacity: 1;
+  align-self: end;
+}
+
+.welcome-critter--snail.is-revealed .welcome-critter-label {
+  display: none;
+}
+
+@keyframes welcome-snail-crawl {
+  0% {
+    opacity: 0;
+    transform: translateX(-45%);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(45%);
+  }
+}
+
+@keyframes welcome-snail-hide {
+  0%,
+  100% {
+    transform: translateX(45%) scale(1);
+  }
+  30%,
+  60% {
+    transform: translateX(45%) scaleX(0.82) scaleY(0.9);
+  }
+}
+
+/* — the ladybug (on the trunk) — */
+
+.welcome-critter--ladybug {
+  /* the trunk sits at the middle of the image, a bit below center */
+  top: calc(50% + 0.17 * max(100vw, 100dvh));
+  left: 50%;
+  width: clamp(1.25rem, 1.8vw, 1.6rem);
+  aspect-ratio: 160 / 190;
+}
+
+.welcome-critter--ladybug .welcome-critter-img {
+  background-image: url("/ladybug.webp");
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
+}
+
+/* lands, then crawls a little way up the bark */
+.welcome-critter--ladybug.is-revealed .welcome-critter-img {
+  animation: welcome-ladybug-crawl 6s ease-out both;
+}
+
+.welcome-critter--ladybug .welcome-critter-img.is-poked {
+  animation: welcome-ladybug-twirl 0.8s ease both;
+  transform: translateY(-140%);
+}
+
+/* the label sits beside the sparkle so it stays off the apples */
+.welcome-critter--ladybug .welcome-critter-hint {
+  flex-direction: row;
+  gap: 0.4rem;
+  justify-self: start;
+}
+
+@keyframes welcome-ladybug-crawl {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(1.6);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-50%) rotate(8deg);
+  }
+  70% {
+    transform: translateY(-100%) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-140%) rotate(0deg);
+  }
+}
+
+@keyframes welcome-ladybug-twirl {
+  from {
+    transform: translateY(-140%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-140%) rotate(360deg);
+  }
+}
+
+/* — shared reveal/poke animations — */
+
+@keyframes welcome-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes welcome-wiggle {
   0%,
   100% {
     transform: rotate(0deg);
@@ -614,69 +894,25 @@ a {
   }
 }
 
-.welcome-zzz {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.15rem;
-  font-family: var(--font-serif), serif;
-  font-style: italic;
-  font-weight: 600;
-  color: #fff;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-  line-height: 1;
-}
-
-.welcome-zzz span {
-  display: inline-block;
-  animation: welcome-zzz-rise 2.7s ease-in-out infinite;
-}
-
-.welcome-zzz span:nth-child(1) {
-  font-size: 1.05rem;
-}
-
-.welcome-zzz span:nth-child(2) {
-  font-size: 1.35rem;
-  animation-delay: 0.45s;
-}
-
-.welcome-zzz span:nth-child(3) {
-  font-size: 1.7rem;
-  animation-delay: 0.9s;
-}
-
-@keyframes welcome-zzz-rise {
-  0%,
-  100% {
-    transform: translateY(2px);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translateY(-7px);
-    opacity: 1;
-  }
-}
-
-/* once the fawn shows, its z's drift up to just above its head */
-.welcome-critter--fawn.is-revealed .welcome-critter-hint {
-  align-self: start;
-  justify-self: start;
-  margin: -1.1rem 0 0 28%;
-}
-
-.welcome-critter--fawn.is-revealed .welcome-critter-label {
-  display: none;
-}
-
 @media (max-width: 640px) {
   .welcome-critter--bird {
-    top: 20%;
+    top: 16%;
     left: 24%;
   }
 
   .welcome-critter--fawn {
     top: 87%;
     left: 72%;
+  }
+
+  .welcome-critter--mantis {
+    top: 78%;
+    left: 16%;
+  }
+
+  .welcome-critter--snail {
+    top: 93%;
+    left: 30%;
   }
 }
 
@@ -696,10 +932,11 @@ a {
 
   .welcome-notes span,
   .welcome-zzz span,
-  .welcome-critter--bird.is-swooping .welcome-bird-flight,
-  .welcome-critter--bird.is-swooping .welcome-bird-img,
-  .welcome-critter--bird.is-gliding .welcome-bird-flight,
-  .welcome-critter--fawn.is-nudged .welcome-fawn-img {
+  .welcome-eyes span,
+  .welcome-trail,
+  .welcome-sparkle,
+  .welcome-critter.is-revealed .welcome-critter-img,
+  .welcome-critter .welcome-critter-img.is-poked {
     animation: none;
   }
 }

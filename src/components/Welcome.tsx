@@ -7,12 +7,42 @@ import { welcome } from "@/data/content";
 const HEADING_DELAY_MS = 350;
 const SHAKE_CTA_DELAY_MS = HEADING_DELAY_MS + 1300;
 const SHAKE_ANIMATION_MS = 550;
-// The sky and grass hints appear a moment after the apples land.
-const CRITTER_HINT_DELAY_MS = 1600;
-const BIRD_SWOOP_MS = 2600;
-const FAWN_NUDGE_MS = 700;
 
 const { critters } = welcome;
+type CritterId = (typeof critters)[number]["id"];
+
+// The little symbol that floats where each critter is hiding.
+function CritterHintIcon({ id }: { id: CritterId }) {
+  switch (id) {
+    case "bird":
+      return (
+        <span className="welcome-notes">
+          <span>♪</span>
+          <span>♫</span>
+          <span>♪</span>
+        </span>
+      );
+    case "fawn":
+      return (
+        <span className="welcome-zzz">
+          <span>z</span>
+          <span>z</span>
+          <span>z</span>
+        </span>
+      );
+    case "mantis":
+      return (
+        <span className="welcome-eyes">
+          <span />
+          <span />
+        </span>
+      );
+    case "snail":
+      return <span className="welcome-trail" />;
+    case "ladybug":
+      return <span className="welcome-sparkle">✦</span>;
+  }
+}
 
 export function Welcome() {
   const [showHeading, setShowHeading] = useState(false);
@@ -20,11 +50,8 @@ export function Welcome() {
   const [isShaking, setIsShaking] = useState(false);
   const [applesDropped, setApplesDropped] = useState(false);
   const [hasShaken, setHasShaken] = useState(false);
-  const [showCritterHints, setShowCritterHints] = useState(false);
-  const [birdState, setBirdState] = useState<"hidden" | "swooping" | "gliding">("hidden");
-  const [birdSwoops, setBirdSwoops] = useState(0);
-  const [fawnRevealed, setFawnRevealed] = useState(false);
-  const [fawnNudged, setFawnNudged] = useState(false);
+  // how many times each critter has been clicked (0 = still hidden)
+  const [critterClicks, setCritterClicks] = useState<Partial<Record<CritterId, number>>>({});
 
   useEffect(() => {
     const headingTimer = setTimeout(() => setShowHeading(true), HEADING_DELAY_MS);
@@ -39,9 +66,65 @@ export function Welcome() {
   function handleShake() {
     setIsShaking(true);
     setApplesDropped(true);
-    if (!hasShaken) {
-      setTimeout(() => setShowCritterHints(true), CRITTER_HINT_DELAY_MS);
-    }
+    setHasShaken(true);
+    setTimeout(() => setIsShaking(false), SHAKE_ANIMATION_MS);
+  }
+
+  function handleCritter(id: CritterId) {
+    setCritterClicks((clicks) => ({ ...clicks, [id]: (clicks[id] ?? 0) + 1 }));
+  }
+
+  return (
+        <span className="welcome-notes">
+          <span>♪</span>
+          <span>♫</span>
+          <span>♪</span>
+        </span>
+      );
+    case "fawn":
+      return (
+        <span className="welcome-zzz">
+          <span>z</span>
+          <span>z</span>
+          <span>z</span>
+        </span>
+      );
+    case "mantis":
+      return (
+        <span className="welcome-eyes">
+          <span />
+          <span />
+        </span>
+      );
+    case "snail":
+      return <span className="welcome-trail" />;
+    case "ladybug":
+      return <span className="welcome-sparkle">✦</span>;
+  }
+}
+
+export function Welcome() {
+  const [showHeading, setShowHeading] = useState(false);
+  const [showShakeCta, setShowShakeCta] = useState(false);
+  const [isShaking, setIsShaking] = useState(false);
+  const [applesDropped, setApplesDropped] = useState(false);
+  const [hasShaken, setHasShaken] = useState(false);
+  // how many times each critter has been clicked (0 = still hidden)
+  const [critterClicks, setCritterClicks] = useState<Partial<Record<CritterId, number>>>({});
+
+  useEffect(() => {
+    const headingTimer = setTimeout(() => setShowHeading(true), HEADING_DELAY_MS);
+    const shakeCtaTimer = setTimeout(() => setShowShakeCta(true), SHAKE_CTA_DELAY_MS);
+
+    return () => {
+      clearTimeout(headingTimer);
+      clearTimeout(shakeCtaTimer);
+    };
+  }, []);
+
+  function handleShake() {
+    setIsShaking(true);
+    setApplesDropped(true);
     setHasShaken(true);
     setTimeout(() => setIsShaking(false), SHAKE_ANIMATION_MS);
   }
@@ -89,47 +172,32 @@ export function Welcome() {
         {welcome.shakeCta}
       </button>
 
-      {/* Sky: musical notes hint at a hidden swallow. */}
-      <button
-        type="button"
-        className={`welcome-critter welcome-critter--bird${showCritterHints ? " is-visible" : ""} is-${birdState}`}
-        onClick={handleBird}
-        tabIndex={showCritterHints ? 0 : -1}
-        aria-hidden={!showCritterHints}
-        aria-label={birdState === "hidden" ? critters.birdLabel : critters.birdAgainLabel}
-      >
-        <span className="welcome-critter-hint" aria-hidden="true">
-          <span className="welcome-notes">
-            <span>♪</span>
-            <span>♫</span>
-            <span>♪</span>
-          </span>
-          <span className="welcome-critter-label">{critters.birdHint}</span>
-        </span>
-        <span key={birdSwoops} className="welcome-bird-flight" aria-hidden="true">
-          <span className="welcome-bird-img" />
-        </span>
-      </button>
-
-      {/* Grass: floating z's hint at a napping fawn. */}
-      <button
-        type="button"
-        className={`welcome-critter welcome-critter--fawn${showCritterHints ? " is-visible" : ""}${fawnRevealed ? " is-revealed" : ""}${fawnNudged ? " is-nudged" : ""}`}
-        onClick={handleFawn}
-        tabIndex={showCritterHints ? 0 : -1}
-        aria-hidden={!showCritterHints}
-        aria-label={fawnRevealed ? critters.fawnAgainLabel : critters.fawnLabel}
-      >
-        <span className="welcome-fawn-img" aria-hidden="true" />
-        <span className="welcome-critter-hint" aria-hidden="true">
-          <span className="welcome-zzz">
-            <span>z</span>
-            <span>z</span>
-            <span>z</span>
-          </span>
-          <span className="welcome-critter-label">{critters.fawnHint}</span>
-        </span>
-      </button>
+      {critters.map((critter) => {
+        const clicks = critterClicks[critter.id] ?? 0;
+        const revealed = clicks > 0;
+        return (
+          <button
+            key={critter.id}
+            type="button"
+            className={`welcome-critter welcome-critter--${critter.id}${showShakeCta ? " is-visible" : ""}${revealed ? " is-revealed" : ""}`}
+            onClick={() => handleCritter(critter.id)}
+            tabIndex={showShakeCta ? 0 : -1}
+            aria-hidden={!showShakeCta}
+            aria-label={revealed ? critter.revealedLabel : critter.label}
+          >
+            {/* a new key on each click replays the critter's animation */}
+            <span
+              key={clicks}
+              className={`welcome-critter-img${clicks > 1 ? " is-poked" : ""}`}
+              aria-hidden="true"
+            />
+            <span className="welcome-critter-hint" aria-hidden="true">
+              <CritterHintIcon id={critter.id} />
+              <span className="welcome-critter-label">{critter.hint}</span>
+            </span>
+          </button>
+        );
+      })}
 
       <div className="welcome-apples">
         {welcome.apples.map((apple) => (

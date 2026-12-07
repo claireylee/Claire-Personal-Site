@@ -30,15 +30,40 @@ export const welcome = {
     { label: "Hobbies", href: "/hobbies" },
     { label: "Contact", href: "/contact" },
   ],
-  // Little secrets that show up after the first shake.
-  critters: {
-    birdHint: "who's singing?",
-    birdLabel: "Something is singing in the sky. Find out who.",
-    birdAgainLabel: "A swallow. Click to make it swoop again.",
-    fawnHint: "shh… someone's napping",
-    fawnLabel: "Something is napping in the grass. Take a peek.",
-    fawnAgainLabel: "A sleeping fawn. Click to give it a nudge.",
-  },
+  // Little secrets hidden around the scene. Each shows a hint first;
+  // clicking the hint reveals the critter, clicking again pokes it.
+  critters: [
+    {
+      id: "bird",
+      hint: "who's singing?",
+      label: "Something is singing in the sky. Find out who.",
+      revealedLabel: "A swallow. Click to make it swoop again.",
+    },
+    {
+      id: "fawn",
+      hint: "shh… someone's napping",
+      label: "Something is napping in the grass. Take a peek.",
+      revealedLabel: "A sleeping fawn. Click to give it a nudge.",
+    },
+    {
+      id: "mantis",
+      hint: "is the grass watching you?",
+      label: "Something is hiding in the grass. Find it.",
+      revealedLabel: "A praying mantis. Click to say hi.",
+    },
+    {
+      id: "snail",
+      hint: "something slow went by…",
+      label: "Something left a trail in the grass. Follow it.",
+      revealedLabel: "A snail. Click to give it a fright.",
+    },
+    {
+      id: "ladybug",
+      hint: "lucky spot",
+      label: "There is a lucky spot on the tree trunk. Make a wish.",
+      revealedLabel: "A ladybug. Click to make it twirl.",
+    },
+  ],
 } as const;
 
 export const projects = [
