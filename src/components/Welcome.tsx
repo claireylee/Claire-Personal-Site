@@ -169,6 +169,13 @@ export function Welcome() {
     setTimeout(() => setIsShaking(false), SHAKE_ANIMATION_MS);
   }
 
+  const anyCritterOut = Object.values(critterClicks).some((n) => (n ?? 0) > 0);
+
+  // everyone back into hiding: just the bubbles, notes and tracks again
+  function handleCalm() {
+    setCritterClicks({});
+  }
+
   function handleCritter(id: CritterId) {
     setCritterClicks((clicks) => ({ ...clicks, [id]: (clicks[id] ?? 0) + 1 }));
   }
@@ -190,6 +197,17 @@ export function Welcome() {
       >
         {welcome.heading}
       </h1>
+
+      <button
+        type="button"
+        className={`welcome-calm${anyCritterOut ? " is-visible" : ""}`}
+        onClick={handleCalm}
+        tabIndex={anyCritterOut ? 0 : -1}
+        aria-hidden={!anyCritterOut}
+        aria-label={welcome.calmButtonLabel}
+      >
+        <span aria-hidden="true">🙈</span> {welcome.calmButton}
+      </button>
 
       <button
         type="button"

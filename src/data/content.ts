@@ -24,6 +24,9 @@ export const nav = [
 export const welcome = {
   heading: "Hi, I'm Claire",
   shakeCta: "Shake Me",
+  // Shows once any animal is out; puts them all back into hiding.
+  calmButton: "sorry, overstimulating haha",
+  calmButtonLabel: "Too much going on? Send the animals back into hiding.",
   // Willow leaves that fall when the trees are shaken. Each one links
   // to a page.
   leaves: [
