@@ -343,8 +343,10 @@ a {
   height: clamp(1.8rem, 3vw, 2.5rem);
   aspect-ratio: 202 / 192;
   background: url("/apple.webp") center / contain no-repeat;
-  /* grounds the apple on the grass */
-  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.35));
+  /* richer, outdoor-lit color to match the apples on the tree,
+     plus a shadow that grounds it on the grass */
+  filter: saturate(1.45) contrast(1.12) brightness(0.9)
+    drop-shadow(0 4px 4px rgba(0, 0, 0, 0.35));
   transition: transform 0.2s ease;
 }
 
