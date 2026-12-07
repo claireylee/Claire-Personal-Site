@@ -802,6 +802,47 @@ a {
   opacity: 0;
 }
 
+/* hoofprints: each print is a pair of little split-hoof marks */
+.welcome-hooves {
+  position: relative;
+  display: block;
+  width: 3.2rem;
+  height: 2.2rem;
+}
+
+.welcome-hooves span {
+  position: absolute;
+  width: 0.55rem;
+  height: 0.7rem;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at 50% 50%, #fffdf4 0 55%, transparent 60%) 0 0 / 45% 100% no-repeat,
+    radial-gradient(ellipse at 50% 50%, #fffdf4 0 55%, transparent 60%) 100% 0 / 45% 100% no-repeat;
+  filter: drop-shadow(0 1px 2px rgba(10, 25, 10, 0.8));
+  animation: welcome-hoof-step 3.2s ease-in-out infinite;
+}
+
+.welcome-hooves span:nth-child(1) { left: 0; top: 1.4rem; rotate: 70deg; }
+.welcome-hooves span:nth-child(2) { left: 0.8rem; top: 0.8rem; rotate: 60deg; animation-delay: 0.4s; }
+.welcome-hooves span:nth-child(3) { left: 1.6rem; top: 1.3rem; rotate: 75deg; animation-delay: 0.8s; }
+.welcome-hooves span:nth-child(4) { left: 2.4rem; top: 0.6rem; rotate: 65deg; animation-delay: 1.2s; }
+
+@keyframes welcome-hoof-step {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  12%,
+  55% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  75% {
+    opacity: 0;
+  }
+}
+
 /* — two fawns wandering the grassy bank in front of the willows — */
 
 .welcome-critter--fawn {
@@ -812,19 +853,19 @@ a {
 }
 
 .welcome-part--fawn-a {
-  --pu: 0.17;
+  --pu: 0.15;
   --pv: 0.66;
-  --wl: -3vw;
-  --wr: 5vw;
+  --wl: -1.5vw;
+  --wr: 1.5vw;
   width: clamp(6.5rem, 9.5vw, 9rem);
   aspect-ratio: 220 / 314;
 }
 
 .welcome-part--fawn-b {
-  --pu: 0.255;
+  --pu: 0.265;
   --pv: 0.62;
-  --wl: -5vw;
-  --wr: 1vw;
+  --wl: -1vw;
+  --wr: 0.5vw;
   width: clamp(5.4rem, 8vw, 7.6rem);
   aspect-ratio: 190 / 393;
 }
@@ -1394,6 +1435,7 @@ a {
 
   .welcome-notes span,
   .welcome-zzz span,
+  .welcome-hooves span,
   .welcome-eyes span,
   .welcome-bubbles span,
   .welcome-fish,

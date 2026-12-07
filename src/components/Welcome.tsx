@@ -93,11 +93,13 @@ function CritterHintIcon({ id }: { id: CritterId }) {
         </span>
       );
     case "fawn":
+      // a little trail of hoofprints appearing one after another
       return (
-        <span className="welcome-zzz">
-          <span>z</span>
-          <span>z</span>
-          <span>z</span>
+        <span className="welcome-hooves">
+          <span />
+          <span />
+          <span />
+          <span />
         </span>
       );
     case "leafbug":
