@@ -1,12 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { welcome } from "@/data/content";
 
 const HEADING_DELAY_MS = 350;
 const SHAKE_CTA_DELAY_MS = HEADING_DELAY_MS + 1300;
 const SHAKE_ANIMATION_MS = 550;
+// Extra leaves that flutter down on every shake (just for show).
+const FLURRY = [
+  { id: 1, u: 0.22, v: 0.3, img: "leaf-long", delay: 0 },
+  { id: 2, u: 0.48, v: 0.22, img: "leaf-oak", delay: 0.15 },
+  { id: 3, u: 0.63, v: 0.35, img: "leaf-serrated", delay: 0.3 },
+  { id: 4, u: 0.4, v: 0.4, img: "leaf-serrated", delay: 0.45 },
+  { id: 5, u: 0.56, v: 0.15, img: "leaf-long", delay: 0.6 },
+  { id: 6, u: 0.78, v: 0.28, img: "leaf-oak", delay: 0.25 },
+] as const;
 
 const { critters } = welcome;
 type CritterId = (typeof critters)[number]["id"];
@@ -50,7 +59,9 @@ export function Welcome() {
   const [showHeading, setShowHeading] = useState(false);
   const [showShakeCta, setShowShakeCta] = useState(false);
   const [isShaking, setIsShaking] = useState(false);
-  const [applesDropped, setApplesDropped] = useState(false);
+  const [dropsFallen, setDropsFallen] = useState(false);
+  // bumps on each shake so the leaf flurry replays
+  const [shakeCount, setShakeCount] = useState(0);
   const [hasShaken, setHasShaken] = useState(false);
   // how many times each critter has been clicked (0 = still hidden)
   const [critterClicks, setCritterClicks] = useState<Partial<Record<CritterId, number>>>({});
@@ -67,7 +78,8 @@ export function Welcome() {
 
   function handleShake() {
     setIsShaking(true);
-    setApplesDropped(true);
+    setDropsFallen(true);
+    setShakeCount((n) => n + 1);
     setHasShaken(true);
     setTimeout(() => setIsShaking(false), SHAKE_ANIMATION_MS);
   }
@@ -130,17 +142,36 @@ export function Welcome() {
         );
       })}
 
-      <div className="welcome-apples">
-        {welcome.apples.map((apple) => (
+      {/* A few leaves flutter down with every shake. */}
+      <div className="welcome-flurry" aria-hidden="true">
+        {shakeCount > 0 &&
+          FLURRY.map((leaf) => (
+            <span
+              key={`${shakeCount}-${leaf.id}`}
+              className="welcome-flurry-leaf"
+              style={
+                {
+                  "--u": leaf.u,
+                  "--v": leaf.v,
+                  "--delay": `${leaf.delay}s`,
+                  backgroundImage: `url("/${leaf.img}.webp")`,
+                } as CSSProperties
+              }
+            />
+          ))}
+      </div>
+
+      <div className="welcome-drops">
+        {welcome.drops.map((drop) => (
           <Link
-            key={apple.href}
-            href={apple.href}
-            className={`welcome-apple${applesDropped ? " is-dropped" : ""}`}
-            tabIndex={applesDropped ? 0 : -1}
-            aria-hidden={!applesDropped}
+            key={drop.href}
+            href={drop.href}
+            className={`welcome-drop welcome-drop--${drop.kind}${dropsFallen ? " is-dropped" : ""}`}
+            tabIndex={dropsFallen ? 0 : -1}
+            aria-hidden={!dropsFallen}
           >
-            <span className="welcome-apple-dot" aria-hidden="true" />
-            <span className="welcome-apple-label">{apple.label}</span>
+            <span className="welcome-drop-img" aria-hidden="true" />
+            <span className="welcome-drop-label">{drop.label}</span>
           </Link>
         ))}
       </div>

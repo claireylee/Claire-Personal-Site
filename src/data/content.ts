@@ -24,11 +24,12 @@ export const nav = [
 export const welcome = {
   heading: "Hi, I'm Claire",
   shakeCta: "Shake Me",
-  apples: [
-    { label: "About Me", href: "/about" },
-    { label: "Projects", href: "/work" },
-    { label: "Hobbies", href: "/hobbies" },
-    { label: "Contact", href: "/contact" },
+  // What falls out of the oak when it's shaken: each one links to a page.
+  drops: [
+    { label: "About Me", href: "/about", kind: "acorn" },
+    { label: "Projects", href: "/work", kind: "leaf-oak" },
+    { label: "Hobbies", href: "/hobbies", kind: "acorn-tilted" },
+    { label: "Contact", href: "/contact", kind: "leaf-serrated" },
   ],
   // Little secrets hidden around the scene. Each shows a hint first;
   // clicking the hint reveals the critter, clicking again pokes it.

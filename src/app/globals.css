@@ -149,12 +149,12 @@ a {
   justify-content: center;
   overflow: hidden;
   padding: clamp(1.5rem, 5vw, 4rem);
-  /* The scene photo is 2576 x 1714 and covers the hero, anchored near
+  /* The scene photo is 1920 x 1278 and covers the hero, anchored near
      its bottom so the grass never gets cropped (extra height comes off
      the sky). These give its rendered size, so things can be pinned to
      spots in the photo with --u / --v (0-1 across and down the photo). */
-  --img-w: max(100vw, 150.3dvh);
-  --img-h: max(66.54vw, 100dvh);
+  --img-w: max(100vw, 150.23dvh);
+  --img-h: max(66.56vw, 100dvh);
 }
 
 .welcome-scene {
@@ -184,12 +184,12 @@ a {
 }
 
 .welcome-scene-tree {
-  --img-w: max(100cqw, 150.3cqh);
-  --img-h: max(66.54cqw, 100cqh);
+  --img-w: max(100cqw, 150.23cqh);
+  --img-h: max(66.56cqw, 100cqh);
   background-image: url("/welcome-tree-canopy.webp");
-  /* pivot at the base of the trunk (50.5%, 91% of the photo) */
-  transform-origin: calc(50cqw + 0.005 * var(--img-w))
-    calc((100cqh - var(--img-h)) * 0.9 + 0.91 * var(--img-h));
+  /* everything above the meadow sways, hinged at the ground line (83%) */
+  transform-origin: calc(50cqw - 0.14 * var(--img-w))
+    calc((100cqh - var(--img-h)) * 0.9 + 0.83 * var(--img-h));
   will-change: transform;
 }
 
@@ -199,34 +199,36 @@ a {
 
 .welcome-heading,
 .welcome-shake-cta,
-.welcome-apples {
+.welcome-drops,
+.welcome-flurry {
   z-index: 1;
 }
 
 @keyframes welcome-tree-shake {
   0%,
   100% {
-    transform: rotate(0deg);
+    transform: skewX(0deg);
   }
   15% {
-    transform: rotate(-0.6deg);
+    transform: skewX(-1.2deg);
   }
   30% {
-    transform: rotate(0.55deg);
+    transform: skewX(1deg);
   }
   45% {
-    transform: rotate(-0.4deg);
+    transform: skewX(-0.7deg);
   }
   60% {
-    transform: rotate(0.3deg);
+    transform: skewX(0.5deg);
   }
   75% {
-    transform: rotate(-0.15deg);
+    transform: skewX(-0.25deg);
   }
   90% {
-    transform: rotate(0.07deg);
+    transform: skewX(0.1deg);
   }
 }
+
 
 .welcome-heading {
   position: absolute;
@@ -236,7 +238,8 @@ a {
   font-family: var(--font-serif), serif;
   font-weight: 400;
   font-size: clamp(1.75rem, 5vw, 3.75rem);
-  color: #171a10;
+  color: #fffdf4;
+  text-shadow: 0 2px 12px rgba(10, 30, 10, 0.55), 0 1px 3px rgba(10, 30, 10, 0.5);
   text-align: right;
   opacity: 0;
   transform: translateY(-14px);
@@ -252,7 +255,7 @@ a {
   position: absolute;
   /* on the trunk, just under the canopy */
   top: calc((100% - var(--img-h)) * 0.9 + 0.7 * var(--img-h));
-  left: calc(50% + 0.005 * var(--img-w));
+  left: calc(50% - 0.135 * var(--img-w));
   transform: translate(-50%, -50%);
   margin: 0;
   border: 0;
@@ -293,13 +296,14 @@ a {
   color: #eaffb0;
 }
 
-.welcome-apples {
+.welcome-drops,
+.welcome-flurry {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-.welcome-apple {
+.welcome-drop {
   position: absolute;
   --u: 0.5;
   --v: 0.5;
@@ -317,90 +321,137 @@ a {
   pointer-events: none;
 }
 
-.welcome-apple.is-dropped {
+.welcome-drop.is-dropped {
   opacity: 1;
   transform: translate(-50%, 0) scale(1);
   pointer-events: auto;
 }
 
-/* each apple starts up in the canopy and lands on the ground below */
-.welcome-apple:nth-child(1) {
-  --u: 0.42;
+/* each one starts up in the oak and lands in the meadow below */
+.welcome-drop:nth-child(1) {
+  --u: 0.4;
   --v: 0.45;
 }
 
-.welcome-apple:nth-child(2) {
+.welcome-drop:nth-child(2) {
   --u: 0.47;
-  --v: 0.4;
+  --v: 0.38;
 }
 
-.welcome-apple:nth-child(3) {
-  --u: 0.55;
+.welcome-drop:nth-child(3) {
+  --u: 0.54;
   --v: 0.42;
 }
 
-.welcome-apple:nth-child(4) {
+.welcome-drop:nth-child(4) {
   --u: 0.6;
-  --v: 0.47;
+  --v: 0.48;
 }
 
-.welcome-apple:nth-child(1).is-dropped {
-  --u: 0.4;
-  --v: 0.86;
+.welcome-drop:nth-child(1).is-dropped {
+  --u: 0.385;
+  --v: 0.865;
   transition-delay: 0.05s;
 }
 
-.welcome-apple:nth-child(2).is-dropped {
-  --u: 0.46;
+.welcome-drop:nth-child(2).is-dropped {
+  --u: 0.455;
   --v: 0.885;
   transition-delay: 0.2s;
 }
 
-.welcome-apple:nth-child(3).is-dropped {
-  --u: 0.555;
+.welcome-drop:nth-child(3).is-dropped {
+  --u: 0.53;
   --v: 0.87;
   transition-delay: 0.35s;
 }
 
-.welcome-apple:nth-child(4).is-dropped {
-  --u: 0.615;
-  --v: 0.89;
+.welcome-drop:nth-child(4).is-dropped {
+  --u: 0.605;
+  --v: 0.895;
   transition-delay: 0.5s;
 }
 
-.welcome-apple-dot {
+/* leaves drift down slower and sway on the way */
+.welcome-drop--leaf-oak,
+.welcome-drop--leaf-serrated {
+  transition: opacity 0.5s ease, transform 1.3s ease,
+    top 1.4s cubic-bezier(0.3, 0.1, 0.3, 1), left 1.4s ease-in-out;
+}
+
+.welcome-drop--leaf-oak.is-dropped .welcome-drop-img,
+.welcome-drop--leaf-serrated.is-dropped .welcome-drop-img {
+  animation: welcome-leaf-settle 1.4s ease-out both;
+}
+
+.welcome-drop:nth-child(2).is-dropped .welcome-drop-img {
+  animation-delay: 0.2s;
+}
+
+.welcome-drop:nth-child(4).is-dropped .welcome-drop-img {
+  animation-delay: 0.5s;
+}
+
+@keyframes welcome-leaf-settle {
+  0% {
+    rotate: -50deg;
+  }
+  30% {
+    rotate: 35deg;
+  }
+  60% {
+    rotate: -20deg;
+  }
+  100% {
+    rotate: var(--rest, 0deg);
+  }
+}
+
+.welcome-drop-img {
   display: block;
-  height: clamp(1.6rem, 2.6vw, 2.2rem);
-  aspect-ratio: 200 / 222;
-  background: url("/apple.webp") center / contain no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
   /* a shadow that grounds it on the grass */
   filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.35));
+  rotate: var(--rest, 0deg);
   transition: transform 0.2s ease;
 }
 
-/* tilt each apple a little so they don't look stamped */
-.welcome-apple:nth-child(1) .welcome-apple-dot {
-  rotate: -14deg;
+.welcome-drop--acorn .welcome-drop-img {
+  height: clamp(1.6rem, 2.5vw, 2.1rem);
+  aspect-ratio: 140 / 198;
+  background-image: url("/acorn.webp");
+  --rest: -12deg;
 }
 
-.welcome-apple:nth-child(2) .welcome-apple-dot {
-  rotate: 8deg;
+.welcome-drop--acorn-tilted .welcome-drop-img {
+  height: clamp(1.4rem, 2.2vw, 1.85rem);
+  aspect-ratio: 160 / 153;
+  background-image: url("/acorn-tilted.webp");
+  --rest: 6deg;
 }
 
-.welcome-apple:nth-child(3) .welcome-apple-dot {
-  rotate: -5deg;
+.welcome-drop--leaf-oak .welcome-drop-img {
+  height: clamp(2.4rem, 3.8vw, 3.2rem);
+  aspect-ratio: 200 / 271;
+  background-image: url("/leaf-oak.webp");
+  --rest: 62deg;
 }
 
-.welcome-apple:nth-child(4) .welcome-apple-dot {
-  rotate: 16deg;
+.welcome-drop--leaf-serrated .welcome-drop-img {
+  height: clamp(2.4rem, 3.8vw, 3.2rem);
+  aspect-ratio: 180 / 263;
+  background-image: url("/leaf-serrated.webp");
+  --rest: -70deg;
 }
 
-.welcome-apple:hover .welcome-apple-dot,
-.welcome-apple:focus-visible .welcome-apple-dot {
+.welcome-drop:hover .welcome-drop-img,
+.welcome-drop:focus-visible .welcome-drop-img {
   transform: scale(1.12);
 }
 
-.welcome-apple-label {
+.welcome-drop-label {
   font-size: 0.75rem;
   font-weight: 500;
   color: #fff;
@@ -412,9 +463,50 @@ a {
   transition: opacity 0.2s ease;
 }
 
-.welcome-apple:hover .welcome-apple-label,
-.welcome-apple:focus-visible .welcome-apple-label {
+.welcome-drop:hover .welcome-drop-label,
+.welcome-drop:focus-visible .welcome-drop-label {
   opacity: 1;
+}
+
+/* the extra leaves: flutter from the canopy to the meadow, then fade */
+.welcome-flurry-leaf {
+  position: absolute;
+  left: calc(50% + (var(--u) - 0.5) * var(--img-w));
+  top: calc((100% - var(--img-h)) * 0.9 + var(--v) * var(--img-h));
+  width: clamp(1.25rem, 2vw, 1.75rem);
+  aspect-ratio: 3 / 4;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.3));
+  opacity: 0;
+  animation: welcome-flurry-fall 3.4s ease-in var(--delay) both;
+}
+
+@keyframes welcome-flurry-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate(2.5rem, calc(0.14 * var(--img-h))) rotate(70deg);
+  }
+  50% {
+    transform: translate(-1.5rem, calc(0.3 * var(--img-h))) rotate(-40deg);
+  }
+  75% {
+    transform: translate(2rem, calc(0.42 * var(--img-h))) rotate(110deg);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0.5rem, calc((0.88 - var(--v)) * var(--img-h))) rotate(160deg);
+  }
 }
 
 /* —— Welcome critters: little secrets hidden around the scene —— */
@@ -516,8 +608,8 @@ a {
 .welcome-notes {
   gap: 0.4rem;
   font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-  color: #1d3557;
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.9), 0 0 2px #fff;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
 .welcome-zzz {
@@ -644,8 +736,8 @@ a {
 /* — the bird, perched out on the tree's long right branch — */
 
 .welcome-critter--bird {
-  --u: 0.845;
-  --v: 0.37;
+  --u: 0.2;
+  --v: 0.425;
   width: clamp(3.25rem, 4.6vw, 4.5rem);
   aspect-ratio: 300 / 314;
 }
@@ -720,8 +812,8 @@ a {
 /* — the doe and fawn, napping on the grass right of the trunk — */
 
 .welcome-critter--fawn {
-  --u: 0.72;
-  --v: 0.885;
+  --u: 0.76;
+  --v: 0.9;
   width: clamp(7rem, 12vw, 10.5rem);
   aspect-ratio: 380 / 163;
 }
@@ -756,8 +848,8 @@ a {
 /* — the leaf insect, hiding in the big bush on the left — */
 
 .welcome-critter--leafbug {
-  --u: 0.31;
-  --v: 0.77;
+  --u: 0.255;
+  --v: 0.74;
   width: clamp(2.75rem, 4.2vw, 3.75rem);
   aspect-ratio: 240 / 236;
 }
@@ -814,8 +906,8 @@ a {
 /* — the snail, on the grass in front of the left bush — */
 
 .welcome-critter--snail {
-  --u: 0.33;
-  --v: 0.925;
+  --u: 0.22;
+  --v: 0.945;
   width: clamp(2.5rem, 3.8vw, 3.5rem);
   aspect-ratio: 260 / 286;
 }
@@ -873,8 +965,8 @@ a {
 /* — the ladybug, on the trunk — */
 
 .welcome-critter--ladybug {
-  --u: 0.507;
-  --v: 0.81;
+  --u: 0.375;
+  --v: 0.765;
   width: clamp(1.1rem, 1.5vw, 1.35rem);
   aspect-ratio: 116 / 153;
 }
@@ -894,7 +986,7 @@ a {
   transform: translateY(-140%);
 }
 
-/* the label sits beside the sparkle so it stays off the apples */
+/* the label sits beside the sparkle so it stays off the drops */
 .welcome-critter--ladybug .welcome-critter-hint {
   flex-direction: row;
   gap: 0.4rem;
@@ -964,19 +1056,19 @@ a {
    critters that live out at the edges into view. */
 @media (max-aspect-ratio: 3 / 4) {
   .welcome-critter--bird {
-    --u: 0.4;
+    --u: 0.52;
     --v: 0.17;
   }
 
   .welcome-critter--fawn {
     --u: 0.58;
-    --v: 0.935;
+    --v: 0.94;
     width: 6.5rem;
   }
 
   .welcome-critter--leafbug {
-    --u: 0.415;
-    --v: 0.78;
+    --u: 0.47;
+    --v: 0.73;
   }
 
   .welcome-critter--snail {
@@ -986,6 +1078,10 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .welcome-flurry {
+    display: none;
+  }
+
   .welcome-hero.is-shaking .welcome-scene-tree {
     animation: none;
   }
@@ -995,7 +1091,7 @@ a {
   }
 
   .welcome-heading,
-  .welcome-apple {
+  .welcome-drop {
     transition-duration: 0.01ms;
   }
 
@@ -1005,6 +1101,7 @@ a {
   .welcome-trail,
   .welcome-sparkle,
   .welcome-critter.is-revealed .welcome-critter-img,
+  .welcome-drop.is-dropped .welcome-drop-img,
   .welcome-critter .welcome-critter-img.is-poked {
     animation: none;
   }
