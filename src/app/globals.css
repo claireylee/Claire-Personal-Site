@@ -267,10 +267,7 @@ a {
   border-radius: 999px;
   background: none;
   padding: 0.25rem 0.75rem;
-  font-family: var(--font-sans), sans-serif;
-  font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
-  font-weight: 600;
-  color: #cdeb7e;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
   cursor: pointer;
   opacity: 0;
   transition: opacity 0.15s ease, color 0.2s ease;
@@ -287,18 +284,36 @@ a {
 @keyframes welcome-shake-cta-glow {
   0%,
   100% {
-    text-shadow: 0 0 2px rgba(205, 235, 126, 0.3);
     transform: translate(-50%, -50%) scale(1);
   }
   50% {
-    text-shadow: 0 0 10px rgba(224, 255, 138, 0.95), 0 0 18px rgba(224, 255, 138, 0.5);
-    transform: translate(-50%, -50%) scale(1.08);
+    transform: translate(-50%, -50%) scale(1.07);
   }
 }
 
 .welcome-shake-cta:hover,
 .welcome-shake-cta:focus-visible {
-  color: #eaffb0;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* All the small scene text matches the "Hi, I'm Claire" heading: the
+   serif, warm white, and a soft dark shadow so it reads on the photo. */
+.welcome-shake-cta,
+.welcome-critter-label,
+.welcome-leaf-label {
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  color: #fffdf4;
+  text-shadow:
+    0 1px 2px rgba(10, 25, 10, 0.85),
+    0 2px 10px rgba(10, 25, 10, 0.6),
+    0 0 18px rgba(10, 25, 10, 0.35);
+  background: none;
+  backdrop-filter: none;
+  letter-spacing: 0.01em;
 }
 
 /* —— Falling willow leaves —— */
@@ -424,16 +439,10 @@ a {
 
 /* the label only shows while you hover (or tab to) a leaf */
 .welcome-leaf-label {
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-  background: rgba(18, 28, 16, 0.55);
-  backdrop-filter: blur(3px);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #fff;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.2s ease, background-color 0.2s ease;
+  transition: opacity 0.2s ease;
   /* stays level even though the leaf above it is tilted */
   rotate: calc(-1 * var(--r));
 }
@@ -447,7 +456,6 @@ a {
 .welcome-leaf-link:hover .welcome-leaf-label,
 .welcome-leaf-link:focus-visible .welcome-leaf-label {
   opacity: 1;
-  background: rgba(18, 28, 16, 0.78);
 }
 
 /* —— Welcome critters: little secrets hidden around the scene —— */
@@ -516,23 +524,16 @@ a {
 
 /* same type as the Shake Me button */
 .welcome-critter-label {
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background: rgba(18, 28, 16, 0.5);
-  backdrop-filter: blur(3px);
-  font-family: var(--font-sans), sans-serif;
-  font-size: clamp(0.8125rem, 1.1vw, 0.9375rem);
-  font-weight: 600;
-  color: #fff;
+  font-style: italic;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
   white-space: nowrap;
-  opacity: 0.9;
-  transition: opacity 0.2s ease, background-color 0.2s ease;
+  opacity: 0.92;
+  transition: opacity 0.2s ease;
 }
 
 .welcome-critter:hover .welcome-critter-label,
 .welcome-critter:focus-visible .welcome-critter-label {
   opacity: 1;
-  background: rgba(18, 28, 16, 0.7);
 }
 
 /* — hint symbols — */
