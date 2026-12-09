@@ -5,7 +5,7 @@ import { contact, site } from "@/data/content";
 import { PageBanner } from "@/components/PageBanner";
 
 // The note opens the visitor's own email app with their message filled
-// in (no server needed), then folds into a paper boat and floats away.
+// in (no server needed); then a paper boat carries it off down the river.
 export function Contact() {
   const [sent, setSent] = useState(false);
 
@@ -21,50 +21,53 @@ export function Contact() {
   }
 
   return (
-    <section className="page" aria-labelledby="contact-heading">
-      <PageBanner id="contact-heading" kicker="say hello" title={contact.heading} />
-      <p className="page-intro">{contact.body}</p>
+    <section className="room" aria-labelledby="contact-heading">
+      <PageBanner id="contact-heading" kicker="ROOM 04" title={contact.heading} />
+      <p className="room-intro">{contact.body}</p>
 
-      <div className="river-note-wrap">
+      <div className="contact-layout">
         {!sent ? (
-          <form className="river-note" onSubmit={handleSubmit}>
+          <form className="note-card" onSubmit={handleSubmit}>
             <label>
-              <span>Your name</span>
+              <span>your name</span>
               <input name="name" autoComplete="name" required />
             </label>
             <label>
-              <span>Your note</span>
-              <textarea name="message" rows={5} required />
+              <span>your note</span>
+              <textarea name="message" rows={4} required />
             </label>
-            <button type="submit">Send it down the river →</button>
+            <button type="submit">set it afloat →</button>
           </form>
         ) : (
-          <div className="river-sent" role="status">
-            <span className="paper-boat" aria-hidden="true" />
+          <div className="note-card note-sent" role="status">
             <p>{contact.sentMessage}</p>
-            <button type="button" className="text-button" onClick={() => setSent(false)}>
+            <button type="button" onClick={() => setSent(false)}>
               write another
             </button>
           </div>
         )}
-        <div className="river-strip" aria-hidden="true" />
+
+        <aside className="elsewhere" aria-labelledby="elsewhere-heading">
+          <h2 id="elsewhere-heading">ELSEWHERE</h2>
+          <p>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+          <p>
+            <a href={site.links.github} target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </p>
+          <p>
+            <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+          </p>
+        </aside>
       </div>
 
-      <ul className="contact-links">
-        <li>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-        </li>
-        <li>
-          <a href={site.links.github} target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-          </a>
-        </li>
-        <li>
-          <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn ↗
-          </a>
-        </li>
-      </ul>
+      {/* light on the water, and the boat that carries the note */}
+      <div className="water-light" aria-hidden="true" />
+      <span className={`paper-boat${sent ? " is-sailing" : ""}`} aria-hidden="true" />
     </section>
   );
 }

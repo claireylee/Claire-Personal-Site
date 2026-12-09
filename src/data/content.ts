@@ -162,7 +162,7 @@ export const about = {
 
 export const hobbies = {
   heading: "Hobbies",
-  intro: "A cabinet of curiosities: hover a drawer to peek inside.",
+  intro: "Hung from the willows. Step under one to light it up.",
   items: [
     {
       title: "DJing",
@@ -194,6 +194,6 @@ export const hobbies = {
 
 export const contact = {
   heading: "Leave a note by the river",
-  body: "Open to product engineering roles. Write me a note, and it'll float my way, or reach me directly below.",
+  body: "Open to product engineering roles. Write a note and set it on the water, or reach me directly.",
   sentMessage: "Your note is on its way down the river. Thank you!",
 };

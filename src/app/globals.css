@@ -1497,675 +1497,850 @@ a {
   }
 }
 
-/* —— Inner pages: a paper field-journal under the willows —— */
+/* —— Inner pages: an outdoor gallery in the willow grove at dusk —— */
 
 :root {
-  --paper: #f6f0e2;
-  --paper-deep: #ece3cf;
-  --ink: #2b2a22;
-  --ink-soft: #5f5a4b;
-  --willow: #5d7d3a;
-  --willow-deep: #3f5a25;
-  --river: #4e7e86;
-  --line: rgba(60, 52, 30, 0.16);
+  --grove-ink: #fbf8ef;
+  --grove-mute: rgba(251, 248, 239, 0.7);
+  --card: rgba(250, 247, 236, 0.93);
+  --card-ink: #20261f;
+  --card-mute: #6b6f63;
+  --text-shadow: 0 1px 2px rgba(10, 25, 10, 0.85), 0 2px 12px rgba(10, 25, 10, 0.6);
 }
 
-/* paper texture for every page except the willow scene */
-.site-body:has(.page) {
-  background:
-    radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.6), transparent 60%),
-    repeating-linear-gradient(0deg, rgba(90, 70, 30, 0.025) 0 1px, transparent 1px 3px),
-    var(--paper);
-  color: var(--ink);
+.site-body:has(.room) {
+  background: #0e120d;
+  color: var(--grove-ink);
 }
 
-.site-body:has(.page) .site-header,
-.site-body:has(.page) .site-footer,
-.site-body:has(.page) .site-main {
-  width: min(100% - 2 * var(--page-pad), 48rem);
+.site-body:has(.room) .site-header,
+.site-body:has(.room) .site-footer,
+.site-body:has(.room) .site-main {
+  width: min(100% - 2 * clamp(1.25rem, 5vw, 4rem), 78rem);
 }
 
-.site-header {
-  border-bottom-color: var(--line);
+/* header, footer and the page's content sit above the fixed grove photo */
+.site-body:has(.room) .site-header,
+.site-body:has(.room) .site-footer {
+  position: relative;
+  z-index: 2;
 }
 
-.site-logo {
+/* the grove: the river willows at dusk, fixed behind the page */
+.grove {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url("/grove-dusk.webp") center 40% / cover no-repeat;
+  pointer-events: none;
+}
+
+/* darker on the left where the text sits */
+.grove::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 12, 8, 0.6), rgba(8, 12, 8, 0.15) 55%, transparent);
+}
+
+.grove-firefly {
+  position: absolute;
+  z-index: 1;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff6c8;
+  box-shadow: 0 0 8px 3px rgba(255, 230, 140, 0.7), 0 0 22px 8px rgba(255, 220, 120, 0.25);
+  animation: grove-firefly 7s ease-in-out infinite;
+}
+
+@keyframes grove-firefly {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: translate(0, 0);
+  }
+  30% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+    transform: translate(1.4rem, -1.2rem);
+  }
+  75% {
+    transform: translate(-0.8rem, -0.4rem);
+  }
+}
+
+/* header and footer sit on the photo */
+.site-body:has(.room) .site-header {
+  border-bottom: 0;
+  text-shadow: var(--text-shadow);
+}
+
+.site-body:has(.room) .site-logo {
   font-family: var(--font-serif), serif;
   font-weight: 400;
   font-style: italic;
   font-size: 1.05rem;
-  color: var(--willow-deep);
-  transition: color 0.2s ease;
+  color: var(--grove-ink);
 }
 
-.site-logo:hover {
-  color: var(--ink);
+.site-body:has(.room) .site-nav {
+  gap: 1.75rem;
 }
 
-.site-nav a {
+.site-body:has(.room) .site-nav a {
   font-family: var(--font-serif), serif;
-  color: var(--ink-soft);
+  color: var(--grove-mute);
+  text-transform: lowercase;
 }
 
-.site-nav a.is-active {
+.site-body:has(.room) .site-nav a:hover,
+.site-body:has(.room) .site-nav a.is-active {
+  color: var(--grove-ink);
   font-weight: 400;
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--willow);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.35em;
 }
 
-.site-footer {
-  border-top-color: var(--line);
-  color: var(--ink-soft);
+.site-body:has(.room) .site-nav a.is-active {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.site-body:has(.room) .site-footer {
+  border-top: 0;
   font-family: var(--font-serif), serif;
   font-style: italic;
+  color: var(--grove-mute);
+  text-shadow: var(--text-shadow);
 }
 
-.page {
+.room {
   padding-block: 1.5rem 4rem;
 }
 
-/* the willows, faded into the paper */
-.page-banner {
+.room > :not(.grove, .water-light, .paper-boat) {
   position: relative;
-  margin: 0 calc(50% - 50vw) 2rem;
-  height: clamp(11rem, 26vw, 16rem);
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
+  z-index: 1;
 }
 
-.page-banner-photo {
-  position: absolute;
-  inset: 0;
-  background: url("/willow-banner.webp") 50% 42% / cover no-repeat;
-  mask: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.5) 55%, transparent);
-  -webkit-mask: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.5) 55%, transparent);
-}
-
-.page-banner-text {
+.room-head {
   position: relative;
-  width: min(100% - 2 * var(--page-pad), 48rem);
-  margin-inline: auto;
-  padding-bottom: 0.25rem;
+  margin: 1.5rem 0 0.6rem;
+  text-shadow: var(--text-shadow);
 }
 
-.page-kicker {
+.room-number {
   margin: 0 0 0.2rem;
-  font-family: var(--font-serif), serif;
-  font-style: italic;
-  font-size: 1rem;
-  color: var(--willow-deep);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--grove-mute);
 }
 
-.page-banner h1 {
+.room-head h1 {
   margin: 0;
   font-family: var(--font-serif), serif;
   font-weight: 400;
-  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-size: clamp(2.5rem, 6vw, 3.9rem);
   line-height: 1.05;
-  letter-spacing: -0.01em;
-  color: var(--ink);
 }
 
-.page-intro {
-  max-width: 38rem;
-  margin: 0 0 2.5rem;
-  font-size: 1.075rem;
-  color: var(--ink-soft);
-}
-
-.page-subhead {
-  margin: 2.75rem 0 1rem;
-  font-family: var(--font-serif), serif;
-  font-weight: 400;
-  font-size: 1.5rem;
+.room-intro {
+  position: relative;
+  max-width: 30rem;
+  margin: 0 0 2.25rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--grove-mute);
+  text-shadow: var(--text-shadow);
 }
 
 /* bracketed "to fill in" notes */
 .fill-note {
   padding: 0 0.25em;
-  border: 1px dashed rgba(160, 110, 30, 0.6);
+  border: 1px dashed rgba(200, 140, 40, 0.7);
   border-radius: 4px;
-  background: rgba(255, 220, 140, 0.25);
+  background: rgba(255, 220, 140, 0.3);
   color: #8a5a12;
   font-style: italic;
+  text-shadow: none;
 }
 
-/* —— Projects: field notebook —— */
+/* —— About: a sheer screen strung between the willows —— */
 
-.notebook {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-}
-
-.notebook-entry article {
+.sheer-hang {
   position: relative;
-  padding: 2rem clamp(1.25rem, 4vw, 2.5rem) 1.75rem;
-  /* notebook paper with a red margin line */
-  background:
-    linear-gradient(90deg, transparent 2.1rem, rgba(190, 80, 70, 0.28) 2.1rem 2.2rem, transparent 2.2rem),
-    #fffdf6;
-  border-radius: 3px;
-  box-shadow:
-    0 1px 0 rgba(0, 0, 0, 0.04),
-    0 12px 28px -14px rgba(60, 45, 20, 0.35);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 40rem;
+  margin-top: 5rem;
 }
 
-.notebook-entry:nth-child(odd) article {
-  rotate: -0.4deg;
-}
-
-.notebook-entry:nth-child(even) article {
-  rotate: 0.35deg;
-}
-
-.notebook-entry article:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    0 1px 0 rgba(0, 0, 0, 0.04),
-    0 18px 36px -16px rgba(60, 45, 20, 0.45);
-}
-
-/* a strip of washi tape holding the page down */
-.notebook-entry article::before {
-  content: "";
+.cord {
   position: absolute;
-  top: -0.7rem;
-  left: 50%;
-  width: 6.5rem;
-  height: 1.4rem;
-  translate: -50% 0;
-  rotate: -2deg;
-  background: rgba(150, 180, 110, 0.55);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  top: -5rem;
+  width: 1px;
+  height: 5rem;
+  background: rgba(255, 255, 255, 0.35);
 }
 
-.entry-head {
-  margin-bottom: 1.25rem;
-  padding-left: 1.5rem;
+.cord-left {
+  left: 1.1rem;
 }
 
-.entry-number {
-  font-family: var(--font-serif), serif;
-  font-style: italic;
-  color: var(--river);
+.cord-right {
+  right: 1.1rem;
+}
+
+.sheer {
+  padding: 2.1rem 2.5rem 2rem;
+  color: var(--card-ink);
+  /* soft folds in the fabric */
+  background: linear-gradient(
+    90deg,
+    rgba(250, 247, 236, 0.78),
+    rgba(250, 247, 236, 0.92) 20%,
+    rgba(250, 247, 236, 0.8) 40%,
+    rgba(250, 247, 236, 0.94) 60%,
+    rgba(250, 247, 236, 0.82) 80%,
+    rgba(250, 247, 236, 0.9)
+  );
+  box-shadow: 0 0 70px rgba(255, 244, 210, 0.35);
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 90% 100%, 72% 97%, 50% 100%, 28% 97%, 10% 100%, 0 96%);
+  transform-origin: 50% 0;
+  animation: sheer-sway 9s ease-in-out infinite;
+}
+
+@keyframes sheer-sway {
+  0%,
+  100% {
+    transform: skewX(0deg);
+  }
+  50% {
+    transform: skewX(-0.6deg);
+  }
+}
+
+.sheer p {
+  margin: 0 0 0.9rem;
   font-size: 0.95rem;
-}
-
-.entry-head h2 {
-  margin: 0.1rem 0 0.2rem;
-  font-family: var(--font-serif), serif;
-  font-weight: 400;
-  font-size: clamp(1.8rem, 4vw, 2.3rem);
-  line-height: 1.1;
-}
-
-.entry-tagline {
-  margin: 0;
-  font-family: var(--font-serif), serif;
-  font-style: italic;
-  font-size: 1.1rem;
-  color: var(--willow-deep);
-}
-
-.entry-meta {
-  margin: 0.35rem 0 0;
-  font-size: 0.875rem;
-  color: var(--ink-soft);
-}
-
-.entry-notes {
-  margin: 0;
-  padding-left: 1.5rem;
-  display: grid;
-  gap: 1rem;
-}
-
-.entry-notes dt {
-  font-family: var(--font-serif), serif;
-  font-style: italic;
-  font-size: 0.95rem;
-  color: var(--river);
-}
-
-.entry-notes dd {
-  margin: 0.1rem 0 0;
-  line-height: 1.6;
-}
-
-.entry-foot {
-  margin-top: 1.5rem;
-  padding-left: 1.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.entry-stack {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.entry-stack li {
-  padding: 0.1rem 0.55rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 0.8rem;
-  color: var(--ink-soft);
-  background: rgba(255, 255, 255, 0.6);
-}
-
-.entry-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  gap: 1rem;
-}
-
-.entry-links a {
-  font-family: var(--font-serif), serif;
-  color: var(--willow-deep);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.entry-leaf {
-  position: absolute;
-  right: 1.25rem;
-  top: 1.25rem;
-  width: 1.1rem;
-  aspect-ratio: 40 / 160;
-  background: url("/willow-leaf.svg") center / contain no-repeat;
-  rotate: 35deg;
-  opacity: 0.85;
-}
-
-.notebook-entry:nth-child(even) .entry-leaf {
-  background-image: url("/willow-leaf-silver.svg");
-  rotate: -25deg;
-}
-
-/* —— About —— */
-
-.about-body {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.about-body p {
-  margin: 0;
-  max-width: 38rem;
-  font-size: 1.075rem;
   line-height: 1.7;
 }
 
-.about-body p:first-child {
+.sheer p:last-child {
+  margin-bottom: 0;
+}
+
+.sheer .sheer-lead {
   font-family: var(--font-serif), serif;
-  font-size: 1.35rem;
-  line-height: 1.5;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  line-height: 1.4;
 }
 
-.currently {
-  margin: 0;
+.placards {
+  position: relative;
   display: grid;
-  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2.5rem;
+  max-width: 40rem;
+  margin-top: 2.25rem;
+  text-shadow: var(--text-shadow);
 }
 
-.currently div {
+.placards h2 {
+  margin: 0 0 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  font-family: var(--font-geist-mono), monospace;
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--grove-mute);
+}
+
+.placards dl {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.placards dl div {
   display: grid;
-  grid-template-columns: 6.5rem 1fr;
-  gap: 1rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 1px dashed var(--line);
+  grid-template-columns: 5rem 1fr;
+  padding: 0.2rem 0;
 }
 
-.currently dt {
-  font-family: var(--font-serif), serif;
-  font-style: italic;
-  color: var(--willow-deep);
+.placards dt {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  color: var(--grove-mute);
 }
 
-.currently dd {
+.placards dd,
+.placards p {
   margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
 }
 
-.leaf-skills {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* —— Projects: a CRT out on the bank, with a museum card —— */
+
+.exhibit {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
+  align-items: flex-start;
+  gap: clamp(2rem, 5vw, 4rem);
+  animation: exhibit-in 0.6s ease both;
 }
 
-.leaf-skills li {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-serif), serif;
-  font-size: 1.05rem;
+@keyframes exhibit-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
-.leaf-skill-leaf {
-  display: inline-block;
-  width: 0.55rem;
-  aspect-ratio: 40 / 160;
-  background: url("/willow-leaf.svg") center / contain no-repeat;
-  rotate: calc(30deg + var(--i) * 17deg);
-  transition: rotate 0.4s ease;
-}
-
-.leaf-skills li:hover .leaf-skill-leaf {
-  rotate: calc(30deg + var(--i) * 17deg + 40deg);
-}
-
-/* —— Hobbies: cabinet of curiosities —— */
-
-.cabinet {
-  list-style: none;
-  margin: 0;
-  padding: 1.25rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: 1rem;
-  /* the wooden cabinet */
-  background: linear-gradient(160deg, #7a5a3a, #5c4128);
-  border-radius: 6px;
-  box-shadow: inset 0 0 0 4px #4a321e, 0 18px 30px -18px rgba(40, 25, 10, 0.7);
-}
-
-.drawer {
+.tv-stand {
   position: relative;
-  height: 13rem;
-  border-radius: 3px;
-  overflow: hidden;
-  outline: none;
-  background: #3a2716;
-  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.6);
+  width: min(100%, 19rem);
+  margin-top: 2rem;
 }
 
-.drawer-front {
+.crt {
+  position: relative;
+  padding: 0.9rem 0.9rem 1.9rem;
+  border-radius: 1rem;
+  background: #151515;
+  box-shadow: 0 26px 40px -18px #000, inset 0 1px 0 #333;
+}
+
+.crt-screen {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem;
+  overflow: hidden;
+  border-radius: 12% / 15%;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.45)),
+    url("/willow-banner.webp") 30% 40% / 240% auto;
+  filter: hue-rotate(var(--hue, 0deg)) saturate(1.2) brightness(1.15);
+  box-shadow: 0 0 60px rgba(200, 240, 210, 0.45);
+  animation: crt-flicker 5s steps(1) infinite;
+}
+
+/* scanlines and the curved-glass vignette */
+.crt-screen::after {
+  content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.9rem;
   background:
-    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 9px),
-    linear-gradient(180deg, #a07a52, #8a6642);
-  box-shadow: inset 0 0 0 2px rgba(60, 40, 20, 0.5);
-  transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.3, 1);
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse, transparent 55%, rgba(0, 0, 0, 0.55));
 }
 
-/* brass label plate */
-.drawer-label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0.4rem 1.1rem;
-  border: 2px solid #b89545;
-  border-radius: 3px;
-  background: #f3ead0;
-  font-family: var(--font-serif), serif;
-  font-size: 1.15rem;
-  color: var(--ink);
-}
-
-.drawer-no {
-  font-size: 0.75rem;
-  font-style: italic;
-  color: var(--ink-soft);
-}
-
-.drawer-knob {
-  width: 1.2rem;
-  height: 1.2rem;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #f1d98a, #a07a2a 70%);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
-}
-
-/* inside: the specimen on cream card */
-.drawer-inside {
-  position: absolute;
-  inset: 0.6rem;
-  padding: 1rem 1.1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  background: #f8f2e0;
-  border-radius: 2px;
-}
-
-.drawer-specimen {
-  font-size: 2.4rem;
-  line-height: 1;
-}
-
-.drawer-latin {
-  margin: 0.4rem 0 0.5rem;
-  font-family: var(--font-serif), serif;
-  font-style: italic;
-  font-size: 0.9rem;
-  color: var(--willow-deep);
-}
-
-.drawer-inside p:last-child {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-/* the drawer slides down to show what's inside */
-.drawer:hover .drawer-front,
-.drawer:focus-visible .drawer-front,
-.drawer:focus-within .drawer-front {
-  transform: translateY(86%);
-}
-
-.drawer:focus-visible {
-  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.6), 0 0 0 3px #f1d98a;
-}
-
-/* —— Contact: a note by the river —— */
-
-.river-note-wrap {
-  position: relative;
-  max-width: 34rem;
-  padding-bottom: 3.5rem;
-}
-
-.river-note {
-  position: relative;
-  display: grid;
-  gap: 1rem;
-  padding: 1.75rem 1.75rem 1.5rem;
-  background:
-    #fffdf6;
-  border-radius: 3px;
-  rotate: -0.6deg;
-  box-shadow: 0 14px 28px -16px rgba(60, 45, 20, 0.45);
-}
-
-.river-note label {
-  display: grid;
-  gap: 0.3rem;
-}
-
-.river-note label span {
-  font-family: var(--font-serif), serif;
-  font-style: italic;
-  color: var(--river);
-}
-
-.river-note input,
-.river-note textarea {
-  font: inherit;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.75);
-  color: var(--ink);
-  resize: vertical;
-}
-
-.river-note input:focus,
-.river-note textarea:focus {
-  outline: 2px solid var(--willow);
-  outline-offset: 1px;
-}
-
-.river-note button {
-  justify-self: start;
-  padding: 0.6rem 1.1rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--willow-deep);
-  color: #fffdf4;
-  font-family: var(--font-serif), serif;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.river-note button:hover,
-.river-note button:focus-visible {
-  background: var(--willow);
-  transform: translateY(-1px);
-}
-
-/* a strip of moving river under the note */
-.river-strip {
-  position: absolute;
-  left: calc(50% - 50vw);
-  right: calc(50% - 50vw);
-  bottom: 0;
-  height: 2.4rem;
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 1.5rem, transparent 1.5rem 4rem) 0 40% / 200% 2px no-repeat,
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0 2.5rem, transparent 2.5rem 5rem) 0 75% / 200% 2px no-repeat,
-    linear-gradient(180deg, #7ea7a8, #5d8b8f);
-  opacity: 0.55;
-  animation: welcome-river-flow 8s linear infinite;
-  mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
-  -webkit-mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
-}
-
-@keyframes welcome-river-flow {
-  to {
-    background-position: -100% 40%, -100% 75%, 0 0;
-  }
-}
-
-.river-sent {
-  position: relative;
-  min-height: 12rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.river-sent p {
-  margin: 0;
-  font-family: var(--font-serif), serif;
-  font-size: 1.25rem;
-}
-
-/* the note folds into a paper boat and floats off down the river */
-.paper-boat {
-  position: absolute;
-  left: 0;
-  bottom: -3rem;
-  width: 3.4rem;
-  height: 1.7rem;
-  background: #fffdf6;
-  clip-path: polygon(0 35%, 30% 35%, 50% 0, 70% 35%, 100% 35%, 82% 100%, 18% 100%);
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
-  animation: welcome-boat-float 6s ease-in forwards;
-}
-
-@keyframes welcome-boat-float {
-  0% {
-    transform: translate(0, -6rem) scale(0.4) rotate(-20deg);
-    opacity: 0;
-  }
-  15% {
-    transform: translate(0.5rem, 0) scale(1) rotate(0deg);
+@keyframes crt-flicker {
+  0%,
+  96%,
+  100% {
     opacity: 1;
   }
-  30% {
-    transform: translate(4rem, -0.2rem) rotate(3deg);
-  }
-  50% {
-    transform: translate(10rem, 0.1rem) rotate(-3deg);
-  }
-  100% {
-    transform: translate(min(80vw, 46rem), 0) rotate(2deg);
-    opacity: 0;
+  97% {
+    opacity: 0.86;
   }
 }
 
-.text-button {
-  align-self: flex-start;
+.crt-screen b,
+.crt-screen i {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+}
+
+.crt-screen b {
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+.crt-screen i {
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.crt-brand {
+  position: absolute;
+  bottom: 0.55rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  color: #777;
+}
+
+/* the plinth, with two pairs of headphones hanging on it */
+.plinth {
+  position: relative;
+  width: 66%;
+  height: 5.5rem;
+  margin: 0 auto;
+  background: linear-gradient(#55554f, #3c3c38);
+}
+
+.plinth::before,
+.plinth::after {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  width: 1.9rem;
+  height: 2.1rem;
+  border: 5px solid #111;
+  border-bottom: none;
+  border-radius: 1.1rem 1.1rem 0 0;
+}
+
+.plinth::before {
+  left: 24%;
+}
+
+.plinth::after {
+  right: 24%;
+}
+
+.light-pool {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -0.9rem;
+  height: 2.5rem;
+  background: radial-gradient(ellipse, rgba(255, 240, 200, 0.28), transparent 70%);
+}
+
+.museum-card {
+  width: min(100%, 30rem);
+  padding: 1.4rem 1.5rem;
+  background: var(--card);
+  color: var(--card-ink);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  box-shadow: 0 18px 30px -16px rgba(0, 0, 0, 0.6);
+}
+
+.card-number,
+.card-meta,
+.museum-card dt {
+  font-family: var(--font-geist-mono), monospace;
+  color: var(--card-mute);
+}
+
+.card-number {
+  margin: 0;
+  font-size: 0.7rem;
+}
+
+.museum-card h2 {
+  margin: 0.15rem 0;
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+
+.card-meta {
+  margin: 0 0 0.6rem;
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+
+.museum-card dl {
+  margin: 0;
+}
+
+.museum-card dt {
+  margin-top: 0.55rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.museum-card dd {
+  margin: 0.1rem 0 0;
+}
+
+.card-links {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+}
+
+.card-links a {
+  color: var(--card-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--card-ink);
+}
+
+.exhibit-picker {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.exhibit-picker button {
   padding: 0;
   border: 0;
   background: none;
-  font: inherit;
-  font-family: var(--font-serif), serif;
-  font-style: italic;
-  color: var(--willow-deep);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.8rem;
+  color: var(--grove-mute);
+  text-shadow: var(--text-shadow);
   cursor: pointer;
 }
 
-.contact-links {
+.exhibit-picker button:hover,
+.exhibit-picker button.is-on {
+  color: var(--grove-ink);
+}
+
+/* —— Hobbies: sheer panels hung from the willows —— */
+
+.veils {
+  position: relative;
   list-style: none;
   margin: 2.5rem 0 0;
   padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1.75rem;
+}
+
+.veil {
+  position: relative;
+  height: 25rem;
+  outline: none;
+  cursor: default;
+}
+
+.veil-cord {
+  position: absolute;
+  top: -7.5rem;
+  left: 50%;
+  width: 1px;
+  height: 9.5rem;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.veil-cloth {
+  position: absolute;
+  inset: 2rem 0 4.5rem;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.24) 12%,
+    rgba(255, 255, 255, 0.1) 24%,
+    rgba(255, 255, 255, 0.26) 38%,
+    rgba(255, 255, 255, 0.1) 52%,
+    rgba(255, 255, 255, 0.25) 66%,
+    rgba(255, 255, 255, 0.08) 80%,
+    rgba(255, 255, 255, 0.2) 92%,
+    rgba(255, 255, 255, 0.08)
+  );
+  clip-path: polygon(0 4%, 12% 0, 25% 5%, 38% 0, 50% 5%, 62% 0, 75% 5%, 88% 0, 100% 4%, 100% 94%, 85% 100%, 68% 95%, 50% 100%, 32% 95%, 15% 100%, 0 94%);
+  backdrop-filter: blur(2px);
+  transform-origin: 50% 0;
+  animation: sheer-sway 8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -2s);
+  transition: background 0.5s ease, box-shadow 0.5s ease;
+}
+
+.veil-beam {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  top: -20rem;
+  bottom: 4rem;
+  background: linear-gradient(180deg, rgba(255, 246, 215, 0), rgba(255, 246, 215, 0.3) 45%, rgba(255, 246, 215, 0.14));
+  clip-path: polygon(44% 0, 56% 0, 92% 100%, 8% 100%);
+  filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.veil-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.75rem;
+  height: 2.5rem;
+  background: radial-gradient(ellipse, rgba(255, 240, 200, 0.4), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.veil-text {
+  position: absolute;
+  inset: 8.5rem 1.4rem auto;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #2a2722;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.1s;
+}
+
+.veil-text p {
+  margin: 0;
+}
+
+.veil-text .veil-specimen {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-serif), serif;
+  font-style: italic;
+  font-size: 1rem;
+}
+
+.veil-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.5rem;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-serif), serif;
+  font-size: 1.05rem;
+  text-shadow: var(--text-shadow);
+}
+
+.veil-label > span:first-child {
+  margin-right: 0.35rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.7rem;
+  color: var(--grove-mute);
+}
+
+/* lit: the beam comes down through the panel */
+.veil:hover .veil-beam,
+.veil:focus-visible .veil-beam,
+.veil:hover .veil-floor,
+.veil:focus-visible .veil-floor,
+.veil:hover .veil-text,
+.veil:focus-visible .veil-text {
+  opacity: 1;
+}
+
+.veil:hover .veil-cloth,
+.veil:focus-visible .veil-cloth {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 250, 232, 0.5),
+    rgba(255, 250, 232, 0.85) 12%,
+    rgba(255, 250, 232, 0.55) 24%,
+    rgba(255, 250, 232, 0.88) 38%,
+    rgba(255, 250, 232, 0.58) 52%,
+    rgba(255, 250, 232, 0.86) 66%,
+    rgba(255, 250, 232, 0.5) 80%,
+    rgba(255, 250, 232, 0.8) 92%,
+    rgba(255, 250, 232, 0.5)
+  );
+  box-shadow: 0 0 90px rgba(255, 240, 200, 0.35);
+}
+
+/* —— Contact: a note floating in the grove, light on the river —— */
+
+.contact-layout {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 2rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2.5rem;
+}
+
+.note-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 32rem);
+  padding: 1.9rem 2.1rem;
+  display: grid;
+  gap: 1.2rem;
+  background: var(--card);
+  color: var(--card-ink);
+  box-shadow: 0 0 60px rgba(220, 245, 240, 0.3);
+}
+
+.note-card label {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.note-card label span {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--card-mute);
+}
+
+.note-card input,
+.note-card textarea {
+  padding: 0.3rem 0;
+  border: 0;
+  border-bottom: 1px solid rgba(32, 38, 31, 0.4);
+  background: transparent;
+  font: inherit;
+  color: var(--card-ink);
+  resize: vertical;
+}
+
+.note-card input:focus,
+.note-card textarea:focus {
+  outline: none;
+  border-bottom-color: var(--card-ink);
+}
+
+.note-card button {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--card-ink);
+  background: none;
+  font-family: var(--font-serif), serif;
+  font-size: 1rem;
+  color: var(--card-ink);
+  cursor: pointer;
+}
+
+.note-sent p {
+  margin: 0;
+  font-family: var(--font-serif), serif;
+  font-size: 1.2rem;
+}
+
+.elsewhere {
+  position: relative;
+  z-index: 1;
+  text-align: right;
+  text-shadow: var(--text-shadow);
+}
+
+.elsewhere h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--grove-mute);
+}
+
+.elsewhere p {
+  margin: 0 0 0.45rem;
   font-family: var(--font-serif), serif;
   font-size: 1.15rem;
 }
 
-.contact-links a {
-  color: var(--ink);
+.elsewhere a {
+  color: var(--grove-ink);
+  text-decoration: none;
+}
+
+.elsewhere a:hover {
   text-decoration: underline;
-  text-decoration-color: var(--willow);
   text-underline-offset: 0.25em;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .river-strip,
-  .paper-boat {
-    animation: none;
+/* a pool of light shimmering on the river */
+.water-light {
+  position: fixed;
+  left: 44%;
+  top: 56%;
+  z-index: 0;
+  width: 38rem;
+  height: 18rem;
+  transform: perspective(700px) rotateX(48deg) rotateZ(-8deg);
+  background: radial-gradient(ellipse, rgba(225, 245, 240, 0.7), rgba(200, 232, 228, 0.3) 55%, transparent 72%);
+  pointer-events: none;
+  animation: water-shimmer 4s ease-in-out infinite;
+}
+
+.water-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.14) 0 2px, transparent 2px 9px);
+  mix-blend-mode: overlay;
+}
+
+@keyframes water-shimmer {
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.paper-boat {
+  position: fixed;
+  left: 62%;
+  top: 74%;
+  z-index: 0;
+  width: 2.9rem;
+  height: 1.4rem;
+  background: #fbf8ef;
+  clip-path: polygon(0 35%, 30% 35%, 50% 0, 70% 35%, 100% 35%, 82% 100%, 18% 100%);
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+  animation: boat-bob 3s ease-in-out infinite;
+}
+
+@keyframes boat-bob {
+  50% {
+    transform: translateY(-3px) rotate(-3deg);
+  }
+}
+
+/* once the note is sent, the boat drifts off downstream */
+.paper-boat.is-sailing {
+  animation: boat-sail 7s ease-in forwards;
+}
+
+@keyframes boat-sail {
+  to {
+    transform: translate(30vw, 12vh) scale(0.6) rotate(6deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .elsewhere {
+    text-align: left;
   }
 
-  .drawer-front {
-    transition: none;
+  .water-light {
+    left: 5%;
+    top: 70%;
+    width: 22rem;
+  }
+
+  .paper-boat {
+    left: 55%;
+    top: 84%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grove-firefly,
+  .sheer,
+  .veil-cloth,
+  .crt-screen,
+  .water-light,
+  .paper-boat,
+  .exhibit {
+    animation: none;
   }
 }
