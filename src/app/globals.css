@@ -2636,29 +2636,9 @@ a {
   margin-top: 1.4em;
 }
 .paper-page .fill-note {
-  border-color: var(--fh-tick);
+  border: 0;
   background: transparent;
   color: var(--fh-soft);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
-  font-size: 0.8em;
   font-style: normal;
-  padding: 0.1em 0.5em;
-}
-.paper-tracks {
-  display: flex;
-  gap: 1.6rem;
-  margin-top: 4rem;
-  transform: rotate(-4deg);
-  transform-origin: left;
-}
-.paper-tracks span {
-  width: 26px;
-  height: 26px;
-  background: var(--fh-print);
-  -webkit-mask: var(--m) center / contain no-repeat;
-  mask: var(--m) center / contain no-repeat;
-  rotate: 90deg;
-}
-.paper-tracks span:nth-child(even) {
-  translate: 0 12px;
+  padding: 0;
 }

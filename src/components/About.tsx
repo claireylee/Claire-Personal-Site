@@ -13,11 +13,6 @@ export function About() {
           </p>
         ))}
       </div>
-      <div className="paper-tracks" aria-hidden="true">
-        {[0, 1, 2, 3, 0, 1].map((n, i) => (
-          <span key={i} style={{ ["--m" as string]: `url(/track-${n}-alpha.png)` }} />
-        ))}
-      </div>
     </section>
   );
 }
