@@ -13,6 +13,7 @@ type Layout = {
   viewBox: string;
   trail: { prints: number[][]; stops: number[][] };
   name: { x: number; y: number; size: number };
+  email: { x: number; y: number; size: number };
   copy: { x: number; y: number };
   left: { x: number; y: number; scale: number };
   // Where each label sits relative to its stop on the trail.
@@ -29,6 +30,7 @@ const DESKTOP: Layout = {
   viewBox: "0 0 1440 900",
   trail: TRAIL_DESKTOP,
   name: { x: 72, y: 210, size: 76 },
+  email: { x: 76, y: 252, size: 17 },
   copy: { x: 72, y: 866 },
   left: { x: 1010, y: 330, scale: 0.95 },
   label: ([x, y]) => ({ x: x - 20, y: y - 44, anchor: "start", tick: [y - 34, y - 14] }),
@@ -39,6 +41,7 @@ const MOBILE: Layout = {
   viewBox: "0 0 400 860",
   trail: TRAIL_MOBILE,
   name: { x: 28, y: 165, size: 50 },
+  email: { x: 30, y: 196, size: 15 },
   copy: { x: 28, y: 840 },
   left: { x: 252, y: 600, scale: 0.42 },
   label: ([x, y]) =>
@@ -66,6 +69,11 @@ function Scene({
       <text className="fawn-name" x={layout.name.x} y={layout.name.y} fontSize={layout.name.size}>
         {site.name}
       </text>
+      <a href={`mailto:${site.email}`} className="fawn-email">
+        <text x={layout.email.x} y={layout.email.y} fontSize={layout.email.size}>
+          {site.email}
+        </text>
+      </a>
 
       {/* Each print is lifted from a photo of real deer tracks in dried
           mud: one mask for the shadows of the dent, one for its lit rim. */}

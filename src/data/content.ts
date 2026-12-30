@@ -5,7 +5,7 @@
 
 export const site = {
   name: "Claire Lee",
-  email: "Claireylee1@gmail.com",
+  email: "claireylee1@gmail.com",
   links: {
     github: "https://github.com/claireylee",
     linkedin: "https://www.linkedin.com/in/claireylee1",
@@ -17,7 +17,6 @@ export const nav = [
   { label: "About", href: "/about" },
   { label: "Projects", href: "/work" },
   { label: "Hobbies", href: "/hobbies" },
-  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const welcome = {
@@ -32,7 +31,6 @@ export const welcome = {
     { label: "About Me", href: "/about" },
     { label: "Projects", href: "/work" },
     { label: "Hobbies", href: "/hobbies" },
-    { label: "Contact", href: "/contact" },
   ],
   // Little secrets hidden around the scene. Each shows a hint first;
   // clicking the hint reveals the critter, clicking again pokes it.

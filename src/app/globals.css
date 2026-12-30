@@ -2450,6 +2450,18 @@ a {
   font-family: var(--font-cardo), Georgia, serif;
   fill: var(--fh-ink);
 }
+.fawn-email text {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  fill: var(--fh-soft);
+  transition: fill 0.2s ease;
+}
+.fawn-email:hover text,
+.fawn-email:focus-visible text {
+  fill: var(--fh-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .fawn-copy {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   font-size: 11px;
