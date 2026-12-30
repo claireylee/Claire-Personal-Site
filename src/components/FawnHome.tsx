@@ -5,7 +5,6 @@ import { nav, site } from "@/data/content";
 import {
   FAWN_LEFT,
   FAWN_RIGHT,
-  FAWN_SPOTS,
   TRAIL_DESKTOP,
   TRAIL_MOBILE,
 } from "@/components/fawnArt";
@@ -106,7 +105,7 @@ function Scene({
           <g
             key={i}
             className="fawn-print"
-            transform={`translate(${x} ${y}) rotate(${r}) scale(1.15)`}
+            transform={`translate(${x} ${y}) rotate(${r}) scale(0.95)`}
             style={{ animationDelay: `${300 + i * 70}ms` }}
           >
             <use href={`#hoof-${layout.id}`} />
@@ -129,30 +128,35 @@ function Scene({
       </g>
 
       {[
-        { id: "left" as const, art: FAWN_LEFT, at: layout.left, spots: FAWN_SPOTS.left },
-        { id: "right" as const, art: FAWN_RIGHT, at: layout.right, spots: FAWN_SPOTS.right },
-      ].map(({ id, art, at, spots }) => (
-        <g
-          key={id}
-          transform={`translate(${at.x} ${at.y}) scale(${at.scale})`}
-          className={`fawn-group${spotted[id] ? " is-spotted" : ""}`}
-          onClick={() => onToggle(id)}
-        >
-          <path d={art.d} className={`fawn fawn--${id}`} />
-          <g className="fawn-spots" aria-hidden="true">
-            {spots.map(([x, y, r], i) => (
-              <ellipse
-                key={i}
-                cx={x}
-                cy={y}
-                rx={r * 1.25}
-                ry={r}
-                style={{ transitionDelay: `${i * 35}ms` }}
-              />
-            ))}
+        { id: "left" as const, art: FAWN_LEFT, at: layout.left, body: { x: 20, y: 150, w: 340, h: 165 } },
+        { id: "right" as const, art: FAWN_RIGHT, at: layout.right, body: { x: 70, y: 225, w: 245, h: 150 } },
+      ].map(({ id, art, at, body }) => {
+        const key = `${layout.id}-${id}`;
+        return (
+          <g
+            key={id}
+            transform={`translate(${at.x} ${at.y}) scale(${at.scale})`}
+            className={`fawn-group${spotted[id] ? " is-spotted" : ""}`}
+            onClick={() => onToggle(id)}
+          >
+            <clipPath id={`fawn-clip-${key}`}>
+              <path d={art.d} />
+            </clipPath>
+            {/* The spot pattern is lifted from a photo of a real fawn. */}
+            <mask id={`fawn-spots-${key}`} maskUnits="userSpaceOnUse" x={0} y={0} width={art.w} height={art.h}>
+              <image href="/fawn-spots.png" x={body.x} y={body.y} width={body.w} height={body.h} preserveAspectRatio="none" />
+            </mask>
+            <path d={art.d} className={`fawn fawn--${id}`} />
+            <rect
+              className="fawn-spots"
+              width={art.w}
+              height={art.h}
+              mask={`url(#fawn-spots-${key})`}
+              clipPath={`url(#fawn-clip-${key})`}
+            />
           </g>
-        </g>
-      ))}
+        );
+      })}
 
       <g className="fawn-links">
         {nav.map((item, i) => {

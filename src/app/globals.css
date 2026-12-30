@@ -2458,17 +2458,13 @@ a {
 .fawn-group {
   cursor: pointer;
 }
-.fawn-spots ellipse {
+.fawn-spots {
   fill: var(--fh-spot);
   opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0.2);
-  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transition: opacity 0.6s ease;
 }
-.fawn-group.is-spotted .fawn-spots ellipse {
-  opacity: 0.92;
-  transform: scale(1);
+.fawn-group.is-spotted .fawn-spots {
+  opacity: 0.95;
 }
 .fawn--left {
   fill: var(--fh-fawn-a);
@@ -2537,8 +2533,7 @@ a {
     animation: none;
     opacity: 1;
   }
-  .fawn-spots ellipse {
-    transition: opacity 0.2s ease;
-    transform: none;
+  .fawn-spots {
+    transition: none;
   }
 }
