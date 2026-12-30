@@ -70,16 +70,27 @@ function Scene({
       <text className="fawn-name" x={layout.name.x} y={layout.name.y} fontSize={layout.name.size}>
         {site.name}
       </text>
-      <a
-        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.email)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fawn-email"
-      >
-        <text x={layout.email.x} y={layout.email.y} fontSize={layout.email.size}>
-          {site.email}
-        </text>
-      </a>
+      <text className="fawn-contact" x={layout.email.x} y={layout.email.y} fontSize={layout.email.size}>
+        <a
+          href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.email)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <tspan>{site.email}</tspan>
+        </a>
+        <tspan className="fawn-dot" dx="10">
+          ·
+        </tspan>
+        <a href={site.links.github} target="_blank" rel="noopener noreferrer">
+          <tspan dx="10">GitHub</tspan>
+        </a>
+        <tspan className="fawn-dot" dx="10">
+          ·
+        </tspan>
+        <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
+          <tspan dx="10">LinkedIn</tspan>
+        </a>
+      </text>
 
       {/* Each print is lifted from a photo of real deer tracks in dried
           mud: one mask for the shadows of the dent, one for its lit rim. */}
