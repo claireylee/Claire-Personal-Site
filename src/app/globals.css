@@ -2347,19 +2347,86 @@ a {
 
 /* —— Home: two fawns and a trail of hoofprints —— */
 .fawn-home {
+  --fh-bg: #efe4d1;
+  --fh-ink: #3b332c;
+  --fh-soft: #9b8f80;
+  --fh-faint: #a0968a;
+  --fh-tick: #b9ad9c;
+  --fh-print: #6e5240;
+  --fh-print-light: #fffcf6;
+  --fh-fawn-a: #b8704f;
+  --fh-fawn-b: #cd9272;
+  --fh-spot: #f7eee2;
+  --fh-accent: #a85f3f;
+  --fh-grain: 0.35;
+  --fh-blend: multiply;
   position: fixed;
   inset: 0;
-  background: #efe8dc;
-  color: #3b332c;
+  background: var(--fh-bg);
+  color: var(--fh-ink);
   overflow: hidden;
+  transition: background-color 0.4s ease;
+}
+:root[data-theme="dark"] .fawn-home {
+  --fh-bg: #1f1a16;
+  --fh-ink: #ece2d3;
+  --fh-soft: #8f8273;
+  --fh-faint: #7d7266;
+  --fh-tick: #5a4f45;
+  --fh-print: #050302;
+  --fh-print-light: #8a6f5a;
+  --fh-fawn-a: #c27a57;
+  --fh-fawn-b: #8f5a42;
+  --fh-spot: #f0dcc6;
+  --fh-accent: #e09a72;
+  --fh-grain: 0.18;
+  --fh-blend: screen;
+}
+.theme-toggle {
+  position: absolute;
+  top: 28px;
+  right: 32px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--fh-tick);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fh-ink);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--fh-accent);
+  border-color: var(--fh-accent);
+}
+.theme-toggle {
+  overflow: hidden;
+  padding: 0;
+}
+.theme-eye {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.theme-eye.is-on {
+  opacity: 1;
 }
 .fawn-home::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.35;
-  mix-blend-mode: multiply;
+  opacity: var(--fh-grain);
+  mix-blend-mode: var(--fh-blend);
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .35 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
 }
 .fawn-scene {
@@ -2381,35 +2448,50 @@ a {
 }
 .fawn-name {
   font-family: var(--font-cardo), Georgia, serif;
-  fill: #3b332c;
+  fill: var(--fh-ink);
+}
+.fawn-email text {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  fill: var(--fh-soft);
+  transition: fill 0.2s ease;
+}
+.fawn-email:hover text,
+.fawn-email:focus-visible text {
+  fill: var(--fh-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .fawn-copy {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   font-size: 11px;
-  fill: #a0968a;
+  fill: var(--fh-faint);
 }
-.fawn {
+.fawn-group {
   cursor: pointer;
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+}
+.fawn-spots {
+  fill: var(--fh-spot);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.fawn-group.is-spotted .fawn-spots {
+  opacity: 0.95;
 }
 .fawn--left {
-  fill: #b8704f;
+  fill: var(--fh-fawn-a);
 }
 .fawn--right {
-  fill: #cd9272;
+  fill: var(--fh-fawn-b);
 }
-.fawn.is-hopping {
-  animation: fawnHop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1);
+.track-shade {
+  fill: var(--fh-print);
 }
-@keyframes fawnHop {
-  0%, 100% { transform: translateY(0) scaleY(1); }
-  20% { transform: translateY(0) scaleY(0.96); }
-  50% { transform: translateY(-22px) scaleY(1.02); }
-  80% { transform: translateY(0) scaleY(0.98); }
+.track-light {
+  fill: var(--fh-print-light);
 }
 .fawn-print {
-  fill: #d9b39d;
   opacity: 0;
   animation: fawnFadeIn 0.5s ease forwards;
 }
@@ -2422,7 +2504,7 @@ a {
 .fawn-link text {
   font-family: var(--font-cardo), Georgia, serif;
   font-size: 28px;
-  fill: #3b332c;
+  fill: var(--fh-ink);
   transition: fill 0.2s ease;
 }
 .fawn-scene--mob .fawn-link text {
@@ -2432,29 +2514,29 @@ a {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 0.12em;
-  fill: #9b8f80;
+  fill: var(--fh-soft);
 }
 .fawn-word {
   font-style: italic;
 }
 .fawn-tick {
-  stroke: #b9ad9c;
+  stroke: var(--fh-tick);
   stroke-width: 1;
 }
 .fawn-link:hover text,
 .fawn-link:focus-visible text {
-  fill: #a85f3f;
+  fill: var(--fh-accent);
 }
 .fawn-link:hover .fawn-word,
 .fawn-link:focus-visible .fawn-word {
-  fill: #a85f3f;
+  fill: var(--fh-accent);
   text-decoration: underline;
   text-underline-offset: 6px;
   text-decoration-thickness: 1px;
 }
 .fawn-link:hover .fawn-tick,
 .fawn-link:focus-visible .fawn-tick {
-  stroke: #a85f3f;
+  stroke: var(--fh-accent);
 }
 @keyframes fawnFadeIn {
   to { opacity: 1; }
@@ -2465,7 +2547,7 @@ a {
     animation: none;
     opacity: 1;
   }
-  .fawn.is-hopping {
-    animation: none;
+  .fawn-spots {
+    transition: none;
   }
 }
