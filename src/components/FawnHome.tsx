@@ -8,8 +8,6 @@ import {
   TRAIL_MOBILE,
 } from "@/components/fawnArt";
 
-const NUMERALS = ["I", "II", "III", "IV", "V", "VI"];
-
 type Layout = {
   id: string;
   viewBox: string;
@@ -32,8 +30,8 @@ const DESKTOP: Layout = {
   trail: TRAIL_DESKTOP,
   name: { x: 72, y: 210, size: 76 },
   copy: { x: 72, y: 866 },
-  left: { x: 800, y: 318, scale: 0.95 },
-  label: ([x, y]) => ({ x: x - 30, y: y - 44, anchor: "start", tick: [y - 34, y - 14] }),
+  left: { x: 1010, y: 330, scale: 0.95 },
+  label: ([x, y]) => ({ x: x - 20, y: y - 44, anchor: "start", tick: [y - 34, y - 14] }),
 };
 
 const MOBILE: Layout = {
@@ -138,10 +136,7 @@ function Scene({
             <a key={item.href} href={item.href} className="fawn-link" style={delay}>
               {l.tick && <line x1={stop[0]} x2={stop[0]} y1={l.tick[0]} y2={l.tick[1]} className="fawn-tick" />}
               <text x={l.x} y={l.y} textAnchor={l.anchor}>
-                <tspan className="fawn-num">{NUMERALS[i]}</tspan>
-                <tspan className="fawn-word" dx="10">
-                  {item.label}
-                </tspan>
+                <tspan className="fawn-word">{item.label}</tspan>
               </text>
             </a>
           );
