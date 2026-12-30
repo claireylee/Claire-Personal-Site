@@ -2352,7 +2352,8 @@ a {
   --fh-soft: #9b8f80;
   --fh-faint: #a0968a;
   --fh-tick: #b9ad9c;
-  --fh-print: #d9b39d;
+  --fh-print: #cfa68b;
+  --fh-rim: #7a563f;
   --fh-fawn-a: #b8704f;
   --fh-fawn-b: #cd9272;
   --fh-spot: #f7eee2;
@@ -2372,7 +2373,8 @@ a {
   --fh-soft: #8f8273;
   --fh-faint: #7d7266;
   --fh-tick: #5a4f45;
-  --fh-print: #6f4f3f;
+  --fh-print: #5c4234;
+  --fh-rim: #0d0907;
   --fh-fawn-a: #c27a57;
   --fh-fawn-b: #8f5a42;
   --fh-spot: #f0dcc6;
@@ -2473,6 +2475,10 @@ a {
 }
 .fawn--right {
   fill: var(--fh-fawn-b);
+}
+.fawn-rim {
+  flood-color: var(--fh-rim);
+  flood-opacity: 0.6;
 }
 .fawn-print {
   fill: var(--fh-print);
