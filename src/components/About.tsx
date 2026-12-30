@@ -5,7 +5,9 @@ import { Fill } from "@/components/Fill";
 export function About() {
   return (
     <section className="paper-page" aria-labelledby="about-heading">
-      <h1 id="about-heading">{about.heading}</h1>
+      <h1 id="about-heading" className="sr-only">
+        {about.heading}
+      </h1>
       <div className="paper-prose">
         {about.paragraphs.map((paragraph, i) => (
           <p key={i}>
