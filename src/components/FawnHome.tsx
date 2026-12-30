@@ -32,7 +32,7 @@ const DESKTOP: Layout = {
   trail: TRAIL_DESKTOP,
   name: { x: 72, y: 210, size: 76 },
   copy: { x: 72, y: 866 },
-  left: { x: 810, y: 205, scale: 1.2 },
+  left: { x: 800, y: 318, scale: 0.95 },
   label: ([x, y]) => ({ x: x - 30, y: y - 44, anchor: "start", tick: [y - 34, y - 14] }),
 };
 
@@ -42,7 +42,7 @@ const MOBILE: Layout = {
   trail: TRAIL_MOBILE,
   name: { x: 28, y: 165, size: 50 },
   copy: { x: 28, y: 840 },
-  left: { x: 200, y: 560, scale: 0.5 },
+  left: { x: 205, y: 598, scale: 0.42 },
   label: ([x, y]) =>
     x > 200
       ? { x: x - 20, y: y + 8, anchor: "end" }
@@ -69,56 +69,31 @@ function Scene({
         {site.name}
       </text>
 
+      {/* Each print is lifted from a photo of real deer tracks in dried
+          mud: one mask for the shadows of the dent, one for its lit rim. */}
       <defs>
-        <g id={`hoof-${layout.id}`}>
-          <path d="M-0.9 -11 C-3.4 -9.4 -6.2 -3.6 -6.3 2.6 C-6.4 7.4 -4.6 9.6 -2.3 9.4 C-1.2 9.3 -1 6 -0.9 2 C-0.8 -3 -0.7 -7 -0.9 -11Z" />
-          <path d="M0.9 -11 C3.4 -9.4 6.2 -3.6 6.3 2.6 C6.4 7.4 4.6 9.6 2.3 9.4 C1.2 9.3 1 6 0.9 2 C0.8 -3 0.7 -7 0.9 -11Z" />
-        </g>
-        {/* Pressed into soft ground: rough edges, a little grit, and a
-            shadow along the rim where the light (top left) can't reach. */}
-        <filter id={`press-${layout.id}`} x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={4} result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale={1.1} xChannelSelector="R" yChannelSelector="G" result="d" />
-          <feColorMatrix in="d" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="a" />
-          <feOffset in="a" dx={0.8} dy={1.1} result="o" />
-          <feGaussianBlur in="o" stdDeviation={1.5} result="ob" />
-          <feComposite in="a" in2="ob" operator="out" result="rim" />
-          <feFlood className="fawn-rim" result="rc" />
-          <feComposite in="rc" in2="rim" operator="in" result="shadow" />
-          <feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves={1} seed={9} result="g" />
-          <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0 0.12  0 0 0 0.6 -0.15" result="gg" />
-          <feComposite in="gg" in2="a" operator="in" result="grit" />
-          <feMerge>
-            <feMergeNode in="d" />
-            <feMergeNode in="grit" />
-            <feMergeNode in="shadow" />
-          </feMerge>
-        </filter>
+        {[0, 1, 2, 3].map((n) => (
+          <g key={n}>
+            <mask id={`track-shade-${layout.id}-${n}`} maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox">
+              <image href={`/track-${n}-shade.png`} width={1} height={1} preserveAspectRatio="none" />
+            </mask>
+            <mask id={`track-light-${layout.id}-${n}`} maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox">
+              <image href={`/track-${n}-light.png`} width={1} height={1} preserveAspectRatio="none" />
+            </mask>
+          </g>
+        ))}
       </defs>
 
-      <g className="fawn-prints" aria-hidden="true" filter={`url(#press-${layout.id})`}>
+      <g className="fawn-prints" aria-hidden="true">
         {trail.prints.map(([x, y, r], i) => (
           <g
             key={i}
             className="fawn-print"
-            transform={`translate(${x} ${y}) rotate(${r}) scale(0.95)`}
+            transform={`translate(${x} ${y}) rotate(${r})`}
             style={{ animationDelay: `${300 + i * 70}ms` }}
           >
-            <use href={`#hoof-${layout.id}`} />
-            {i % 5 === 2 && (
-              <>
-                <ellipse cx={-3.6} cy={14.5} rx={1.3} ry={1.7} />
-                <ellipse cx={3.6} cy={14.5} rx={1.3} ry={1.7} />
-              </>
-            )}
-            <g opacity={0.5}>
-              {[0, 1, 2].map((k) => {
-                const h = Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453;
-                const u = h - Math.floor(h);
-                const v = (h * 7.31) % 1;
-                return <circle key={k} cx={(u - 0.5) * 18} cy={(Math.abs(v) - 0.5) * 25} r={0.4 + u * 0.5} />;
-              })}
-            </g>
+            <rect x={-14} y={-14} width={28} height={28} className="track-shade" mask={`url(#track-shade-${layout.id}-${i % 4})`} />
+            <rect x={-14} y={-14} width={28} height={28} className="track-light" mask={`url(#track-light-${layout.id}-${i % 4})`} />
           </g>
         ))}
       </g>
