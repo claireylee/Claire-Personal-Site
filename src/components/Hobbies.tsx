@@ -9,7 +9,9 @@ export function Hobbies() {
         {hobbies.heading}
       </h1>
       <div className="paper-list">
-        {hobbies.items.map((item, i) => (
+        {hobbies.items
+          .filter((item) => "title" in item && item.title)
+          .map((item, i) => (
           <article key={i} className="paper-entry">
             <h2>
               <Fill text={item.title} />

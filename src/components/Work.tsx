@@ -20,18 +20,26 @@ export function Work() {
               <p>
                 <Fill text={project.tagline} />.
               </p>
-              <p>
-                <Fill text={project.problem} />
-              </p>
-              <p>
-                <Fill text={project.built} />
-              </p>
-              <p>
-                <Fill text={project.decision} />
-              </p>
-              <p>
-                <Fill text={project.outcome} />
-              </p>
+              {"problem" in project && project.problem && (
+                <p>
+                  <Fill text={project.problem} />
+                </p>
+              )}
+              {"built" in project && project.built && (
+                <p>
+                  <Fill text={project.built} />
+                </p>
+              )}
+              {"decision" in project && project.decision && (
+                <p>
+                  <Fill text={project.decision} />
+                </p>
+              )}
+              {"outcome" in project && project.outcome && (
+                <p>
+                  <Fill text={project.outcome} />
+                </p>
+              )}
             </div>
             <p className="paper-links">
               {project.links.map((link) => (
