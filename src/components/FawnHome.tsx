@@ -42,7 +42,7 @@ const MOBILE: Layout = {
   trail: TRAIL_MOBILE,
   name: { x: 28, y: 165, size: 50 },
   copy: { x: 28, y: 840 },
-  left: { x: 205, y: 598, scale: 0.42 },
+  left: { x: 252, y: 600, scale: 0.42 },
   label: ([x, y]) =>
     x > 200
       ? { x: x - 20, y: y + 8, anchor: "end" }
