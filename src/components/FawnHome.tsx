@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { nav, site } from "@/data/content";
 import {
   FAWN_LEFT,
-  FAWN_RIGHT,
   TRAIL_DESKTOP,
   TRAIL_MOBILE,
 } from "@/components/fawnArt";
@@ -18,7 +17,6 @@ type Layout = {
   name: { x: number; y: number; size: number };
   copy: { x: number; y: number };
   left: { x: number; y: number; scale: number };
-  right: { x: number; y: number; scale: number };
   // Where each label sits relative to its stop on the trail.
   label: (stop: number[], i: number) => {
     x: number;
@@ -34,8 +32,7 @@ const DESKTOP: Layout = {
   trail: TRAIL_DESKTOP,
   name: { x: 72, y: 210, size: 76 },
   copy: { x: 72, y: 866 },
-  left: { x: 760, y: 282, scale: 1 },
-  right: { x: 1080, y: 215, scale: 1 },
+  left: { x: 860, y: 205, scale: 1.2 },
   label: ([x, y]) => ({ x: x - 30, y: y - 44, anchor: "start", tick: [y - 34, y - 14] }),
 };
 
@@ -45,8 +42,7 @@ const MOBILE: Layout = {
   trail: TRAIL_MOBILE,
   name: { x: 28, y: 165, size: 50 },
   copy: { x: 28, y: 840 },
-  left: { x: 196, y: 632, scale: 0.36 },
-  right: { x: 290, y: 604, scale: 0.34 },
+  left: { x: 200, y: 560, scale: 0.5 },
   label: ([x, y]) =>
     x > 200
       ? { x: x - 20, y: y + 8, anchor: "end" }
@@ -60,7 +56,7 @@ function Scene({
 }: {
   layout: Layout;
   spotted: Record<string, boolean>;
-  onToggle: (id: "left" | "right") => void;
+  onToggle: (id: "left") => void;
 }) {
   const { trail } = layout;
   return (
@@ -129,7 +125,6 @@ function Scene({
 
       {[
         { id: "left" as const, art: FAWN_LEFT, at: layout.left, body: { x: 20, y: 150, w: 340, h: 165 } },
-        { id: "right" as const, art: FAWN_RIGHT, at: layout.right, body: { x: 70, y: 225, w: 245, h: 150 } },
       ].map(({ id, art, at, body }) => {
         const key = `${layout.id}-${id}`;
         return (
@@ -215,7 +210,7 @@ function ThemeToggle() {
 
 export function FawnHome() {
   const [spotted, setSpotted] = useState<Record<string, boolean>>({});
-  const onToggle = (id: "left" | "right") => setSpotted((s) => ({ ...s, [id]: !s[id] }));
+  const onToggle = (id: "left") => setSpotted((s) => ({ ...s, [id]: !s[id] }));
   return (
     <div className="fawn-home">
       <ThemeToggle />
