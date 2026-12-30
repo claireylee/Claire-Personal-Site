@@ -2642,3 +2642,44 @@ a {
   font-style: normal;
   padding: 0;
 }
+.paper-list {
+  display: grid;
+  gap: 3.5rem;
+  max-width: 40rem;
+}
+.paper-entry + .paper-entry {
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--fh-tick);
+}
+.paper-entry h2 {
+  font-family: var(--font-cardo), Georgia, serif;
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1.1;
+  margin: 0 0 0.5rem;
+}
+.paper-meta {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--fh-soft);
+  margin: 0 0 1.4rem;
+}
+.paper-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.4rem;
+  font-family: var(--font-cardo), Georgia, serif;
+  font-style: italic;
+  font-size: 1.2rem;
+}
+.paper-links a {
+  color: var(--fh-accent);
+  text-decoration: none;
+}
+.paper-links a:hover,
+.paper-links a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
