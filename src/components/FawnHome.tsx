@@ -34,7 +34,7 @@ const DESKTOP: Layout = {
   email: { x: 76, y: 252, size: 17 },
   copy: { x: 72, y: 866 },
   left: { x: 1010, y: 330, scale: 0.95 },
-  label: ([x, y], i) => ({ x: x - (i === 0 ? 85 : 20), y: y - 44, anchor: "start", tick: [y - 34, y - 14] }),
+  label: ([x, y], i) => ({ x: x - (i === 0 ? 105 : 20), y: y - 44, anchor: "start", tick: [y - 34, y - 14] }),
 };
 
 const MOBILE: Layout = {
