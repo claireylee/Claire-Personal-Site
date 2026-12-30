@@ -2355,6 +2355,7 @@ a {
   --fh-print: #d9b39d;
   --fh-fawn-a: #b8704f;
   --fh-fawn-b: #cd9272;
+  --fh-spot: #f7eee2;
   --fh-accent: #a85f3f;
   --fh-grain: 0.35;
   --fh-blend: multiply;
@@ -2374,6 +2375,7 @@ a {
   --fh-print: #6f4f3f;
   --fh-fawn-a: #c27a57;
   --fh-fawn-b: #8f5a42;
+  --fh-spot: #f0dcc6;
   --fh-accent: #e09a72;
   --fh-grain: 0.18;
   --fh-blend: screen;
@@ -2383,8 +2385,8 @@ a {
   top: 28px;
   right: 32px;
   z-index: 2;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   border: 1px solid var(--fh-tick);
@@ -2399,13 +2401,22 @@ a {
   color: var(--fh-accent);
   border-color: var(--fh-accent);
 }
-.theme-toggle svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
+.theme-toggle {
+  overflow: hidden;
+  padding: 0;
+}
+.theme-eye {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.theme-eye.is-on {
+  opacity: 1;
 }
 .fawn-home::after {
   content: "";
@@ -2442,25 +2453,26 @@ a {
   font-size: 11px;
   fill: var(--fh-faint);
 }
-.fawn {
+.fawn-group {
   cursor: pointer;
+}
+.fawn-spots ellipse {
+  fill: var(--fh-spot);
+  opacity: 0;
   transform-box: fill-box;
-  transform-origin: 50% 100%;
+  transform-origin: center;
+  transform: scale(0.2);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.fawn-group.is-spotted .fawn-spots ellipse {
+  opacity: 0.92;
+  transform: scale(1);
 }
 .fawn--left {
   fill: var(--fh-fawn-a);
 }
 .fawn--right {
   fill: var(--fh-fawn-b);
-}
-.fawn.is-hopping {
-  animation: fawnHop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1);
-}
-@keyframes fawnHop {
-  0%, 100% { transform: translateY(0) scaleY(1); }
-  20% { transform: translateY(0) scaleY(0.96); }
-  50% { transform: translateY(-22px) scaleY(1.02); }
-  80% { transform: translateY(0) scaleY(0.98); }
 }
 .fawn-print {
   fill: var(--fh-print);
@@ -2519,7 +2531,8 @@ a {
     animation: none;
     opacity: 1;
   }
-  .fawn.is-hopping {
-    animation: none;
+  .fawn-spots ellipse {
+    transition: opacity 0.2s ease;
+    transform: none;
   }
 }

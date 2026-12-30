@@ -5,6 +5,7 @@ import { nav, site } from "@/data/content";
 import {
   FAWN_LEFT,
   FAWN_RIGHT,
+  FAWN_SPOTS,
   TRAIL_DESKTOP,
   TRAIL_MOBILE,
 } from "@/components/fawnArt";
@@ -53,7 +54,15 @@ const MOBILE: Layout = {
       : { x: x + 20, y: y + 8, anchor: "start" },
 };
 
-function Scene({ layout, hop, onHop }: { layout: Layout; hop: string | null; onHop: (id: string) => void }) {
+function Scene({
+  layout,
+  spotted,
+  onToggle,
+}: {
+  layout: Layout;
+  spotted: Record<string, boolean>;
+  onToggle: (id: "left" | "right") => void;
+}) {
   const { trail } = layout;
   return (
     <svg
@@ -80,16 +89,28 @@ function Scene({ layout, hop, onHop }: { layout: Layout; hop: string | null; onH
       </g>
 
       {[
-        { id: "left", art: FAWN_LEFT, at: layout.left },
-        { id: "right", art: FAWN_RIGHT, at: layout.right },
-      ].map(({ id, art, at }) => (
-        <g key={id} transform={`translate(${at.x} ${at.y}) scale(${at.scale})`}>
-          <path
-            d={art.d}
-            className={`fawn fawn--${id}${hop === id ? " is-hopping" : ""}`}
-            onClick={() => onHop(id)}
-            onAnimationEnd={() => onHop("")}
-          />
+        { id: "left" as const, art: FAWN_LEFT, at: layout.left, spots: FAWN_SPOTS.left },
+        { id: "right" as const, art: FAWN_RIGHT, at: layout.right, spots: FAWN_SPOTS.right },
+      ].map(({ id, art, at, spots }) => (
+        <g
+          key={id}
+          transform={`translate(${at.x} ${at.y}) scale(${at.scale})`}
+          className={`fawn-group${spotted[id] ? " is-spotted" : ""}`}
+          onClick={() => onToggle(id)}
+        >
+          <path d={art.d} className={`fawn fawn--${id}`} />
+          <g className="fawn-spots" aria-hidden="true">
+            {spots.map(([x, y, r], i) => (
+              <ellipse
+                key={i}
+                cx={x}
+                cy={y}
+                rx={r * 1.25}
+                ry={r}
+                style={{ transitionDelay: `${i * 35}ms` }}
+              />
+            ))}
+          </g>
         </g>
       ))}
 
@@ -122,6 +143,7 @@ function Scene({ layout, hop, onHop }: { layout: Layout; hop: string | null; onH
 
 function ThemeToggle() {
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
+  // Light mode shows an open fawn eye; dark mode a sleeping one.
   useEffect(() => {
     setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   }, []);
@@ -141,31 +163,21 @@ function ThemeToggle() {
       aria-label={`Switch to ${next} mode`}
       title={`Switch to ${next} mode`}
     >
-      {theme === "dark" ? (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2" />
-          {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
-            <line key={a} x1="12" y1="2.5" x2="12" y2="5" transform={`rotate(${a} 12 12)`} />
-          ))}
-        </svg>
-      ) : (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
-        </svg>
-      )}
+      <img src="/eye-open.webp" alt="" className={`theme-eye${theme === "dark" ? "" : " is-on"}`} />
+      <img src="/eye-closed.webp" alt="" className={`theme-eye${theme === "dark" ? " is-on" : ""}`} />
     </button>
   );
 }
 
 export function FawnHome() {
-  const [hop, setHop] = useState<string | null>(null);
-  const onHop = (id: string) => setHop(id || null);
+  const [spotted, setSpotted] = useState<Record<string, boolean>>({});
+  const onToggle = (id: "left" | "right") => setSpotted((s) => ({ ...s, [id]: !s[id] }));
   return (
     <div className="fawn-home">
       <ThemeToggle />
       <h1 className="sr-only">{site.name}</h1>
-      <Scene layout={DESKTOP} hop={hop} onHop={onHop} />
-      <Scene layout={MOBILE} hop={hop} onHop={onHop} />
+      <Scene layout={DESKTOP} spotted={spotted} onToggle={onToggle} />
+      <Scene layout={MOBILE} spotted={spotted} onToggle={onToggle} />
     </div>
   );
 }
