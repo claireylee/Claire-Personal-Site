@@ -32,7 +32,7 @@ const DESKTOP: Layout = {
   trail: TRAIL_DESKTOP,
   name: { x: 72, y: 210, size: 76 },
   copy: { x: 72, y: 866 },
-  left: { x: 860, y: 205, scale: 1.2 },
+  left: { x: 810, y: 205, scale: 1.2 },
   label: ([x, y]) => ({ x: x - 30, y: y - 44, anchor: "start", tick: [y - 34, y - 14] }),
 };
 
