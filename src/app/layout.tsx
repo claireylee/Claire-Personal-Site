@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
+import { Cardo, Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { site } from "@/data/content";
@@ -20,13 +20,20 @@ const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
 });
 
+const cardo = Cardo({
+  variable: "--font-cardo",
+  weight: ["400"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} — ${site.role}`,
+    default: site.name,
     template: `%s — ${site.name}`,
   },
   description:
-    "Personal portfolio. Product engineering work, projects, and contact.",
+    "Claire Lee: projects, hobbies, and how to get in touch.",
 };
 
 export default function RootLayout({
@@ -37,7 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} ${cardo.variable} h-full antialiased`}
     >
       <body className="site-body">
         <Header />
