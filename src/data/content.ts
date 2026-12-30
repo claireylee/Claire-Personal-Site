@@ -137,8 +137,8 @@ export const about = {
   // A few paragraphs, shown in order. Text in [brackets] is a note to
   // replace with your own words.
   paragraphs: [
-    "[Hi, I'm Claire. I am interested in building products people are comfortable and enjoy using. Currently, I am a Data and AI Analyst at Accenture Federal Services, where I am turning policy into usable experiences for consumers on a national health insurance marketplace. Outside of work, I have been enjoying creating projects of all different kinds: a digital closet that helps you put outfits together, a model that can identify a tree species from a photo, and a visual novel about the pains of miscommunication.]",
-    "[I am working towards moving into design engineering or product engineering, where I can go from figuring out what to build, to how it should feel, to the code that makes it real.]",
+    "[Hi, I'm Claire. I am interested in building products people are comfortable with and enjoy using. Currently, I am a Data and AI Analyst at Accenture Federal Services, where I am turning policy into usable experiences for consumers on a national health insurance marketplace. Outside of work, I have been enjoying creating projects of all different kinds: a digital closet that helps you put outfits together, a model that can identify a tree species from a photo, and a visual novel about the pains of miscommunication.]",
+    "[I am working towards moving into design engineering or product engineering, where I can go from figuring out what to build, to how it should feel, to the code that makes it come to life.]",
     "[In my free time, I have been trying to figure out the art of DJ mixing (big emphasis on trying), clay making, and more.]",
   ],
   currently: [
