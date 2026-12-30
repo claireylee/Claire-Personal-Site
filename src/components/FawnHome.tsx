@@ -69,7 +69,12 @@ function Scene({
       <text className="fawn-name" x={layout.name.x} y={layout.name.y} fontSize={layout.name.size}>
         {site.name}
       </text>
-      <a href={`mailto:${site.email}`} className="fawn-email">
+      <a
+        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.email)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fawn-email"
+      >
         <text x={layout.email.x} y={layout.email.y} fontSize={layout.email.size}>
           {site.email}
         </text>
