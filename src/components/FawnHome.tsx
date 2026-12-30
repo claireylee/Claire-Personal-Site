@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { nav, site } from "@/data/content";
 import {
   FAWN_LEFT,
@@ -69,7 +70,12 @@ function Scene({
       <text className="fawn-name" x={layout.name.x} y={layout.name.y} fontSize={layout.name.size}>
         {site.name}
       </text>
-      <a href={`mailto:${site.email}`} className="fawn-email">
+      <a
+        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.email)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fawn-email"
+      >
         <text x={layout.email.x} y={layout.email.y} fontSize={layout.email.size}>
           {site.email}
         </text>
@@ -155,34 +161,6 @@ function Scene({
         © {new Date().getFullYear()} {site.name}
       </text>
     </svg>
-  );
-}
-
-function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
-  // Light mode shows an open fawn eye; dark mode a sleeping one.
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
-  }, []);
-  const next = theme === "dark" ? "light" : "dark";
-  const toggle = () => {
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {}
-    setTheme(next);
-  };
-  return (
-    <button
-      type="button"
-      className="theme-toggle"
-      onClick={toggle}
-      aria-label={`Switch to ${next} mode`}
-      title={`Switch to ${next} mode`}
-    >
-      <img src="/eye-open.webp" alt="" className={`theme-eye${theme === "dark" ? "" : " is-on"}`} />
-      <img src="/eye-closed.webp" alt="" className={`theme-eye${theme === "dark" ? " is-on" : ""}`} />
-    </button>
   );
 }
 

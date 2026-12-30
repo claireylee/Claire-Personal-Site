@@ -134,10 +134,12 @@ export const projects = [
 export const about = {
   heading: "About me",
   // intro: "Under the willow",
+  // A few paragraphs, shown in order. Text in [brackets] is a note to
+  // replace with your own words.
   paragraphs: [
-    "[]",
-    "[What kind of products do I like/want to build?]",
-    "[What you're looking for next]",
+    "[Your background: where you're from, what you study, and how you got into building things]",
+    "[What you want to do: the kind of products you want to make and the teams you want to work with]",
+    "[What you're doing right now: classes, projects, and what you're learning]",
   ],
   currently: [
     { label: "Building", value: "This website, one animal at a time" },
