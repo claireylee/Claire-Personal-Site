@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { nav, site } from "@/data/content";
 import {
   FAWN_LEFT,
@@ -32,7 +32,7 @@ const DESKTOP: Layout = {
   id: "desk",
   viewBox: "0 0 1440 900",
   trail: TRAIL_DESKTOP,
-  name: { x: 72, y: 136, size: 76 },
+  name: { x: 72, y: 210, size: 76 },
   copy: { x: 72, y: 866 },
   left: { x: 760, y: 282, scale: 1 },
   right: { x: 1080, y: 215, scale: 1 },
@@ -43,7 +43,7 @@ const MOBILE: Layout = {
   id: "mob",
   viewBox: "0 0 400 860",
   trail: TRAIL_MOBILE,
-  name: { x: 28, y: 120, size: 50 },
+  name: { x: 28, y: 165, size: 50 },
   copy: { x: 28, y: 840 },
   left: { x: 196, y: 632, scale: 0.36 },
   right: { x: 290, y: 604, scale: 0.34 },
@@ -120,11 +120,49 @@ function Scene({ layout, hop, onHop }: { layout: Layout; hop: string | null; onH
   );
 }
 
+function ThemeToggle() {
+  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
+  useEffect(() => {
+    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  }, []);
+  const next = theme === "dark" ? "light" : "dark";
+  const toggle = () => {
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+    setTheme(next);
+  };
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={toggle}
+      aria-label={`Switch to ${next} mode`}
+      title={`Switch to ${next} mode`}
+    >
+      {theme === "dark" ? (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" />
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+            <line key={a} x1="12" y1="2.5" x2="12" y2="5" transform={`rotate(${a} 12 12)`} />
+          ))}
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+        </svg>
+      )}
+    </button>
+  );
+}
+
 export function FawnHome() {
   const [hop, setHop] = useState<string | null>(null);
   const onHop = (id: string) => setHop(id || null);
   return (
     <div className="fawn-home">
+      <ThemeToggle />
       <h1 className="sr-only">{site.name}</h1>
       <Scene layout={DESKTOP} hop={hop} onHop={onHop} />
       <Scene layout={MOBILE} hop={hop} onHop={onHop} />
