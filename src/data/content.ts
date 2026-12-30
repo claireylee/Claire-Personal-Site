@@ -5,7 +5,6 @@
 
 export const site = {
   name: "Claire Lee",
-  role: "Product Engineer",
   email: "Claireylee1@gmail.com",
   links: {
     github: "https://github.com/claireylee",
@@ -194,6 +193,6 @@ export const hobbies = {
 
 export const contact = {
   heading: "Leave a note by the river",
-  body: "Open to product engineering roles. Write a note and set it on the water, or reach me directly.",
+  body: "Open to design and product roles. Write a note and set it on the water, or reach me directly.",
   sentMessage: "Your note is on its way down the river. Thank you!",
 };

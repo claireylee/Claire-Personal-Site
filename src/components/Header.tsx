@@ -14,7 +14,7 @@ export function Header() {
   return (
     <header className="site-header">
       <Link href="/" className="site-logo">
-        <span aria-hidden="true">←</span> back to the willows
+        <span aria-hidden="true">←</span> Claire Lee
       </Link>
       <NavLinks />
     </header>

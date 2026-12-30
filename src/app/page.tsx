@@ -1,5 +1,5 @@
-import { Welcome } from "@/components/Welcome";
+import { FawnHome } from "@/components/FawnHome";
 
 export default function HomePage() {
-  return <Welcome />;
+  return <FawnHome />;
 }
