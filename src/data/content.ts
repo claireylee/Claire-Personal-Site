@@ -82,7 +82,7 @@ export const projects = [
     title: "Fettucine Fits",
     tagline: "Make your fire fit: a digital closet for building outfits",
     year: "2025–26",
-    role: "Solo: design + engineering",
+    role: "Solo: Design + Engineering",
     stack: ["HTML/CSS", "Vanilla JS", "Canvas", "Claude API", "PHP + MySQL (v1)"],
     problem:
       "People struggle to decide what to wear, remember combinations that worked, keep track of what they own, and picture new outfits before getting dressed.",
@@ -107,7 +107,7 @@ export const projects = [
     built:
       "A pipeline that cleans and splits a labelled tree image dataset (70/20/10), then trains two ResNet18 classifiers: one from scratch and one pretrained on ImageNet.",
     decision:
-      "We compared from-scratch against transfer learning instead of only tuning one model, to show how much pretraining actually buys on a small dataset.",
+      "We compared from-scratch training against transfer learning instead of only tuning one model, to show how much pretraining actually buys on a small dataset.",
     outcome:
       "The pretrained model reached 92.2% accuracy, against 71.1% for the model trained from scratch. [Your part on the team]",
     links: [
@@ -124,9 +124,9 @@ export const projects = [
     problem:
       "[What you wanted players to feel or think about: the story behind the unread messages]",
     built:
-      "An interactive story with Crystal, told through chat screenshots, outfits and video loops, where the tone you choose shapes how the conversation goes.",
+      "An interactive story with Crystal, told through chat screenshots, outfits, and video loops, where the tone you choose shapes how the conversation goes.",
     decision: "[One choice you made: about pacing, branching, or how the chat is shown]",
-    outcome: "[How people reacted, or what you would change]",
+    //outcome: "[How people reacted, or what you would change]",
     links: [{ label: "Code", href: "https://github.com/claireylee/Unread" }],
   },
 ];
@@ -171,7 +171,7 @@ export const hobbies = {
         "[]",
     },
     {
-      title: "Fishing",
+     // title: "Fishing",
       specimen: "[]",
       emoji: "[]",
       description: "[]",
