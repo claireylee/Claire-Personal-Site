@@ -2346,7 +2346,7 @@ a {
 }
 
 /* —— Home: two fawns and a trail of hoofprints —— */
-.fawn-home {
+:root {
   --fh-bg: #efe4d1;
   --fh-ink: #3b332c;
   --fh-soft: #9b8f80;
@@ -2360,6 +2360,8 @@ a {
   --fh-accent: #a85f3f;
   --fh-grain: 0.35;
   --fh-blend: multiply;
+}
+.fawn-home {
   position: fixed;
   inset: 0;
   background: var(--fh-bg);
@@ -2367,7 +2369,7 @@ a {
   overflow: hidden;
   transition: background-color 0.4s ease;
 }
-:root[data-theme="dark"] .fawn-home {
+:root[data-theme="dark"] {
   --fh-bg: #1f1a16;
   --fh-ink: #ece2d3;
   --fh-soft: #8f8273;
@@ -2550,4 +2552,113 @@ a {
   .fawn-spots {
     transition: none;
   }
+}
+
+/* —— Paper pages (About): same cream paper and serif type as the home page —— */
+.site-body:has(.paper-page) {
+  background: var(--fh-bg);
+  color: var(--fh-ink);
+  transition: background-color 0.4s ease;
+}
+.site-body:has(.paper-page)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--fh-grain);
+  mix-blend-mode: var(--fh-blend);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .35 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+}
+.site-body:has(.paper-page) .site-header,
+.site-body:has(.paper-page) .site-footer,
+.site-body:has(.paper-page) .site-main {
+  width: min(100% - 2 * 2rem, 72rem);
+}
+.site-body:has(.paper-page) .site-header {
+  border: 0;
+  padding-block: 2rem;
+  gap: 2rem;
+  font-family: var(--font-cardo), Georgia, serif;
+}
+.site-body:has(.paper-page) .site-logo {
+  font-weight: 400;
+  font-size: 1.4rem;
+  color: var(--fh-ink);
+}
+.site-body:has(.paper-page) .site-nav {
+  margin-left: auto;
+  gap: 1.75rem;
+}
+.site-body:has(.paper-page) .site-nav a {
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--fh-ink);
+  font-weight: 400;
+}
+.site-body:has(.paper-page) .site-nav a:hover,
+.site-body:has(.paper-page) .site-nav a.is-active {
+  color: var(--fh-accent);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.site-body:has(.paper-page) .site-footer {
+  border: 0;
+  color: var(--fh-faint);
+  font-size: 0.75rem;
+}
+.site-header .theme-toggle {
+  position: relative;
+  top: auto;
+  right: auto;
+  flex: none;
+}
+.site-body:has(.room) .site-header .theme-toggle {
+  display: none;
+}
+.paper-page {
+  padding-block: 4rem 6rem;
+}
+.paper-page h1 {
+  font-family: var(--font-cardo), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 5rem);
+  line-height: 1;
+  margin: 0 0 2.5rem;
+}
+.paper-prose {
+  max-width: 40rem;
+  font-family: var(--font-cardo), Georgia, serif;
+  font-size: 1.3rem;
+  line-height: 1.65;
+}
+.paper-prose p + p {
+  margin-top: 1.4em;
+}
+.paper-page .fill-note {
+  border-color: var(--fh-tick);
+  background: transparent;
+  color: var(--fh-soft);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 0.8em;
+  font-style: normal;
+  padding: 0.1em 0.5em;
+}
+.paper-tracks {
+  display: flex;
+  gap: 1.6rem;
+  margin-top: 4rem;
+  transform: rotate(-4deg);
+  transform-origin: left;
+}
+.paper-tracks span {
+  width: 26px;
+  height: 26px;
+  background: var(--fh-print);
+  -webkit-mask: var(--m) center / contain no-repeat;
+  mask: var(--m) center / contain no-repeat;
+  rotate: 90deg;
+}
+.paper-tracks span:nth-child(even) {
+  translate: 0 12px;
 }
